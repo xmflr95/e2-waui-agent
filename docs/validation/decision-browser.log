@@ -1,0 +1,14 @@
+{"scenario":"closed","mode":"normal","speed":"normal","extension":false,"verified":true,"status":"complete","calls":4,"ms":1306,"message":"상품관리의 상품 수정 화면을 열었습니다."}
+{"scenario":"closed","mode":"decision","speed":"normal","extension":false,"verified":true,"status":"complete","calls":4,"ms":1323,"message":"상품관리의 상품 수정 화면을 열었습니다."}
+{"scenario":"closed","mode":"decision","speed":"fast","extension":false,"verified":true,"status":"complete","calls":4,"ms":300,"message":"상품관리의 상품 수정 화면을 열었습니다."}
+{"scenario":"closed","mode":"decision","speed":"fast","extension":false,"verified":true,"status":"complete","calls":4,"ms":294,"message":"상품관리의 상품 수정 화면을 열었습니다."}
+{"scenario":"closed","mode":"decision","speed":"normal","extension":false,"verified":true,"status":"complete","calls":4,"ms":1303,"message":"상품관리의 상품 수정 화면을 열었습니다."}
+{"scenario":"closed","mode":"normal","speed":"normal","extension":false,"verified":true,"status":"complete","calls":4,"ms":1330,"message":"상품관리의 상품 수정 화면을 열었습니다."}
+{"scenario":"closed","mode":"normal","speed":"normal","extension":false,"verified":true,"status":"complete","calls":4,"ms":1344,"message":"상품관리의 상품 수정 화면을 열었습니다."}
+{"scenario":"closed","mode":"decision","speed":"normal","extension":false,"verified":true,"status":"complete","calls":4,"ms":1322,"message":"상품관리의 상품 수정 화면을 열었습니다."}
+{"scenario":"closed","mode":"decision","speed":"fast","extension":false,"verified":true,"status":"complete","calls":4,"ms":298,"message":"상품관리의 상품 수정 화면을 열었습니다."}
+{"scenario":"open","mode":"decision","speed":"fast","extension":false,"verified":true,"status":"complete","calls":3,"ms":212,"message":"상품관리의 상품 수정 화면을 열었습니다."}
+{"scenario":"delayed","mode":"decision","speed":"fast","extension":false,"verified":true,"status":"complete","calls":4,"ms":526,"message":"상품관리의 상품 수정 화면을 열었습니다."}
+{"scenario":"stale","mode":"decision","speed":"fast","extension":false,"verified":true,"status":"complete","calls":5,"ms":340,"message":"상품관리의 상품 수정 화면을 열었습니다."}
+{"scenario":"overlay","mode":"decision","speed":"fast","extension":false,"verified":true,"status":"complete","calls":5,"ms":342,"message":"상품관리의 상품 수정 화면을 열었습니다."}
+{"scenario":"navigation","mode":"decision","speed":"fast","extension":true,"verified":true,"status":"complete","calls":4,"ms":319,"message":"상품관리의 상품 수정 화면을 열었습니다."}

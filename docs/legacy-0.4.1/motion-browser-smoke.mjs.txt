@@ -1,0 +1,111 @@
+// Actual standalone bookmarklet, CDP mouse input, deterministic fake model; no real LLM.
+import assert from 'node:assert/strict'
+import { createServer } from 'node:http'
+import { readFile, writeFile, mkdir, mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { spawn } from 'node:child_process'
+const root=resolve(import.meta.dirname,'..')
+const bookmarklet=await readFile(join(root,'build/bookmarklet.txt'),'utf8')
+const metadata=JSON.parse(await readFile(join(root,'build/release.json'),'utf8'))
+let phase='two', step=0;const observations=[]
+const server=createServer(async(req,res)=>{
+    res.setHeader('Access-Control-Allow-Origin','*');res.setHeader('Access-Control-Allow-Headers','*')
+    if(req.method==='OPTIONS'){res.end();return}
+    if(req.url==='/api/chat'){
+        let body='';for await(const chunk of req)body+=chunk
+        const payload=JSON.parse(JSON.parse(body).messages.at(-1).content);observations.push(payload.OBSERVATION)
+        let action={actionType:'complete',statusSummary:'두 버튼 확인 완료',evidence:['Motion fixture']}
+        if((phase==='two'&&step<2)||phase==='cancel'||phase==='reduced'){
+            const label=phase==='two'?(step++===0?'Target Alpha':'Target Beta'):phase==='cancel'?'Target Alpha':'Target Beta'
+            const line=payload.OBSERVATION.split('\n').find(l=>l.includes(label)&&/\[\d+\]/.test(l))
+            action={actionType:'click_element',targetIndex:Number(line.match(/\[(\d+)\]/)[1]),statusSummary:'버튼을 확인합니다.'}
+            if(phase==='reduced')phase='done'
+        }
+        res.setHeader('Content-Type','application/json');res.end(JSON.stringify({message:{content:JSON.stringify(action)}}));return
+    }
+    res.setHeader('Content-Type','text/html');res.end(`<!doctype html><meta charset="utf-8"><title>Motion fixture</title><h1>Motion fixture</h1><button id="alpha" style="position:fixed;left:80px;top:100px;width:160px;height:50px">Target Alpha</button><button id="beta" style="position:fixed;right:80px;top:100px;width:160px;height:50px">Target Beta</button><p id="result">Ready</p><script>window.clicks=[];for(const id of ['alpha','beta'])document.getElementById(id).onclick=()=>{clicks.push({id,time:performance.now()});document.getElementById('result').textContent=id+' '+clicks.length}</script>`)
+})
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin=`http://127.0.0.1:${server.address().port}`
+const profile=await mkdtemp(join(tmpdir(),'waui-motion-'))
+const chrome=spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',['--headless=new','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--enable-unsafe-extension-debugging',`--user-data-dir=${profile}`,'about:blank'],{stdio:['ignore','ignore','pipe']})
+let socket,sessionId,nextId=0;const pending=new Map(),requests=[]
+try{
+    const wsUrl=await new Promise((resolve,reject)=>{let output='';const timer=setTimeout(()=>reject(Error('Chrome startup timeout')),15000);chrome.stderr.on('data',chunk=>{output+=chunk;const match=output.match(/DevTools listening on (ws:\/\/\S+)/);if(match){clearTimeout(timer);resolve(match[1])}});chrome.on('error',reject)})
+    socket=new WebSocket(wsUrl);await new Promise(r=>socket.addEventListener('open',r,{once:true}))
+    socket.addEventListener('message',({data})=>{const m=JSON.parse(data);if(m.method==='Network.requestWillBeSent')requests.push(m.params.request.url);if(m.id){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result)}})
+    const call=(method,params={},session=sessionId)=>new Promise((resolve,reject)=>{const id=++nextId;pending.set(id,{resolve,reject});socket.send(JSON.stringify({id,method,params,...(session?{sessionId:session}:{})}))})
+    const evaluate=async expression=>{const r=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true,userGesture:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value}
+    const delay=ms=>new Promise(r=>setTimeout(r,ms))
+    const wait=async expression=>{for(let i=0;i<250;i++){if(await evaluate(expression))return;await delay(20)}throw Error('Timeout: '+expression)}
+    const {targetId}=await call('Target.createTarget',{url:origin},null);sessionId=(await call('Target.attachToTarget',{targetId,flatten:true},null)).sessionId
+    await call('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false})
+    await wait(`location.origin===${JSON.stringify(origin)}&&document.readyState==='complete'`)
+    await evaluate(`localStorage.setItem('waui-agent-settings-v2',JSON.stringify({endpoint:${JSON.stringify(origin)},timeoutMs:10000}))`)
+    await call('Network.enable');await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0})
+    const startRequests=requests.length;await call('Page.navigate',{url:bookmarklet});await wait('!!window.__wauiAgentApplication');await evaluate('window.__wauiAgentApplication.ready');await delay(240)
+    assert.equal(requests.slice(startRequests).filter(url=>/^https?:/.test(url)).length,0)
+    const shadow=`document.querySelector('[data-waui-agent-host]').shadowRoot`
+    const rect=()=>evaluate(`(()=>{const r=${shadow}.querySelector('.waui-root').getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom}})()`)
+    const center=await rect();assert.ok(Math.abs(center.x+center.width/2-640)<3,JSON.stringify(center));assert.ok(1000-center.bottom>=12&&1000-center.bottom<=40,JSON.stringify(center))
+    await mkdir(join(root,'build/qa'),{recursive:true})
+    const screenshot=async name=>writeFile(join(root,`build/qa/motion-${name}.png`),Buffer.from((await call('Page.captureScreenshot')).data,'base64'))
+    await screenshot('center')
+    const header=await evaluate(`(()=>{const r=${shadow}.querySelector('header').getBoundingClientRect();return{x:r.x+35,y:r.y+20}})()`)
+    const mouse=(type,x,y,extra={})=>call('Input.dispatchMouseEvent',{type,x,y,...extra})
+    await mouse('mousePressed',header.x,header.y,{button:'left',clickCount:1});await mouse('mouseMoved',header.x-220,header.y-160,{button:'left',buttons:1});await mouse('mouseReleased',header.x-220,header.y-160,{button:'left',clickCount:1});await delay(50)
+    const dragged=await rect();assert.ok(dragged.x<center.x-150&&dragged.y<center.y-100,JSON.stringify(dragged));await screenshot('drag')
+    const h2=await evaluate(`(()=>{const r=${shadow}.querySelector('header').getBoundingClientRect();return{x:r.x+35,y:r.y+20}})()`)
+    await mouse('mousePressed',h2.x,h2.y,{button:'left',clickCount:1});await mouse('mouseMoved',-900,-900,{button:'left',buttons:1});await mouse('mouseReleased',0,0,{button:'left',clickCount:1});await delay(30)
+    const clamped=await rect();assert.ok(clamped.x>=0&&clamped.y>=0)
+    await call('Emulation.setDeviceMetricsOverride',{width:420,height:620,deviceScaleFactor:1,mobile:false});await delay(60);const resized=await rect();assert.ok(resized.right<=421&&resized.bottom<=621,JSON.stringify(resized))
+    await call('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false});await delay(50)
+    // Header buttons must not initiate a drag.
+    const beforeButton=await rect();const button=await evaluate(`(()=>{const r=${shadow}.querySelector('[data-role="settings-toggle"]').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}})()`)
+    await mouse('mousePressed',button.x,button.y,{button:'left',clickCount:1});await mouse('mouseMoved',button.x+100,button.y+80,{button:'left',buttons:1});await mouse('mouseReleased',button.x+100,button.y+80,{button:'left',clickCount:1});assert.deepEqual(await rect(),beforeButton)
+    await evaluate(`${shadow}.querySelector('[data-role="close"]').click()`);await delay(40)
+    const fading=await evaluate(`(()=>{const h=document.querySelector('[data-waui-agent-host]');return h?Number(getComputedStyle(h.shadowRoot.querySelector('.waui-root')).opacity):null})()`)
+    assert.ok(fading!==null&&fading<1&&fading>0,'mid-fade opacity '+fading);await wait(`!document.querySelector('[data-waui-agent-host]')`)
+    await call('Page.navigate',{url:bookmarklet});await wait('!!window.__wauiAgentApplication');await evaluate('window.__wauiAgentApplication.ready');await delay(220)
+    await call('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1})
+    // Sample the visible cursor on every frame; clicks capture performance.now in fixture.
+    await evaluate(`window.motionSamples=[];window.sampleMotion=true;function sample(){const host=document.querySelector('[data-waui-action-feedback]');const cursor=host?.shadowRoot?.querySelector('.cursor')||host?.querySelector('.cursor');if(cursor&&Number(getComputedStyle(host).opacity)>0){const r=cursor.getBoundingClientRect();motionSamples.push({x:r.x,y:r.y,time:performance.now(),clicks:clicks.length})}if(sampleMotion)requestAnimationFrame(sample)}requestAnimationFrame(sample);window.motionResult=window.__wauiAgentApplication.runTask('두 버튼을 차례로 확인하세요');void 0`)
+    await wait('motionSamples.some(s=>s.clicks===1&&s.x>400&&s.x<900)');await screenshot('cursor-mid');await wait('window.clicks.length===2');await evaluate('window.motionResult');await evaluate('window.sampleMotion=false')
+    const samples=await evaluate('window.motionSamples'),clicks=await evaluate('window.clicks')
+    assert.ok(samples.length>=3,'visible cursor sampled '+samples.length)
+    const between=samples.filter(s=>s.time>clicks[0].time&&s.time<clicks[1].time);assert.ok(new Set(between.map(s=>Math.round(s.x))).size>=3,'cursor travels before second actual click')
+    const history=await evaluate(`${shadow}.querySelector('[data-role="history"]').textContent`);assert.ok(!history.includes('click_element'),history)
+    assert.ok(observations.every(text=>!text.includes('data-waui-action-feedback')&&!text.includes('WAUI Agent')))
+    phase='cancel';await evaluate('window.cancelResult=window.__wauiAgentApplication.runTask("중지 확인");void 0');await wait(`document.querySelector('[data-waui-action-feedback]')?.style.opacity==='1'`);await delay(40);await evaluate('window.__wauiAgentApplication.stop()');await evaluate('window.cancelResult');assert.equal(await evaluate('clicks.length'),2)
+    phase='cancel';await evaluate('window.closingApp=window.__wauiAgentApplication;window.closeRunResult=closingApp.runTask("닫기 중단 확인");void 0')
+    await wait(`document.querySelector('[data-waui-action-feedback]')?.style.opacity==='1'`)
+    await delay(30);await evaluate(`${shadow}.querySelector('[data-role="close"]').click()`)
+    await call('Page.navigate',{url:bookmarklet})
+    await wait('!!window.__wauiAgentApplication && window.__wauiAgentApplication!==window.closingApp')
+    await evaluate('window.__wauiAgentApplication.ready');await delay(220)
+    assert.equal(await evaluate(`document.querySelectorAll('[data-waui-agent-host]').length`),1,'old fade timer preserves replacement panel')
+    assert.equal((await evaluate('window.closeRunResult')).status,'cancelled')
+    assert.equal(await evaluate('clicks.length'),2,'close during cursor movement prevents click')
+    const reopenDuringFade=true,closeCancelledMovementClickCount=0
+    await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});phase='reduced';await evaluate('motionSamples=[];sampleMotion=true;requestAnimationFrame(sample)');const reducedStart=Date.now();await evaluate('window.__wauiAgentApplication.runTask("동작 줄이기 확인")');const reducedMotionRunMs=Date.now()-reducedStart;assert.equal(await evaluate('clicks.length'),3);await evaluate('sampleMotion=false');const reducedSamples=await evaluate('motionSamples');assert.ok(new Set(reducedSamples.map(s=>Math.round(s.x))).size<=1,'reduced motion has no cursor travel')
+    assert.ok(requests.filter(url=>/^https?:/.test(url)).every(url=>url===origin+'/api/chat'),'only fake model requests after offline startup')
+    await evaluate('window.__wauiAgentApplication.dispose()')
+    await call('Emulation.setEmulatedMedia',{features:[]})
+    const extension=await call('Extensions.loadUnpacked',{path:join(root,'build/extension')},null);await delay(1000)
+    const tab=(await call('Target.getTargets',{filter:[{type:'tab',exclude:false}]},null)).targetInfos.find(t=>t.url===origin+'/')
+    await call('Extensions.triggerAction',{id:extension.id,targetId:tab.targetId},null)
+    let runner
+    for(let i=0;i<100;i++){runner=(await call('Target.getTargets',{},null)).targetInfos.find(t=>t.url.includes(extension.id+'/runner.html'));if(runner)break;await delay(30)}
+    assert.ok(runner,'extension toolbar runner available')
+    const pageSession=sessionId;sessionId=(await call('Target.attachToTarget',{targetId:runner.targetId,flatten:true},null)).sessionId
+    await wait('typeof chrome.tabs !== "undefined"')
+    await evaluate(`window.extensionAction=(async()=>{const tabId=Number(new URL(location.href).searchParams.get('tabId'));await chrome.scripting.executeScript({target:{tabId},world:'ISOLATED',files:['content-bridge.js']});const observed=await chrome.tabs.sendMessage(tabId,{channel:'waui-dom-v1',kind:'observe'});const line=observed.value.pageObservationText.split('\\n').find(l=>l.includes('Target Alpha')&&/\\[\\d+\\]/.test(l));const targetIndex=Number(line.match(/\\[(\\d+)\\]/)[1]);return chrome.tabs.sendMessage(tabId,{channel:'waui-dom-v1',kind:'execute',observationId:observed.value.observationId,action:{actionType:'click_element',targetIndex}})})();void 0`)
+    const runnerSession=sessionId;sessionId=pageSession
+    await wait(`!!document.querySelector('[data-waui-action-feedback]')`)
+    await screenshot('extension-cursor')
+    await wait('clicks.length===4');sessionId=runnerSession
+    assert.equal((await evaluate('window.extensionAction')).ok,true);sessionId=pageSession
+    const extensionVisualFeedback=true
+    const proof={buildId:metadata.buildId,bookmarkletBytes:Buffer.byteLength(bookmarklet),reopenDuringFade,closeCancelledMovementClickCount,extensionVisualFeedback,fakeModel:true,offlineStartupHttpRequests:0,center,dragged,clamped,resized,fading,cursorSamples:samples,clicks,cancelledMovementClickCount:0,reducedMotionRunMs,reducedSamples,humanActionLabels:true,overlayExcluded:true}
+    await writeFile(join(root,'build/qa/motion-browser-smoke.json'),JSON.stringify(proof,null,2));await screenshot('complete');console.log('PASS actual standalone motion browser smoke')
+}finally{socket?.close();chrome.kill('SIGTERM');chrome.stderr.destroy();chrome.unref();server.closeAllConnections();server.close();await new Promise(r=>setTimeout(r,300));await rm(profile,{recursive:true,force:true}).catch(()=>{})}

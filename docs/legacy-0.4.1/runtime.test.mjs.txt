@@ -1,0 +1,126 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { runAgentTask } from '../src/runtime/runAgentTask.js'
+import { createPlannedPageActionExecutor } from '../src/runtime/executePlannedPageAction.js'
+const observation = n => ({ pageObservationText: String(n), fingerprint: String(n) })
+test('계획/실행/무변화 실패는 같은 예산을 소모한다', async () => {
+    let calls = 0
+    const result = await runAgentTask('task', { settleMs: 0, observe: () => observation(0), plan: () => { if (++calls === 1) throw Error('planning'); return { actionType: 'click_element' } }, execute: () => { if (calls === 2) throw Error('execution'); return { success: true } } })
+    assert.equal(result.status, 'failed'); assert.equal(result.attempts, 3); assert.equal(result.completedSteps, 0)
+    assert.equal(result.history.length, 3)
+})
+test('실제 변화만 실패 예산 초기화하고 완료는 별도 상태로 반환', async () => {
+    let calls = 0, state = 0
+    const result = await runAgentTask('task', { settleMs: 0, observe: () => observation(state), plan: () => {
+        calls++; if ([1, 2, 4, 5].includes(calls)) throw Error('retry')
+        return { actionType: calls === 6 ? 'complete' : 'click_element', evidence: ['1'] }
+    }, execute: () => { state++; return { success: true } } })
+    assert.equal(result.status, 'complete'); assert.equal(result.completedSteps, 1); assert.equal(result.attempts, 6)
+})
+test('settle 대기는 취소되고 후속 관찰/계획은 실행되지 않는다', async () => {
+    const controller = new AbortController(); let observations = 0
+    const result = await runAgentTask('task', { signal: controller.signal, settleMs: 10000, observe: () => { observations++; return observation(0) }, plan: () => ({ actionType: 'wait' }), execute: () => { setTimeout(() => controller.abort(), 1); return { success: true } } })
+    assert.equal(result.status, 'cancelled'); assert.equal(observations, 1)
+})
+test('실행 상한과 명시적 오류는 완료로 보고하지 않는다', async () => {
+    let n = 0
+    const result = await runAgentTask('task', { maxSteps: 2, settleMs: 0, observe: () => observation(n), plan: () => ({ actionType: 'click_element' }), execute: () => { n++; return { success: true } } })
+    assert.equal(result.status, 'failed'); assert.equal(result.completedSteps, 2)
+    assert.equal((await runAgentTask('task', { observe: () => observation(0), plan: () => ({ actionType: 'report_error' }) })).status, 'failed')
+})
+test('사라진 DOM 대상과 취소된 실행은 클릭하지 않는다', async () => {
+    const executor = createPlannedPageActionExecutor()
+    await assert.rejects(executor.executePlannedPageAction({ actionType: 'click_element', targetIndex: 1 }, new Map()), /사라졌/)
+    const controller = new AbortController(); controller.abort()
+    await assert.rejects(executor.executePlannedPageAction({ actionType: 'wait' }, new Map(), { signal: controller.signal }), { name: 'AbortError' })
+})
+
+test('민감값은 요소 text/value, 본문, 제목, fingerprint에 남지 않는다', async () => {
+    const { createPageObservation } = await import('../src/runtime/createPageObservation.js')
+    const oldDocument = globalThis.document, oldWindow = globalThis.window
+    const view = { getComputedStyle: () => ({ display: 'block', visibility: 'visible', opacity: '1' }) }
+    const doc = { title: 'secret-value', defaultView: view }
+    const element = (tagName, attributes = {}) => ({ tagName, children: [], childNodes: [], ownerDocument: doc,
+        getAttribute: key => attributes[key] || null, matches: selector => selector === ':disabled' ? false : selector.startsWith('button,') ? tagName === 'INPUT' : false,
+        getBoundingClientRect: () => ({ width: 100, height: 20 }), ...attributes })
+    const body = element('BODY'); body.childNodes = [{ nodeType: 3, textContent: 'result secret-value' }]
+    const input = element('INPUT', { type: 'password', value: 'secret-value', name: 'password' })
+    body.children = [input]; doc.children = [body]
+    globalThis.document = doc; globalThis.window = { location: { href: 'https://example.com/?token=url-secret#secret' }, scrollX: 0, scrollY: 0 }
+    try {
+        const result = createPageObservation(10)
+        assert.equal(result.interactiveElementsByIndex.get(1), input)
+        assert.ok(result.pageObservationText.includes('[redacted]'))
+        assert.ok(!result.pageObservationText.includes('secret-value'))
+        assert.ok(!result.fingerprint.includes('secret-value'))
+        assert.ok(!result.pageObservationText.includes('url-secret'))
+        input.value = 'p"ass\\word'
+        input.getAttribute = key => key === 'aria-label' ? input.value : null
+        const escaped = createPageObservation(10)
+        const fields = JSON.parse(escaped.pageObservationText.split('\n').find(line => line.startsWith('[1] ')).slice(4))
+        assert.equal(fields.label, '[redacted]')
+        body.scrollTop = 120
+        const scrolled = createPageObservation(10)
+        assert.notEqual(scrolled.fingerprint, result.fingerprint)
+        assert.ok(scrolled.pageObservationText.includes('120'))
+        const frameBody = element('BODY')
+        const frameDocument = { children: [frameBody], documentElement: frameBody }
+        const frame = element('IFRAME', { contentDocument: frameDocument })
+        body.children.push(frame)
+        const beforeFrameScroll = createPageObservation(10)
+        frameBody.scrollTop = 350
+        const afterFrameScroll = createPageObservation(10)
+        assert.notEqual(afterFrameScroll.fingerprint, beforeFrameScroll.fingerprint)
+        assert.ok(afterFrameScroll.pageObservationText.includes('350'))
+    } finally { globalThis.document = oldDocument; globalThis.window = oldWindow }
+})
+
+test('완료 증거는 현재 관찰에 존재해야 하며 재계획에 단계 정보를 전달한다', async () => {
+    const steps = []; let calls = 0
+    const result = await runAgentTask('task', { observe: () => observation('Done   confirmed'), plan: (_task, _text, options) => {
+        steps.push(options.stepInfo); calls++
+        return { actionType: 'complete', evidence: calls === 1 ? [] : calls === 2 ? ['absent'] : ['Done confirmed'], memory: 'remember', evaluation: 'checked', nextGoal: 'finish' }
+    } })
+    assert.equal(result.status, 'complete'); assert.equal(result.attempts, 3)
+    assert.deepEqual(steps.map(s => s.attempt), [1, 2, 3])
+    assert.deepEqual(result.history.at(-1).evidence, ['Done confirmed'])
+    assert.equal(result.history.at(-1).action.memory, 'remember')
+})
+
+test('관찰에 signal을 전달하고 plan 이벤트에서 취소하면 완료하지 않는다', async () => {
+    const controller = new AbortController()
+    const result = await runAgentTask('task', {
+        signal: controller.signal,
+        observe: ({ signal }) => { assert.equal(signal, controller.signal); return observation('done') },
+        plan: () => ({ actionType: 'complete', evidence: ['done'] }),
+        onEvent: event => { if (event.type === 'plan') controller.abort() },
+    })
+    assert.equal(result.status, 'cancelled')
+    assert.equal(result.history.length, 0)
+})
+
+test('스크롤 후 문서 후반 요소와 본문이 관찰 상한보다 우선한다', async () => {
+    const { createPageObservation } = await import('../src/runtime/createPageObservation.js')
+    const previousDocument = globalThis.document, previousWindow = globalThis.window
+    let scrollY = 0
+    const view = { innerHeight: 600, innerWidth: 800, getComputedStyle: () => ({ display: 'block', visibility: 'visible', opacity: '1' }) }
+    const doc = { title: 'long page', defaultView: view }
+    const buttons = Array.from({ length: 150 }, (_, index) => ({
+        tagName: 'BUTTON', children: [], childNodes: [{ nodeType: 3, textContent: `row-${index}` }], ownerDocument: doc,
+        getAttribute: () => null,
+        matches: selector => selector.startsWith('button,'),
+        getBoundingClientRect: () => ({ width: 100, height: 20, left: 0, right: 100, top: index * 30 - scrollY, bottom: index * 30 + 20 - scrollY }),
+    }))
+    doc.children = buttons
+    globalThis.document = doc
+    globalThis.window = { location: { href: 'https://example.com' }, scrollX: 0, get scrollY() { return scrollY } }
+    try {
+        const before = createPageObservation(10)
+        assert.equal(before.interactiveElementsByIndex.get(1), buttons[0])
+        scrollY = 3900
+        const after = createPageObservation(10)
+        assert.equal(after.interactiveElementsByIndex.get(1), buttons[130])
+        assert.ok(after.pageObservationText.includes('Readable page text: row-130'))
+        assert.notEqual(after.fingerprint, before.fingerprint)
+    } finally { globalThis.document = previousDocument; globalThis.window = previousWindow }
+})

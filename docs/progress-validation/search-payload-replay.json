@@ -1,0 +1,14 @@
+{
+  "originalUserChars": 8088,
+  "newUserChars": 3181,
+  "candidatesBefore": 39,
+  "candidatesAfter": 13,
+  "schemaChars": 1995,
+  "note": "Captured partial observation; no invented search button. Live page DOM not inspected.",
+  "schemaReplay": {
+    "status": 200,
+    "done": true,
+    "elapsedMs": 16724.662625,
+    "output": "{\"actionType\":\"type_text\",\"targetIndex\":11,\"inputText\":\"stoke\"}"
+  }
+}

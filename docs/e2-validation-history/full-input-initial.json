@@ -1,0 +1,150 @@
+{
+  "live": true,
+  "reports": [
+    {
+      "inputMode": "full",
+      "actual": {
+        "correct": 2,
+        "wrong": 1,
+        "expanded": "true"
+      },
+      "result": {
+        "status": "failed",
+        "message": "Code 버튼 클릭 시도는 페이지 변경 없이 실패했습니다. 다른 접근 방식을 찾아야 합니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 1,
+              "statusSummary": "Code 버튼을 클릭합니다."
+            },
+            "success": false,
+            "executed": true,
+            "observationId": "3bbfd6c1-adb4-4f35-99a6-f203f6d45d89",
+            "message": "행동 후 페이지 변화가 확인되지 않았습니다. 다른 행동을 선택하세요.",
+            "pageChanged": false,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "코드 버튼을 클릭하여 다음 항목으로 이동합니다."
+            },
+            "success": true,
+            "executed": true,
+            "observationId": "730f704a-7d31-4257-9571-2718e6d621b8",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "코드 버튼을 다시 클릭하여 다음 항목으로 이동합니다."
+            },
+            "success": false,
+            "executed": true,
+            "observationId": "ecf74bd2-6d48-4e73-a17a-b403a5b015a8",
+            "message": "행동 후 페이지 변화가 확인되지 않았습니다. 다른 행동을 선택하세요.",
+            "pageChanged": false,
+            "postconditionMet": false
+          }
+        ],
+        "completedSteps": 1,
+        "attempts": 4,
+        "executedActions": 3,
+        "metrics": {
+          "observationMs": 51.90000003576279,
+          "modelMs": 133147.4999999702,
+          "executionMs": 35.5,
+          "feedbackMs": 4.299999982118607,
+          "inputMs": 15.699999988079071,
+          "settleMs": 758.9999999701977,
+          "verificationMs": 0,
+          "observations": 25,
+          "modelCalls": 4,
+          "totalMs": 134036.90000000596,
+          "requests": []
+        }
+      },
+      "requests": [
+        {
+          "inputMode": "full",
+          "inputChars": 31903,
+          "bodyBytes": 37215,
+          "elapsedMs": 39891.380542,
+          "inputTokens": 6454,
+          "outputTokens": 25,
+          "output": "{\"actionType\":\"click_element\",\"targetIndex\":1,\"statusSummary\":\"Code 버튼을 클릭합니다.\"}"
+        },
+        {
+          "inputMode": "full",
+          "inputChars": 32177,
+          "bodyBytes": 37589,
+          "elapsedMs": 31366.649999999994,
+          "inputTokens": 6547,
+          "outputTokens": 32,
+          "output": "{\"actionType\":\"click_element\",\"targetIndex\":2,\"statusSummary\":\"코드 버튼을 클릭하여 다음 항목으로 이동합니다.\"}"
+        },
+        {
+          "inputMode": "full",
+          "inputChars": 32449,
+          "bodyBytes": 37951,
+          "elapsedMs": 30595.883083000008,
+          "inputTokens": 6640,
+          "outputTokens": 32,
+          "output": "{\"actionType\":\"click_element\",\"targetIndex\":2,\"statusSummary\":\"코드 버튼을 다시 클릭하여 다음 항목으로 이동합니다.\"}"
+        },
+        {
+          "inputMode": "full",
+          "inputChars": 32738,
+          "bodyBytes": 38368,
+          "elapsedMs": 31187.38437500001,
+          "inputTokens": 6739,
+          "outputTokens": 36,
+          "output": "{\"actionType\":\"report_error\",\"statusSummary\":\"Code 버튼 클릭 시도는 페이지 변경 없이 실패했습니다. 다른 접근 방식을 찾아야 합니다.\"}"
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "inputMode": "full",
+      "inputChars": 31903,
+      "bodyBytes": 37215,
+      "elapsedMs": 39891.380542,
+      "inputTokens": 6454,
+      "outputTokens": 25,
+      "output": "{\"actionType\":\"click_element\",\"targetIndex\":1,\"statusSummary\":\"Code 버튼을 클릭합니다.\"}"
+    },
+    {
+      "inputMode": "full",
+      "inputChars": 32177,
+      "bodyBytes": 37589,
+      "elapsedMs": 31366.649999999994,
+      "inputTokens": 6547,
+      "outputTokens": 32,
+      "output": "{\"actionType\":\"click_element\",\"targetIndex\":2,\"statusSummary\":\"코드 버튼을 클릭하여 다음 항목으로 이동합니다.\"}"
+    },
+    {
+      "inputMode": "full",
+      "inputChars": 32449,
+      "bodyBytes": 37951,
+      "elapsedMs": 30595.883083000008,
+      "inputTokens": 6640,
+      "outputTokens": 32,
+      "output": "{\"actionType\":\"click_element\",\"targetIndex\":2,\"statusSummary\":\"코드 버튼을 다시 클릭하여 다음 항목으로 이동합니다.\"}"
+    },
+    {
+      "inputMode": "full",
+      "inputChars": 32738,
+      "bodyBytes": 38368,
+      "elapsedMs": 31187.38437500001,
+      "inputTokens": 6739,
+      "outputTokens": 36,
+      "output": "{\"actionType\":\"report_error\",\"statusSummary\":\"Code 버튼 클릭 시도는 페이지 변경 없이 실패했습니다. 다른 접근 방식을 찾아야 합니다.\"}"
+    }
+  ]
+}

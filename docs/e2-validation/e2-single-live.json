@@ -1,0 +1,155 @@
+{
+  "live": true,
+  "reports": [
+    {
+      "inputMode": "compact",
+      "actual": {
+        "correct": 1,
+        "wrong": 0,
+        "expanded": "true"
+      },
+      "result": {
+        "status": "complete",
+        "message": "“Code” 클릭을 실행했습니다. 후속 작업의 성공까지 의미하지는 않습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "Code: 클릭합니다."
+            },
+            "success": true,
+            "executed": true,
+            "observationId": "3eae9ec3-bcb7-49b2-8ddf-f1cb50d537ae",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          }
+        ],
+        "completedSteps": 1,
+        "attempts": 1,
+        "executedActions": 1,
+        "metrics": {
+          "observationMs": 7.300000011920929,
+          "modelMs": 4767.600000023842,
+          "executionMs": 11.699999988079071,
+          "feedbackMs": 1.0999999940395355,
+          "inputMs": 4.5999999940395355,
+          "settleMs": 36.5,
+          "verificationMs": 0,
+          "observations": 2,
+          "modelCalls": 1,
+          "totalMs": 4829.199999988079,
+          "requests": [
+            {
+              "inputChars": 1527,
+              "schemaChars": 574,
+              "outputChars": 46,
+              "available": 42,
+              "sent": 1,
+              "bodyChars": 0,
+              "sourceBodyChars": 7890,
+              "elapsedMs": 4763.800000011921
+            }
+          ]
+        }
+      },
+      "requests": [
+        {
+          "inputMode": "compact",
+          "inputChars": 1527,
+          "bodyBytes": 2362,
+          "elapsedMs": 4749.466541,
+          "inputTokens": 348,
+          "outputTokens": 13,
+          "output": "{\"actionType\":\"click_element\",\"targetIndex\":2}"
+        }
+      ]
+    },
+    {
+      "inputMode": "compact",
+      "actual": {
+        "correct": 1,
+        "wrong": 0,
+        "expanded": "true"
+      },
+      "result": {
+        "status": "complete",
+        "message": "“Code” 클릭을 실행했습니다. 후속 작업의 성공까지 의미하지는 않습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "Code: 클릭합니다."
+            },
+            "success": true,
+            "executed": true,
+            "observationId": "5186c9a3-3dc6-45cb-afd1-a8460901fdf5",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          }
+        ],
+        "completedSteps": 1,
+        "attempts": 1,
+        "executedActions": 1,
+        "metrics": {
+          "observationMs": 4.699999958276749,
+          "modelMs": 789.9000000059605,
+          "executionMs": 5.0999999940395355,
+          "feedbackMs": 0.800000011920929,
+          "inputMs": 2.5,
+          "settleMs": 35.80000001192093,
+          "verificationMs": 0,
+          "observations": 2,
+          "modelCalls": 1,
+          "totalMs": 837.1999999880791,
+          "requests": [
+            {
+              "inputChars": 1527,
+              "schemaChars": 574,
+              "outputChars": 46,
+              "available": 42,
+              "sent": 1,
+              "bodyChars": 0,
+              "sourceBodyChars": 7890,
+              "elapsedMs": 787.2999999821186
+            }
+          ]
+        }
+      },
+      "requests": [
+        {
+          "inputMode": "compact",
+          "inputChars": 1527,
+          "bodyBytes": 2362,
+          "elapsedMs": 783.9582500000006,
+          "inputTokens": 348,
+          "outputTokens": 13,
+          "output": "{\"actionType\":\"click_element\",\"targetIndex\":2}"
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "inputMode": "compact",
+      "inputChars": 1527,
+      "bodyBytes": 2362,
+      "elapsedMs": 4749.466541,
+      "inputTokens": 348,
+      "outputTokens": 13,
+      "output": "{\"actionType\":\"click_element\",\"targetIndex\":2}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 1527,
+      "bodyBytes": 2362,
+      "elapsedMs": 783.9582500000006,
+      "inputTokens": 348,
+      "outputTokens": 13,
+      "output": "{\"actionType\":\"click_element\",\"targetIndex\":2}"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "fakeLlm": true,
+  "passed": [
+    "ko/en/ja task transport",
+    "type/select/check/click/complete",
+    "3/4 no-change budgets",
+    "3/4 invalid JSON budgets",
+    "pending request cancellation",
+    "settings cancel",
+    "duplicate injection"
+  ],
+  "requests": 25,
+  "extension": {
+    "id": "dccnbkghodpfgbgjbnmdofmodkabhdkh",
+    "isolatedBridgeNavigationPassed": true,
+    "permission": "headless permission prompt unavailable",
+    "permissionPresetForLocalFixture": true,
+    "nativePermissionPromptUntested": true,
+    "fullLoopNavigationPassed": true
+  }
+}

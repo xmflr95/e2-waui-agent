@@ -1,0 +1,2 @@
+{"scenario":"closed","mode":"normal","speed":"normal","extension":false,"verified":false,"status":"failed","calls":7,"ms":44868,"message":"최대 실행 단계 6회에 도달했습니다."}
+{"scenario":"closed","mode":"decision","speed":"normal","extension":false,"verified":true,"status":"complete","calls":4,"ms":23781,"message":"모든 확인이 완료되었습니다. 다음 단계로 진행할 수 있습니다."}

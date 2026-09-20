@@ -1,0 +1,412 @@
+{
+  "live": false,
+  "reports": [
+    {
+      "scenario": "search",
+      "task": "검색 창에 \"Stoke\" 입력 후 \"検索\"버튼 클릭",
+      "actual": {
+        "submissions": 1,
+        "inputs": 1,
+        "value": "Stoke",
+        "result": "Stoke"
+      },
+      "result": {
+        "status": "complete",
+        "message": "Requested actions completed.",
+        "history": [
+          {
+            "action": {
+              "actionType": "type_text",
+              "targetIndex": 1,
+              "inputText": "Stoke",
+              "statusSummary": "다음 행동을 실행합니다."
+            },
+            "executed": true,
+            "success": true,
+            "message": "입력란에 내용을 입력했습니다."
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "다음 행동을 실행합니다."
+            },
+            "executed": true,
+            "success": true,
+            "message": "선택한 항목을 눌렀습니다."
+          }
+        ],
+        "executedActions": 2,
+        "completedSteps": 2,
+        "metrics": {
+          "modelCalls": 4,
+          "observations": 4,
+          "modelMs": 10.599999994039536,
+          "executionMs": 14.400000005960464,
+          "observationMs": 21.69999995827675,
+          "totalMs": 132.59999999403954,
+          "requests": [
+            {
+              "phase": "plan",
+              "inputChars": 507,
+              "userChars": 28,
+              "schemaChars": 477,
+              "outputChars": 172
+            },
+            {
+              "userChars": 1077,
+              "inputChars": 2187,
+              "schemaChars": 2424,
+              "outputChars": 62,
+              "candidates": 2
+            },
+            {
+              "userChars": 1160,
+              "inputChars": 2270,
+              "schemaChars": 2424,
+              "outputChars": 46,
+              "candidates": 2
+            },
+            {
+              "phase": "review",
+              "inputChars": 931,
+              "userChars": 417,
+              "schemaChars": 496,
+              "outputChars": 57
+            }
+          ],
+          "inspections": 1
+        },
+        "requirements": [
+          {
+            "goal": "fill requested field",
+            "kind": "action",
+            "operation": "type_text",
+            "id": "r1",
+            "source": "검색 창에 \"Stoke\" 입력 후 \"検索\"버튼 클릭",
+            "done": true,
+            "receipt": "a1"
+          },
+          {
+            "goal": "activate requested control",
+            "kind": "action",
+            "operation": "click_element",
+            "id": "r2",
+            "source": "검색 창에 \"Stoke\" 입력 후 \"検索\"버튼 클릭",
+            "done": true,
+            "receipt": "a2"
+          }
+        ]
+      },
+      "verified": true,
+      "requests": [
+        {
+          "inputMode": "compact",
+          "inputChars": 507,
+          "bodyBytes": 1196,
+          "elapsedMs": 0.02408300000001873,
+          "output": "{\"requirements\":[{\"goal\":\"fill requested field\",\"kind\":\"action\",\"operation\":\"type_text\"},{\"goal\":\"activate requested control\",\"kind\":\"action\",\"operation\":\"click_element\"}]}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 2187,
+          "bodyBytes": 5101,
+          "elapsedMs": 0.07741599999985738,
+          "output": "{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Stoke\"}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 2270,
+          "bodyBytes": 5200,
+          "elapsedMs": 0.021999999999934516,
+          "output": "{\"actionType\":\"click_element\",\"targetIndex\":2}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 931,
+          "bodyBytes": 1719,
+          "elapsedMs": 0.016749999999774445,
+          "output": "{\"remaining\":[],\"summary\":\"Requested actions completed.\"}"
+        }
+      ]
+    },
+    {
+      "scenario": "profile",
+      "task": "Enter Mira as the display name, then press Apply.",
+      "actual": {
+        "submissions": 1,
+        "inputs": 1,
+        "value": "Mira",
+        "result": "Mira"
+      },
+      "result": {
+        "status": "complete",
+        "message": "Requested actions completed.",
+        "history": [
+          {
+            "action": {
+              "actionType": "type_text",
+              "targetIndex": 1,
+              "inputText": "Mira",
+              "statusSummary": "다음 행동을 실행합니다."
+            },
+            "executed": true,
+            "success": true,
+            "message": "입력란에 내용을 입력했습니다."
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "다음 행동을 실행합니다."
+            },
+            "executed": true,
+            "success": true,
+            "message": "선택한 항목을 눌렀습니다."
+          }
+        ],
+        "executedActions": 2,
+        "completedSteps": 2,
+        "metrics": {
+          "modelCalls": 4,
+          "observations": 4,
+          "modelMs": 6.899999976158142,
+          "executionMs": 5,
+          "observationMs": 16.299999982118607,
+          "totalMs": 111.2000000178814,
+          "requests": [
+            {
+              "phase": "plan",
+              "inputChars": 528,
+              "userChars": 49,
+              "schemaChars": 477,
+              "outputChars": 172
+            },
+            {
+              "userChars": 1124,
+              "inputChars": 2234,
+              "schemaChars": 2424,
+              "outputChars": 61,
+              "candidates": 2
+            },
+            {
+              "userChars": 1205,
+              "inputChars": 2315,
+              "schemaChars": 2424,
+              "outputChars": 46,
+              "candidates": 2
+            },
+            {
+              "phase": "review",
+              "inputChars": 947,
+              "userChars": 433,
+              "schemaChars": 496,
+              "outputChars": 57
+            }
+          ],
+          "inspections": 1
+        },
+        "requirements": [
+          {
+            "goal": "fill requested field",
+            "kind": "action",
+            "operation": "type_text",
+            "id": "r1",
+            "source": "Enter Mira as the display name, then press Apply.",
+            "done": true,
+            "receipt": "a1"
+          },
+          {
+            "goal": "activate requested control",
+            "kind": "action",
+            "operation": "click_element",
+            "id": "r2",
+            "source": "Enter Mira as the display name, then press Apply.",
+            "done": true,
+            "receipt": "a2"
+          }
+        ]
+      },
+      "verified": true,
+      "requests": [
+        {
+          "inputMode": "compact",
+          "inputChars": 528,
+          "bodyBytes": 1187,
+          "elapsedMs": 0.015249999999923602,
+          "output": "{\"requirements\":[{\"goal\":\"fill requested field\",\"kind\":\"action\",\"operation\":\"type_text\"},{\"goal\":\"activate requested control\",\"kind\":\"action\",\"operation\":\"click_element\"}]}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 2234,
+          "bodyBytes": 5086,
+          "elapsedMs": 0.025333000000046013,
+          "output": "{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Mira\"}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 2315,
+          "bodyBytes": 5183,
+          "elapsedMs": 0.02033400000027541,
+          "output": "{\"actionType\":\"click_element\",\"targetIndex\":2}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 947,
+          "bodyBytes": 1701,
+          "elapsedMs": 0.02187499999990905,
+          "output": "{\"remaining\":[],\"summary\":\"Requested actions completed.\"}"
+        }
+      ]
+    },
+    {
+      "scenario": "read",
+      "task": "배송에는 며칠이 걸리는지 알려줘.",
+      "actual": {
+        "submissions": 0,
+        "inputs": 0,
+        "value": "",
+        "result": ""
+      },
+      "result": {
+        "status": "complete",
+        "message": "Delivery takes 3 days.",
+        "history": [],
+        "executedActions": 0,
+        "completedSteps": 1,
+        "metrics": {
+          "modelCalls": 2,
+          "observations": 2,
+          "modelMs": 3.7999999821186066,
+          "executionMs": 0,
+          "observationMs": 11.700000017881393,
+          "totalMs": 15.699999988079071,
+          "requests": [
+            {
+              "phase": "plan",
+              "inputChars": 497,
+              "userChars": 18,
+              "schemaChars": 477,
+              "outputChars": 71
+            },
+            {
+              "userChars": 1046,
+              "inputChars": 2156,
+              "schemaChars": 2424,
+              "outputChars": 84,
+              "candidates": 2
+            }
+          ],
+          "inspections": 1
+        },
+        "requirements": [
+          {
+            "goal": "answer",
+            "kind": "answer",
+            "operation": "none",
+            "id": "r1",
+            "source": "배송에는 며칠이 걸리는지 알려줘.",
+            "done": true,
+            "evidence": [
+              {
+                "id": "t0",
+                "kind": "text",
+                "text": "Delivery information Delivery takes 3 days. Display name Apply"
+              }
+            ],
+            "summary": "Delivery takes 3 days."
+          }
+        ]
+      },
+      "verified": true,
+      "requests": [
+        {
+          "inputMode": "compact",
+          "inputChars": 497,
+          "bodyBytes": 1184,
+          "elapsedMs": 0.14291600000024118,
+          "output": "{\"requirements\":[{\"goal\":\"answer\",\"kind\":\"answer\",\"operation\":\"none\"}]}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 2156,
+          "bodyBytes": 5018,
+          "elapsedMs": 0.06575000000020736,
+          "output": "{\"actionType\":\"complete\",\"statusSummary\":\"Delivery takes 3 days.\",\"evidence\":[\"t0\"]}"
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "inputMode": "compact",
+      "inputChars": 507,
+      "bodyBytes": 1196,
+      "elapsedMs": 0.02408300000001873,
+      "output": "{\"requirements\":[{\"goal\":\"fill requested field\",\"kind\":\"action\",\"operation\":\"type_text\"},{\"goal\":\"activate requested control\",\"kind\":\"action\",\"operation\":\"click_element\"}]}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 2187,
+      "bodyBytes": 5101,
+      "elapsedMs": 0.07741599999985738,
+      "output": "{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Stoke\"}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 2270,
+      "bodyBytes": 5200,
+      "elapsedMs": 0.021999999999934516,
+      "output": "{\"actionType\":\"click_element\",\"targetIndex\":2}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 931,
+      "bodyBytes": 1719,
+      "elapsedMs": 0.016749999999774445,
+      "output": "{\"remaining\":[],\"summary\":\"Requested actions completed.\"}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 528,
+      "bodyBytes": 1187,
+      "elapsedMs": 0.015249999999923602,
+      "output": "{\"requirements\":[{\"goal\":\"fill requested field\",\"kind\":\"action\",\"operation\":\"type_text\"},{\"goal\":\"activate requested control\",\"kind\":\"action\",\"operation\":\"click_element\"}]}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 2234,
+      "bodyBytes": 5086,
+      "elapsedMs": 0.025333000000046013,
+      "output": "{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Mira\"}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 2315,
+      "bodyBytes": 5183,
+      "elapsedMs": 0.02033400000027541,
+      "output": "{\"actionType\":\"click_element\",\"targetIndex\":2}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 947,
+      "bodyBytes": 1701,
+      "elapsedMs": 0.02187499999990905,
+      "output": "{\"remaining\":[],\"summary\":\"Requested actions completed.\"}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 497,
+      "bodyBytes": 1184,
+      "elapsedMs": 0.14291600000024118,
+      "output": "{\"requirements\":[{\"goal\":\"answer\",\"kind\":\"answer\",\"operation\":\"none\"}]}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 2156,
+      "bodyBytes": 5018,
+      "elapsedMs": 0.06575000000020736,
+      "output": "{\"actionType\":\"complete\",\"statusSummary\":\"Delivery takes 3 days.\",\"evidence\":[\"t0\"]}"
+    }
+  ]
+}

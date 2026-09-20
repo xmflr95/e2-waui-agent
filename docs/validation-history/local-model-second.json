@@ -1,0 +1,213 @@
+{
+  "live": true,
+  "task": "'다음' 버튼을 클릭해서 이동하고 '상품관리'의 '상품 수정'을 클릭해줘",
+  "model": "hermes3:8b",
+  "reports": [
+    {
+      "scenario": "closed",
+      "mode": "decision",
+      "speed": "normal",
+      "extension": false,
+      "verified": false,
+      "actual": {
+        "destination": "wrong",
+        "heading": "상품 수정",
+        "clicks": {
+          "next": 1,
+          "expand": 0,
+          "correct": 0,
+          "wrong": 1
+        }
+      },
+      "result": {
+        "status": "failed",
+        "message": "단계별 실패 상한 3회에 도달했습니다: 연결 요청 실패 (HTTP 500). 주소, 인증 및 모델/프로필 설정을 확인하세요.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "statusSummary": "Click '다음' button to navigate.",
+              "targetIndex": 1
+            },
+            "success": true,
+            "executed": true,
+            "observationId": "e52b51ef-f928-4131-87d3-022ee80af201",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "statusSummary": "상품 수정 버튼을 클릭해서 상품관리 페이지로 이동합니다.",
+              "targetIndex": 1
+            },
+            "success": true,
+            "executed": true,
+            "observationId": "f652dfdf-638a-4a19-99d6-ddfb698935c8",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "success": false,
+            "message": "연결 요청 실패 (HTTP 500). 주소, 인증 및 모델/프로필 설정을 확인하세요."
+          },
+          {
+            "success": false,
+            "message": "연결 요청 실패 (HTTP 500). 주소, 인증 및 모델/프로필 설정을 확인하세요."
+          },
+          {
+            "success": false,
+            "message": "연결 요청 실패 (HTTP 500). 주소, 인증 및 모델/프로필 설정을 확인하세요."
+          }
+        ],
+        "completedSteps": 2,
+        "attempts": 5,
+        "executedActions": 2,
+        "metrics": {
+          "observationMs": 4.9000000059604645,
+          "modelMs": 27401.59999999404,
+          "executionMs": 337.69999998807907,
+          "feedbackMs": 332.7000000178814,
+          "inputMs": 2.5999999940395355,
+          "settleMs": 402.40000000596046,
+          "verificationMs": 0.19999998807907104,
+          "observations": 7,
+          "modelCalls": 5,
+          "totalMs": 28152
+        },
+        "decisionState": {
+          "taskSteps": [
+            {
+              "goal": "Click the '다음' button to navigate and then click '상품관리' > '상품 수정'",
+              "checks": [
+                {
+                  "kind": "heading",
+                  "text": "시작 화면 다음",
+                  "context": "",
+                  "value": ""
+                },
+                {
+                  "kind": "navigation",
+                  "text": "",
+                  "context": "",
+                  "value": ""
+                },
+                {
+                  "kind": "heading",
+                  "text": "상품관리 상품 수정",
+                  "context": "상품관리",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "currentStep": 0,
+          "verified": [],
+          "currentGoal": "Click the '다음' button to navigate and then click '상품관리' > '상품 수정'"
+        }
+      },
+      "requests": [
+        {
+          "scenario": "closed",
+          "request": 1,
+          "decision": true,
+          "promptChars": 4313,
+          "elapsedMs": 8142.857040999999,
+          "outputChars": 409,
+          "promptTokens": 950,
+          "outputTokens": 122,
+          "loadNs": 94557583,
+          "output": "{\"taskSteps\":[{\"goal\":\"Click the '다음' button to navigate and then click '상품관리' > '상품 수정'\", \"checks\":[{\"kind\":\"heading\", \"text\":\"시작 화면 다음\", \"context\": \"\", \"value\":\"\"}, {\"kind\":\"navigation\", \"text\": \"\", \"context\": \"\", \"value\":\"\"}, {\"kind\":\"heading\", \"text\": \"상품관리 상품 수정\", \"context\": \"상품관리\", \"value\":\"\"}]}],\"action\":{\"actionType\":\"click_element\",\"statusSummary\":\"Click '다음' button to navigate.\",\"targetIndex\":1}}"
+        },
+        {
+          "scenario": "closed",
+          "request": 2,
+          "decision": true,
+          "promptChars": 5028,
+          "elapsedMs": 3725.3328340000007,
+          "outputChars": 124,
+          "promptTokens": 1156,
+          "outputTokens": 38,
+          "loadNs": 103278791,
+          "output": "{\"taskSteps\":null,\"action\":{\"actionType\":\"click_element\",\"statusSummary\":\"상품 수정 버튼을 클릭해서 상품관리 페이지로 이동합니다.\",\"targetIndex\":1}}"
+        },
+        {
+          "scenario": "closed",
+          "request": 3,
+          "decision": true,
+          "promptChars": 5436,
+          "elapsedMs": 2486.157959,
+          "outputChars": 0
+        },
+        {
+          "scenario": "closed",
+          "request": 4,
+          "decision": true,
+          "promptChars": 5514,
+          "elapsedMs": 6474.150749999999,
+          "outputChars": 0
+        },
+        {
+          "scenario": "closed",
+          "request": 5,
+          "decision": true,
+          "promptChars": 5592,
+          "elapsedMs": 6555.403042000002,
+          "outputChars": 0
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "scenario": "closed",
+      "request": 1,
+      "decision": true,
+      "promptChars": 4313,
+      "elapsedMs": 8142.857040999999,
+      "outputChars": 409,
+      "promptTokens": 950,
+      "outputTokens": 122,
+      "loadNs": 94557583,
+      "output": "{\"taskSteps\":[{\"goal\":\"Click the '다음' button to navigate and then click '상품관리' > '상품 수정'\", \"checks\":[{\"kind\":\"heading\", \"text\":\"시작 화면 다음\", \"context\": \"\", \"value\":\"\"}, {\"kind\":\"navigation\", \"text\": \"\", \"context\": \"\", \"value\":\"\"}, {\"kind\":\"heading\", \"text\": \"상품관리 상품 수정\", \"context\": \"상품관리\", \"value\":\"\"}]}],\"action\":{\"actionType\":\"click_element\",\"statusSummary\":\"Click '다음' button to navigate.\",\"targetIndex\":1}}"
+    },
+    {
+      "scenario": "closed",
+      "request": 2,
+      "decision": true,
+      "promptChars": 5028,
+      "elapsedMs": 3725.3328340000007,
+      "outputChars": 124,
+      "promptTokens": 1156,
+      "outputTokens": 38,
+      "loadNs": 103278791,
+      "output": "{\"taskSteps\":null,\"action\":{\"actionType\":\"click_element\",\"statusSummary\":\"상품 수정 버튼을 클릭해서 상품관리 페이지로 이동합니다.\",\"targetIndex\":1}}"
+    },
+    {
+      "scenario": "closed",
+      "request": 3,
+      "decision": true,
+      "promptChars": 5436,
+      "elapsedMs": 2486.157959,
+      "outputChars": 0
+    },
+    {
+      "scenario": "closed",
+      "request": 4,
+      "decision": true,
+      "promptChars": 5514,
+      "elapsedMs": 6474.150749999999,
+      "outputChars": 0
+    },
+    {
+      "scenario": "closed",
+      "request": 5,
+      "decision": true,
+      "promptChars": 5592,
+      "elapsedMs": 6555.403042000002,
+      "outputChars": 0
+    }
+  ]
+}

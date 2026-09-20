@@ -1,0 +1,2936 @@
+{
+  "live": false,
+  "task": "'다음' 버튼을 클릭해서 이동하고 '상품관리'의 '상품 수정'을 클릭해줘",
+  "model": "deterministic fixture",
+  "reports": [
+    {
+      "scenario": "closed",
+      "mode": "normal",
+      "speed": "normal",
+      "extension": false,
+      "verified": true,
+      "actual": {
+        "destination": "correct",
+        "heading": "상품 수정",
+        "productValue": "테스트 상품",
+        "clicks": {
+          "next": 1,
+          "expand": 1,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "result": {
+        "status": "complete",
+        "message": "상품관리의 상품 수정 화면을 열었습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 1,
+              "statusSummary": "다음: 클릭합니다."
+            },
+            "targetIdentity": "6e3e0558-bbfb-46ca-a8d4-852dec621a25:1",
+            "success": true,
+            "executed": true,
+            "observationId": "494a1252-9123-496c-a361-1ef4ff583095",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "상품관리: 클릭합니다."
+            },
+            "targetIdentity": "6e3e0558-bbfb-46ca-a8d4-852dec621a25:5",
+            "success": true,
+            "executed": true,
+            "observationId": "6654ac7f-c2ad-432b-89aa-fc343626381e",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 3,
+              "statusSummary": "상품 수정: 클릭합니다."
+            },
+            "targetIdentity": "6e3e0558-bbfb-46ca-a8d4-852dec621a25:7",
+            "success": true,
+            "executed": true,
+            "observationId": "0d1ccb87-9965-45de-9672-7207d93ac476",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "complete",
+              "statusSummary": "상품관리의 상품 수정 화면을 열었습니다.",
+              "evidence": [
+                "상품명"
+              ]
+            },
+            "success": true,
+            "evidence": [
+              "상품명"
+            ],
+            "message": "상품관리의 상품 수정 화면을 열었습니다."
+          }
+        ],
+        "completedSteps": 3,
+        "attempts": 4,
+        "executedActions": 3,
+        "metrics": {
+          "observationMs": 3.9000000059604645,
+          "modelMs": 177.10000002384186,
+          "executionMs": 506.80000001192093,
+          "feedbackMs": 502.10000002384186,
+          "inputMs": 2.2000000178813934,
+          "settleMs": 602.8000000119209,
+          "verificationMs": 0.09999999403953552,
+          "observations": 7,
+          "modelCalls": 4,
+          "totalMs": 1293.300000011921,
+          "requests": [
+            {
+              "inputChars": 1807,
+              "schemaChars": 1782,
+              "outputChars": 46,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 8,
+              "sourceBodyChars": 8,
+              "elapsedMs": 45.19999998807907
+            },
+            {
+              "inputChars": 2095,
+              "schemaChars": 1795,
+              "outputChars": 46,
+              "available": 2,
+              "sent": 2,
+              "bodyChars": 30,
+              "sourceBodyChars": 30,
+              "elapsedMs": 42.79999998211861
+            },
+            {
+              "inputChars": 2329,
+              "schemaChars": 1799,
+              "outputChars": 46,
+              "available": 3,
+              "sent": 3,
+              "bodyChars": 36,
+              "sourceBodyChars": 36,
+              "elapsedMs": 42.79999998211861
+            },
+            {
+              "inputChars": 2485,
+              "schemaChars": 2059,
+              "outputChars": 85,
+              "available": 4,
+              "sent": 4,
+              "bodyChars": 31,
+              "sourceBodyChars": 31,
+              "elapsedMs": 43
+            }
+          ]
+        }
+      },
+      "requests": [
+        {
+          "scenario": "closed",
+          "request": 1,
+          "decision": false,
+          "promptChars": 1807,
+          "outputChars": 46,
+          "elapsedMs": 41.87545799999998
+        },
+        {
+          "scenario": "closed",
+          "request": 2,
+          "decision": false,
+          "promptChars": 2095,
+          "outputChars": 46,
+          "elapsedMs": 41.24691699999994
+        },
+        {
+          "scenario": "closed",
+          "request": 3,
+          "decision": false,
+          "promptChars": 2329,
+          "outputChars": 46,
+          "elapsedMs": 41.00324999999998
+        },
+        {
+          "scenario": "closed",
+          "request": 4,
+          "decision": false,
+          "promptChars": 2485,
+          "outputChars": 85,
+          "elapsedMs": 41.16770799999995
+        }
+      ]
+    },
+    {
+      "scenario": "closed",
+      "mode": "decision",
+      "speed": "normal",
+      "extension": false,
+      "verified": true,
+      "actual": {
+        "destination": "correct",
+        "heading": "상품 수정",
+        "productValue": "테스트 상품",
+        "clicks": {
+          "next": 1,
+          "expand": 1,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "result": {
+        "status": "complete",
+        "message": "요청한 단계의 완료 조건을 확인했습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 1,
+              "statusSummary": "다음: 클릭합니다."
+            },
+            "targetIdentity": "c7451f32-f54a-450e-9801-62c9bc18dadf:1",
+            "success": true,
+            "executed": true,
+            "observationId": "0bf547ba-68e6-45b1-bdcc-6c00a992cb76",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "상품관리: 클릭합니다."
+            },
+            "targetIdentity": "c7451f32-f54a-450e-9801-62c9bc18dadf:5",
+            "success": true,
+            "executed": true,
+            "observationId": "9d1c673d-893a-47cf-ac04-a2578cd0df5d",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 3,
+              "statusSummary": "상품 수정: 클릭합니다."
+            },
+            "targetIdentity": "c7451f32-f54a-450e-9801-62c9bc18dadf:7",
+            "success": true,
+            "executed": true,
+            "observationId": "26dad581-6c22-42e3-82fe-daf3156fce0d",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          }
+        ],
+        "completedSteps": 3,
+        "attempts": 4,
+        "executedActions": 3,
+        "metrics": {
+          "observationMs": 4.199999958276749,
+          "modelMs": 131.7999999821186,
+          "executionMs": 509.90000000596046,
+          "feedbackMs": 504.80000004172325,
+          "inputMs": 2.5999999940395355,
+          "settleMs": 603.3000000119209,
+          "verificationMs": 0,
+          "observations": 7,
+          "modelCalls": 3,
+          "totalMs": 1253.199999988079,
+          "requests": [
+            {
+              "inputChars": 2772,
+              "schemaChars": 3923,
+              "outputChars": 262,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 8,
+              "sourceBodyChars": 8,
+              "elapsedMs": 43.900000005960464
+            },
+            {
+              "inputChars": 3154,
+              "schemaChars": 1916,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 30,
+              "sourceBodyChars": 30,
+              "elapsedMs": 42.69999998807907
+            },
+            {
+              "inputChars": 3239,
+              "schemaChars": 1917,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 36,
+              "sourceBodyChars": 36,
+              "elapsedMs": 42.89999997615814
+            }
+          ]
+        },
+        "decisionState": {
+          "taskSteps": [
+            {
+              "goal": "다음 화면으로 이동",
+              "checks": [
+                {
+                  "kind": "navigation",
+                  "text": "",
+                  "context": "",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "goal": "상품관리의 상품 수정 화면 열기",
+              "checks": [
+                {
+                  "kind": "heading",
+                  "text": "상품 수정",
+                  "context": "상품관리",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "currentStep": 2,
+          "verified": [
+            {
+              "step": 0,
+              "goal": "다음 화면으로 이동",
+              "observationId": "70eec865-ecd7-4639-8c0d-a7d1b3a2ab58"
+            },
+            {
+              "step": 1,
+              "goal": "상품관리의 상품 수정 화면 열기",
+              "observationId": "19b8b56a-5a9c-44ba-b529-e3b958dfee4c"
+            }
+          ],
+          "requiredPath": {
+            "parent": "상품관리",
+            "target": "상품 수정",
+            "requiresNavigation": true
+          },
+          "currentGoal": "All checks are verified. Return complete using EVIDENCE_OPTIONS; do not mutate the page."
+        }
+      },
+      "requests": [
+        {
+          "scenario": "closed",
+          "request": 1,
+          "decision": true,
+          "promptChars": 2772,
+          "outputChars": 262,
+          "elapsedMs": 41.18887500000028
+        },
+        {
+          "scenario": "closed",
+          "request": 2,
+          "decision": true,
+          "promptChars": 3154,
+          "outputChars": 74,
+          "elapsedMs": 40.770874999999705
+        },
+        {
+          "scenario": "closed",
+          "request": 3,
+          "decision": true,
+          "promptChars": 3239,
+          "outputChars": 74,
+          "elapsedMs": 41.18587499999967
+        }
+      ]
+    },
+    {
+      "scenario": "closed",
+      "mode": "decision",
+      "speed": "fast",
+      "extension": false,
+      "verified": true,
+      "actual": {
+        "destination": "correct",
+        "heading": "상품 수정",
+        "productValue": "테스트 상품",
+        "clicks": {
+          "next": 1,
+          "expand": 1,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "result": {
+        "status": "complete",
+        "message": "요청한 단계의 완료 조건을 확인했습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 1,
+              "statusSummary": "다음: 클릭합니다."
+            },
+            "targetIdentity": "a8cd2476-4011-4bae-a60c-33a61839692f:1",
+            "success": true,
+            "executed": true,
+            "observationId": "743e1b5f-88d5-4bd4-aae5-64d96ebd62c4",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "상품관리: 클릭합니다."
+            },
+            "targetIdentity": "a8cd2476-4011-4bae-a60c-33a61839692f:5",
+            "success": true,
+            "executed": true,
+            "observationId": "9d05cd13-eb57-4604-bdfc-270366b021d1",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 3,
+              "statusSummary": "상품 수정: 클릭합니다."
+            },
+            "targetIdentity": "a8cd2476-4011-4bae-a60c-33a61839692f:7",
+            "success": true,
+            "executed": true,
+            "observationId": "a62f8090-bb34-473c-8f4a-60945078be36",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          }
+        ],
+        "completedSteps": 3,
+        "attempts": 4,
+        "executedActions": 3,
+        "metrics": {
+          "observationMs": 4.200000047683716,
+          "modelMs": 131.89999997615814,
+          "executionMs": 4.200000017881393,
+          "feedbackMs": 0.5000000298023224,
+          "inputMs": 1.699999988079071,
+          "settleMs": 108.89999997615814,
+          "verificationMs": 0,
+          "observations": 7,
+          "modelCalls": 3,
+          "totalMs": 252,
+          "requests": [
+            {
+              "inputChars": 2772,
+              "schemaChars": 3923,
+              "outputChars": 262,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 8,
+              "sourceBodyChars": 8,
+              "elapsedMs": 43.599999994039536
+            },
+            {
+              "inputChars": 3154,
+              "schemaChars": 1916,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 30,
+              "sourceBodyChars": 30,
+              "elapsedMs": 43.099999994039536
+            },
+            {
+              "inputChars": 3239,
+              "schemaChars": 1917,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 36,
+              "sourceBodyChars": 36,
+              "elapsedMs": 42.89999997615814
+            }
+          ]
+        },
+        "decisionState": {
+          "taskSteps": [
+            {
+              "goal": "다음 화면으로 이동",
+              "checks": [
+                {
+                  "kind": "navigation",
+                  "text": "",
+                  "context": "",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "goal": "상품관리의 상품 수정 화면 열기",
+              "checks": [
+                {
+                  "kind": "heading",
+                  "text": "상품 수정",
+                  "context": "상품관리",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "currentStep": 2,
+          "verified": [
+            {
+              "step": 0,
+              "goal": "다음 화면으로 이동",
+              "observationId": "4c692ad8-ccc0-46ca-abe2-090bfcd0471d"
+            },
+            {
+              "step": 1,
+              "goal": "상품관리의 상품 수정 화면 열기",
+              "observationId": "e7b47943-deac-49c3-8bb9-21387f974e0a"
+            }
+          ],
+          "requiredPath": {
+            "parent": "상품관리",
+            "target": "상품 수정",
+            "requiresNavigation": true
+          },
+          "currentGoal": "All checks are verified. Return complete using EVIDENCE_OPTIONS; do not mutate the page."
+        }
+      },
+      "requests": [
+        {
+          "scenario": "closed",
+          "request": 1,
+          "decision": true,
+          "promptChars": 2772,
+          "outputChars": 262,
+          "elapsedMs": 40.76474999999982
+        },
+        {
+          "scenario": "closed",
+          "request": 2,
+          "decision": true,
+          "promptChars": 3154,
+          "outputChars": 74,
+          "elapsedMs": 41.20183300000008
+        },
+        {
+          "scenario": "closed",
+          "request": 3,
+          "decision": true,
+          "promptChars": 3239,
+          "outputChars": 74,
+          "elapsedMs": 40.9744169999999
+        }
+      ]
+    },
+    {
+      "scenario": "closed",
+      "mode": "decision",
+      "speed": "fast",
+      "extension": false,
+      "verified": true,
+      "actual": {
+        "destination": "correct",
+        "heading": "상품 수정",
+        "productValue": "테스트 상품",
+        "clicks": {
+          "next": 1,
+          "expand": 1,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "result": {
+        "status": "complete",
+        "message": "요청한 단계의 완료 조건을 확인했습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 1,
+              "statusSummary": "다음: 클릭합니다."
+            },
+            "targetIdentity": "22646b6f-9083-4e05-b98a-0bbb7e498385:1",
+            "success": true,
+            "executed": true,
+            "observationId": "b885539c-e4bf-4d27-82f5-6efad8e6b234",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "상품관리: 클릭합니다."
+            },
+            "targetIdentity": "22646b6f-9083-4e05-b98a-0bbb7e498385:5",
+            "success": true,
+            "executed": true,
+            "observationId": "64976afc-87a5-41eb-8a8f-5373d4779ba9",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 3,
+              "statusSummary": "상품 수정: 클릭합니다."
+            },
+            "targetIdentity": "22646b6f-9083-4e05-b98a-0bbb7e498385:7",
+            "success": true,
+            "executed": true,
+            "observationId": "5dc19dd6-f982-4d0c-97a9-8c9aeb601ded",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          }
+        ],
+        "completedSteps": 3,
+        "attempts": 4,
+        "executedActions": 3,
+        "metrics": {
+          "observationMs": 3.9000000059604645,
+          "modelMs": 132.60000002384186,
+          "executionMs": 4.399999976158142,
+          "feedbackMs": 0.29999998211860657,
+          "inputMs": 1.899999976158142,
+          "settleMs": 107.19999995827675,
+          "verificationMs": 0.10000002384185791,
+          "observations": 7,
+          "modelCalls": 3,
+          "totalMs": 250.60000002384186,
+          "requests": [
+            {
+              "inputChars": 2772,
+              "schemaChars": 3923,
+              "outputChars": 262,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 8,
+              "sourceBodyChars": 8,
+              "elapsedMs": 43.5
+            },
+            {
+              "inputChars": 3154,
+              "schemaChars": 1916,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 30,
+              "sourceBodyChars": 30,
+              "elapsedMs": 43
+            },
+            {
+              "inputChars": 3239,
+              "schemaChars": 1917,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 36,
+              "sourceBodyChars": 36,
+              "elapsedMs": 43.5
+            }
+          ]
+        },
+        "decisionState": {
+          "taskSteps": [
+            {
+              "goal": "다음 화면으로 이동",
+              "checks": [
+                {
+                  "kind": "navigation",
+                  "text": "",
+                  "context": "",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "goal": "상품관리의 상품 수정 화면 열기",
+              "checks": [
+                {
+                  "kind": "heading",
+                  "text": "상품 수정",
+                  "context": "상품관리",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "currentStep": 2,
+          "verified": [
+            {
+              "step": 0,
+              "goal": "다음 화면으로 이동",
+              "observationId": "9f12123a-9a1e-428c-99a0-0e1313dbcb46"
+            },
+            {
+              "step": 1,
+              "goal": "상품관리의 상품 수정 화면 열기",
+              "observationId": "ff58b7c2-edd3-4f85-b10b-e4cb12450ace"
+            }
+          ],
+          "requiredPath": {
+            "parent": "상품관리",
+            "target": "상품 수정",
+            "requiresNavigation": true
+          },
+          "currentGoal": "All checks are verified. Return complete using EVIDENCE_OPTIONS; do not mutate the page."
+        }
+      },
+      "requests": [
+        {
+          "scenario": "closed",
+          "request": 1,
+          "decision": true,
+          "promptChars": 2772,
+          "outputChars": 262,
+          "elapsedMs": 41.13966700000037
+        },
+        {
+          "scenario": "closed",
+          "request": 2,
+          "decision": true,
+          "promptChars": 3154,
+          "outputChars": 74,
+          "elapsedMs": 41.19358300000022
+        },
+        {
+          "scenario": "closed",
+          "request": 3,
+          "decision": true,
+          "promptChars": 3239,
+          "outputChars": 74,
+          "elapsedMs": 41.38875000000007
+        }
+      ]
+    },
+    {
+      "scenario": "closed",
+      "mode": "decision",
+      "speed": "normal",
+      "extension": false,
+      "verified": true,
+      "actual": {
+        "destination": "correct",
+        "heading": "상품 수정",
+        "productValue": "테스트 상품",
+        "clicks": {
+          "next": 1,
+          "expand": 1,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "result": {
+        "status": "complete",
+        "message": "요청한 단계의 완료 조건을 확인했습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 1,
+              "statusSummary": "다음: 클릭합니다."
+            },
+            "targetIdentity": "6be87299-a19d-4e66-84d6-6c43fe3a0901:1",
+            "success": true,
+            "executed": true,
+            "observationId": "b2b4c9fd-bdcc-4864-8b34-fe350feb0359",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "상품관리: 클릭합니다."
+            },
+            "targetIdentity": "6be87299-a19d-4e66-84d6-6c43fe3a0901:5",
+            "success": true,
+            "executed": true,
+            "observationId": "c2a9145f-abcb-425c-9d86-535c98a55d92",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 3,
+              "statusSummary": "상품 수정: 클릭합니다."
+            },
+            "targetIdentity": "6be87299-a19d-4e66-84d6-6c43fe3a0901:7",
+            "success": true,
+            "executed": true,
+            "observationId": "b47e3977-2e75-4f3e-8b21-d050c8f7d8e2",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          }
+        ],
+        "completedSteps": 3,
+        "attempts": 4,
+        "executedActions": 3,
+        "metrics": {
+          "observationMs": 4.0999999940395355,
+          "modelMs": 130.90000000596046,
+          "executionMs": 507.9999999701977,
+          "feedbackMs": 502.40000000596046,
+          "inputMs": 2.5000000298023224,
+          "settleMs": 602.4000000059605,
+          "verificationMs": 0.09999999403953552,
+          "observations": 7,
+          "modelCalls": 3,
+          "totalMs": 1248,
+          "requests": [
+            {
+              "inputChars": 2772,
+              "schemaChars": 3923,
+              "outputChars": 262,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 8,
+              "sourceBodyChars": 8,
+              "elapsedMs": 43.099999994039536
+            },
+            {
+              "inputChars": 3154,
+              "schemaChars": 1916,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 30,
+              "sourceBodyChars": 30,
+              "elapsedMs": 42.5
+            },
+            {
+              "inputChars": 3239,
+              "schemaChars": 1917,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 36,
+              "sourceBodyChars": 36,
+              "elapsedMs": 42.79999998211861
+            }
+          ]
+        },
+        "decisionState": {
+          "taskSteps": [
+            {
+              "goal": "다음 화면으로 이동",
+              "checks": [
+                {
+                  "kind": "navigation",
+                  "text": "",
+                  "context": "",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "goal": "상품관리의 상품 수정 화면 열기",
+              "checks": [
+                {
+                  "kind": "heading",
+                  "text": "상품 수정",
+                  "context": "상품관리",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "currentStep": 2,
+          "verified": [
+            {
+              "step": 0,
+              "goal": "다음 화면으로 이동",
+              "observationId": "f012d8f0-1773-4a4b-a20c-4dfcff5ed25e"
+            },
+            {
+              "step": 1,
+              "goal": "상품관리의 상품 수정 화면 열기",
+              "observationId": "53501178-7bb3-48bd-9307-a48179c93983"
+            }
+          ],
+          "requiredPath": {
+            "parent": "상품관리",
+            "target": "상품 수정",
+            "requiresNavigation": true
+          },
+          "currentGoal": "All checks are verified. Return complete using EVIDENCE_OPTIONS; do not mutate the page."
+        }
+      },
+      "requests": [
+        {
+          "scenario": "closed",
+          "request": 1,
+          "decision": true,
+          "promptChars": 2772,
+          "outputChars": 262,
+          "elapsedMs": 40.390041000000565
+        },
+        {
+          "scenario": "closed",
+          "request": 2,
+          "decision": true,
+          "promptChars": 3154,
+          "outputChars": 74,
+          "elapsedMs": 40.94383299999936
+        },
+        {
+          "scenario": "closed",
+          "request": 3,
+          "decision": true,
+          "promptChars": 3239,
+          "outputChars": 74,
+          "elapsedMs": 41.15779199999997
+        }
+      ]
+    },
+    {
+      "scenario": "closed",
+      "mode": "normal",
+      "speed": "normal",
+      "extension": false,
+      "verified": true,
+      "actual": {
+        "destination": "correct",
+        "heading": "상품 수정",
+        "productValue": "테스트 상품",
+        "clicks": {
+          "next": 1,
+          "expand": 1,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "result": {
+        "status": "complete",
+        "message": "상품관리의 상품 수정 화면을 열었습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 1,
+              "statusSummary": "다음: 클릭합니다."
+            },
+            "targetIdentity": "599aeb23-c562-443b-a859-8047c6b97598:1",
+            "success": true,
+            "executed": true,
+            "observationId": "a0934445-3bb1-4768-b703-203dfc5d2596",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "상품관리: 클릭합니다."
+            },
+            "targetIdentity": "599aeb23-c562-443b-a859-8047c6b97598:5",
+            "success": true,
+            "executed": true,
+            "observationId": "cbcd494d-66c7-498f-930c-840e50147e96",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 3,
+              "statusSummary": "상품 수정: 클릭합니다."
+            },
+            "targetIdentity": "599aeb23-c562-443b-a859-8047c6b97598:7",
+            "success": true,
+            "executed": true,
+            "observationId": "9dea4e0a-bbaa-4ff0-b6cc-1f946f0d74b6",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "complete",
+              "statusSummary": "상품관리의 상품 수정 화면을 열었습니다.",
+              "evidence": [
+                "상품명"
+              ]
+            },
+            "success": true,
+            "evidence": [
+              "상품명"
+            ],
+            "message": "상품관리의 상품 수정 화면을 열었습니다."
+          }
+        ],
+        "completedSteps": 3,
+        "attempts": 4,
+        "executedActions": 3,
+        "metrics": {
+          "observationMs": 4.5999999940395355,
+          "modelMs": 175,
+          "executionMs": 508.80000004172325,
+          "feedbackMs": 503.39999997615814,
+          "inputMs": 2.9000000059604645,
+          "settleMs": 602.5,
+          "verificationMs": 0.19999998807907104,
+          "observations": 7,
+          "modelCalls": 4,
+          "totalMs": 1293.800000011921,
+          "requests": [
+            {
+              "inputChars": 1807,
+              "schemaChars": 1782,
+              "outputChars": 46,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 8,
+              "sourceBodyChars": 8,
+              "elapsedMs": 43.70000001788139
+            },
+            {
+              "inputChars": 2095,
+              "schemaChars": 1795,
+              "outputChars": 46,
+              "available": 2,
+              "sent": 2,
+              "bodyChars": 30,
+              "sourceBodyChars": 30,
+              "elapsedMs": 42.69999998807907
+            },
+            {
+              "inputChars": 2329,
+              "schemaChars": 1799,
+              "outputChars": 46,
+              "available": 3,
+              "sent": 3,
+              "bodyChars": 36,
+              "sourceBodyChars": 36,
+              "elapsedMs": 42.70000001788139
+            },
+            {
+              "inputChars": 2485,
+              "schemaChars": 2059,
+              "outputChars": 85,
+              "available": 4,
+              "sent": 4,
+              "bodyChars": 31,
+              "sourceBodyChars": 31,
+              "elapsedMs": 43
+            }
+          ]
+        }
+      },
+      "requests": [
+        {
+          "scenario": "closed",
+          "request": 1,
+          "decision": false,
+          "promptChars": 1807,
+          "outputChars": 46,
+          "elapsedMs": 41.2559169999995
+        },
+        {
+          "scenario": "closed",
+          "request": 2,
+          "decision": false,
+          "promptChars": 2095,
+          "outputChars": 46,
+          "elapsedMs": 41.18666699999994
+        },
+        {
+          "scenario": "closed",
+          "request": 3,
+          "decision": false,
+          "promptChars": 2329,
+          "outputChars": 46,
+          "elapsedMs": 41.07633299999998
+        },
+        {
+          "scenario": "closed",
+          "request": 4,
+          "decision": false,
+          "promptChars": 2485,
+          "outputChars": 85,
+          "elapsedMs": 41.1714579999998
+        }
+      ]
+    },
+    {
+      "scenario": "closed",
+      "mode": "normal",
+      "speed": "normal",
+      "extension": false,
+      "verified": true,
+      "actual": {
+        "destination": "correct",
+        "heading": "상품 수정",
+        "productValue": "테스트 상품",
+        "clicks": {
+          "next": 1,
+          "expand": 1,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "result": {
+        "status": "complete",
+        "message": "상품관리의 상품 수정 화면을 열었습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 1,
+              "statusSummary": "다음: 클릭합니다."
+            },
+            "targetIdentity": "62db20ba-dda5-40eb-8bb0-05c6f61cb8b4:1",
+            "success": true,
+            "executed": true,
+            "observationId": "051bb869-a2ac-45cb-aa74-1e2ece48cdd1",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "상품관리: 클릭합니다."
+            },
+            "targetIdentity": "62db20ba-dda5-40eb-8bb0-05c6f61cb8b4:5",
+            "success": true,
+            "executed": true,
+            "observationId": "fbf1fa8d-e13e-441c-b560-a238d1a53353",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 3,
+              "statusSummary": "상품 수정: 클릭합니다."
+            },
+            "targetIdentity": "62db20ba-dda5-40eb-8bb0-05c6f61cb8b4:7",
+            "success": true,
+            "executed": true,
+            "observationId": "e8e6d9a2-cd86-440c-86a2-34f215fdc0ee",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "complete",
+              "statusSummary": "상품관리의 상품 수정 화면을 열었습니다.",
+              "evidence": [
+                "상품명"
+              ]
+            },
+            "success": true,
+            "evidence": [
+              "상품명"
+            ],
+            "message": "상품관리의 상품 수정 화면을 열었습니다."
+          }
+        ],
+        "completedSteps": 3,
+        "attempts": 4,
+        "executedActions": 3,
+        "metrics": {
+          "observationMs": 4.300000011920929,
+          "modelMs": 173.90000000596046,
+          "executionMs": 508.89999997615814,
+          "feedbackMs": 503.7000000178814,
+          "inputMs": 2.5999999940395355,
+          "settleMs": 602.1999999582767,
+          "verificationMs": 0.10000002384185791,
+          "observations": 7,
+          "modelCalls": 4,
+          "totalMs": 1292.0999999940395,
+          "requests": [
+            {
+              "inputChars": 1807,
+              "schemaChars": 1782,
+              "outputChars": 46,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 8,
+              "sourceBodyChars": 8,
+              "elapsedMs": 43.10000002384186
+            },
+            {
+              "inputChars": 2095,
+              "schemaChars": 1795,
+              "outputChars": 46,
+              "available": 2,
+              "sent": 2,
+              "bodyChars": 30,
+              "sourceBodyChars": 30,
+              "elapsedMs": 43
+            },
+            {
+              "inputChars": 2329,
+              "schemaChars": 1799,
+              "outputChars": 46,
+              "available": 3,
+              "sent": 3,
+              "bodyChars": 36,
+              "sourceBodyChars": 36,
+              "elapsedMs": 42.69999998807907
+            },
+            {
+              "inputChars": 2485,
+              "schemaChars": 2059,
+              "outputChars": 85,
+              "available": 4,
+              "sent": 4,
+              "bodyChars": 31,
+              "sourceBodyChars": 31,
+              "elapsedMs": 42.69999998807907
+            }
+          ]
+        }
+      },
+      "requests": [
+        {
+          "scenario": "closed",
+          "request": 1,
+          "decision": false,
+          "promptChars": 1807,
+          "outputChars": 46,
+          "elapsedMs": 40.63379199999963
+        },
+        {
+          "scenario": "closed",
+          "request": 2,
+          "decision": false,
+          "promptChars": 2095,
+          "outputChars": 46,
+          "elapsedMs": 41.1451249999991
+        },
+        {
+          "scenario": "closed",
+          "request": 3,
+          "decision": false,
+          "promptChars": 2329,
+          "outputChars": 46,
+          "elapsedMs": 41.11683300000004
+        },
+        {
+          "scenario": "closed",
+          "request": 4,
+          "decision": false,
+          "promptChars": 2485,
+          "outputChars": 85,
+          "elapsedMs": 41.15716699999939
+        }
+      ]
+    },
+    {
+      "scenario": "closed",
+      "mode": "decision",
+      "speed": "normal",
+      "extension": false,
+      "verified": true,
+      "actual": {
+        "destination": "correct",
+        "heading": "상품 수정",
+        "productValue": "테스트 상품",
+        "clicks": {
+          "next": 1,
+          "expand": 1,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "result": {
+        "status": "complete",
+        "message": "요청한 단계의 완료 조건을 확인했습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 1,
+              "statusSummary": "다음: 클릭합니다."
+            },
+            "targetIdentity": "07c46a57-89d1-4bb5-ae96-5e0f977b9ba9:1",
+            "success": true,
+            "executed": true,
+            "observationId": "78b598ba-19cc-4ba1-913d-17ed2a56a22d",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "상품관리: 클릭합니다."
+            },
+            "targetIdentity": "07c46a57-89d1-4bb5-ae96-5e0f977b9ba9:5",
+            "success": true,
+            "executed": true,
+            "observationId": "cbb1dae2-6f0c-418d-8cc2-daa94266280d",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 3,
+              "statusSummary": "상품 수정: 클릭합니다."
+            },
+            "targetIdentity": "07c46a57-89d1-4bb5-ae96-5e0f977b9ba9:7",
+            "success": true,
+            "executed": true,
+            "observationId": "1c984346-fb61-400a-a357-bbd7d4a63617",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          }
+        ],
+        "completedSteps": 3,
+        "attempts": 4,
+        "executedActions": 3,
+        "metrics": {
+          "observationMs": 3.999999910593033,
+          "modelMs": 131.2000000178814,
+          "executionMs": 516.0000000298023,
+          "feedbackMs": 510.7999999821186,
+          "inputMs": 2.7000000178813934,
+          "settleMs": 602.6000000238419,
+          "verificationMs": 0.30000004172325134,
+          "observations": 7,
+          "modelCalls": 3,
+          "totalMs": 1256.699999988079,
+          "requests": [
+            {
+              "inputChars": 2772,
+              "schemaChars": 3923,
+              "outputChars": 262,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 8,
+              "sourceBodyChars": 8,
+              "elapsedMs": 42.60000002384186
+            },
+            {
+              "inputChars": 3154,
+              "schemaChars": 1916,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 30,
+              "sourceBodyChars": 30,
+              "elapsedMs": 43.099999994039536
+            },
+            {
+              "inputChars": 3239,
+              "schemaChars": 1917,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 36,
+              "sourceBodyChars": 36,
+              "elapsedMs": 43
+            }
+          ]
+        },
+        "decisionState": {
+          "taskSteps": [
+            {
+              "goal": "다음 화면으로 이동",
+              "checks": [
+                {
+                  "kind": "navigation",
+                  "text": "",
+                  "context": "",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "goal": "상품관리의 상품 수정 화면 열기",
+              "checks": [
+                {
+                  "kind": "heading",
+                  "text": "상품 수정",
+                  "context": "상품관리",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "currentStep": 2,
+          "verified": [
+            {
+              "step": 0,
+              "goal": "다음 화면으로 이동",
+              "observationId": "a52ea15b-78c2-4ff5-8118-c6442400f517"
+            },
+            {
+              "step": 1,
+              "goal": "상품관리의 상품 수정 화면 열기",
+              "observationId": "04971fce-a7f4-4fa4-9fe1-24017541a5ad"
+            }
+          ],
+          "requiredPath": {
+            "parent": "상품관리",
+            "target": "상품 수정",
+            "requiresNavigation": true
+          },
+          "currentGoal": "All checks are verified. Return complete using EVIDENCE_OPTIONS; do not mutate the page."
+        }
+      },
+      "requests": [
+        {
+          "scenario": "closed",
+          "request": 1,
+          "decision": true,
+          "promptChars": 2772,
+          "outputChars": 262,
+          "elapsedMs": 40.30812499999956
+        },
+        {
+          "scenario": "closed",
+          "request": 2,
+          "decision": true,
+          "promptChars": 3154,
+          "outputChars": 74,
+          "elapsedMs": 41.173415999999634
+        },
+        {
+          "scenario": "closed",
+          "request": 3,
+          "decision": true,
+          "promptChars": 3239,
+          "outputChars": 74,
+          "elapsedMs": 41.33062500000051
+        }
+      ]
+    },
+    {
+      "scenario": "closed",
+      "mode": "decision",
+      "speed": "fast",
+      "extension": false,
+      "verified": true,
+      "actual": {
+        "destination": "correct",
+        "heading": "상품 수정",
+        "productValue": "테스트 상품",
+        "clicks": {
+          "next": 1,
+          "expand": 1,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "result": {
+        "status": "complete",
+        "message": "요청한 단계의 완료 조건을 확인했습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 1,
+              "statusSummary": "다음: 클릭합니다."
+            },
+            "targetIdentity": "ca7851ff-0750-46b0-9f00-0441632a767e:1",
+            "success": true,
+            "executed": true,
+            "observationId": "9684dcc2-7fd7-463f-8215-17e66f30c6f0",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "상품관리: 클릭합니다."
+            },
+            "targetIdentity": "ca7851ff-0750-46b0-9f00-0441632a767e:5",
+            "success": true,
+            "executed": true,
+            "observationId": "64a1679b-3ead-4f99-9ec9-4109fb44a56f",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 3,
+              "statusSummary": "상품 수정: 클릭합니다."
+            },
+            "targetIdentity": "ca7851ff-0750-46b0-9f00-0441632a767e:7",
+            "success": true,
+            "executed": true,
+            "observationId": "bd77b4a7-890d-4a72-8be0-d869cf0a389b",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          }
+        ],
+        "completedSteps": 3,
+        "attempts": 4,
+        "executedActions": 3,
+        "metrics": {
+          "observationMs": 4,
+          "modelMs": 130.99999997019768,
+          "executionMs": 4.699999988079071,
+          "feedbackMs": 0.19999998807907104,
+          "inputMs": 2.2000000178813934,
+          "settleMs": 107.90000000596046,
+          "verificationMs": 0,
+          "observations": 7,
+          "modelCalls": 3,
+          "totalMs": 250,
+          "requests": [
+            {
+              "inputChars": 2772,
+              "schemaChars": 3923,
+              "outputChars": 262,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 8,
+              "sourceBodyChars": 8,
+              "elapsedMs": 43.69999998807907
+            },
+            {
+              "inputChars": 3154,
+              "schemaChars": 1916,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 30,
+              "sourceBodyChars": 30,
+              "elapsedMs": 42.099999994039536
+            },
+            {
+              "inputChars": 3239,
+              "schemaChars": 1917,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 36,
+              "sourceBodyChars": 36,
+              "elapsedMs": 42.69999998807907
+            }
+          ]
+        },
+        "decisionState": {
+          "taskSteps": [
+            {
+              "goal": "다음 화면으로 이동",
+              "checks": [
+                {
+                  "kind": "navigation",
+                  "text": "",
+                  "context": "",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "goal": "상품관리의 상품 수정 화면 열기",
+              "checks": [
+                {
+                  "kind": "heading",
+                  "text": "상품 수정",
+                  "context": "상품관리",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "currentStep": 2,
+          "verified": [
+            {
+              "step": 0,
+              "goal": "다음 화면으로 이동",
+              "observationId": "37c4c029-9fb3-42e2-a7fe-f476476ec51d"
+            },
+            {
+              "step": 1,
+              "goal": "상품관리의 상품 수정 화면 열기",
+              "observationId": "8ed672e8-606e-4ba4-b96e-f5fe3d299cee"
+            }
+          ],
+          "requiredPath": {
+            "parent": "상품관리",
+            "target": "상품 수정",
+            "requiresNavigation": true
+          },
+          "currentGoal": "All checks are verified. Return complete using EVIDENCE_OPTIONS; do not mutate the page."
+        }
+      },
+      "requests": [
+        {
+          "scenario": "closed",
+          "request": 1,
+          "decision": true,
+          "promptChars": 2772,
+          "outputChars": 262,
+          "elapsedMs": 41.201624999999694
+        },
+        {
+          "scenario": "closed",
+          "request": 2,
+          "decision": true,
+          "promptChars": 3154,
+          "outputChars": 74,
+          "elapsedMs": 40.2364579999994
+        },
+        {
+          "scenario": "closed",
+          "request": 3,
+          "decision": true,
+          "promptChars": 3239,
+          "outputChars": 74,
+          "elapsedMs": 41.121083
+        }
+      ]
+    },
+    {
+      "scenario": "open",
+      "mode": "decision",
+      "speed": "fast",
+      "extension": false,
+      "verified": true,
+      "actual": {
+        "destination": "correct",
+        "heading": "상품 수정",
+        "productValue": "테스트 상품",
+        "clicks": {
+          "next": 1,
+          "expand": 0,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "result": {
+        "status": "complete",
+        "message": "요청한 단계의 완료 조건을 확인했습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 1,
+              "statusSummary": "다음: 클릭합니다."
+            },
+            "targetIdentity": "3e769613-4d5a-404f-ad36-f213bc674085:1",
+            "success": true,
+            "executed": true,
+            "observationId": "5e0d3bf8-fdee-4d9f-9167-0b8eceb303a0",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 3,
+              "statusSummary": "상품 수정: 클릭합니다."
+            },
+            "targetIdentity": "3e769613-4d5a-404f-ad36-f213bc674085:7",
+            "success": true,
+            "executed": true,
+            "observationId": "4ea26f96-8fa3-48d9-bd57-6f6c70fcb3c9",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          }
+        ],
+        "completedSteps": 2,
+        "attempts": 3,
+        "executedActions": 2,
+        "metrics": {
+          "observationMs": 3.399999976158142,
+          "modelMs": 88.40000003576279,
+          "executionMs": 3.5,
+          "feedbackMs": 0.30000001192092896,
+          "inputMs": 1.5999999940395355,
+          "settleMs": 72.09999999403954,
+          "verificationMs": 0,
+          "observations": 5,
+          "modelCalls": 2,
+          "totalMs": 169.59999999403954,
+          "requests": [
+            {
+              "inputChars": 2772,
+              "schemaChars": 3923,
+              "outputChars": 262,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 8,
+              "sourceBodyChars": 8,
+              "elapsedMs": 43.400000005960464
+            },
+            {
+              "inputChars": 3143,
+              "schemaChars": 1917,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 36,
+              "sourceBodyChars": 36,
+              "elapsedMs": 42.69999998807907
+            }
+          ]
+        },
+        "decisionState": {
+          "taskSteps": [
+            {
+              "goal": "다음 화면으로 이동",
+              "checks": [
+                {
+                  "kind": "navigation",
+                  "text": "",
+                  "context": "",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "goal": "상품관리의 상품 수정 화면 열기",
+              "checks": [
+                {
+                  "kind": "heading",
+                  "text": "상품 수정",
+                  "context": "상품관리",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "currentStep": 2,
+          "verified": [
+            {
+              "step": 0,
+              "goal": "다음 화면으로 이동",
+              "observationId": "ae207200-7d64-4d61-a160-86afa053d3fd"
+            },
+            {
+              "step": 1,
+              "goal": "상품관리의 상품 수정 화면 열기",
+              "observationId": "edc33275-8b7f-4bc6-b3cf-085ccc76deca"
+            }
+          ],
+          "requiredPath": {
+            "parent": "상품관리",
+            "target": "상품 수정",
+            "requiresNavigation": true
+          },
+          "currentGoal": "All checks are verified. Return complete using EVIDENCE_OPTIONS; do not mutate the page."
+        }
+      },
+      "requests": [
+        {
+          "scenario": "open",
+          "request": 1,
+          "decision": true,
+          "promptChars": 2772,
+          "outputChars": 262,
+          "elapsedMs": 40.38824999999997
+        },
+        {
+          "scenario": "open",
+          "request": 2,
+          "decision": true,
+          "promptChars": 3143,
+          "outputChars": 74,
+          "elapsedMs": 40.89875000000029
+        }
+      ]
+    },
+    {
+      "scenario": "delayed",
+      "mode": "decision",
+      "speed": "fast",
+      "extension": false,
+      "verified": true,
+      "actual": {
+        "destination": "correct",
+        "heading": "상품 수정",
+        "productValue": "테스트 상품",
+        "clicks": {
+          "next": 1,
+          "expand": 1,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "result": {
+        "status": "complete",
+        "message": "요청한 단계의 완료 조건을 확인했습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 1,
+              "statusSummary": "다음: 클릭합니다."
+            },
+            "targetIdentity": "f800f8c1-e9cb-4b74-8263-7d423374a0ad:1",
+            "success": true,
+            "executed": true,
+            "observationId": "051a1adc-6bb6-4ded-b8c6-691f488d7857",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "상품관리: 클릭합니다."
+            },
+            "targetIdentity": "f800f8c1-e9cb-4b74-8263-7d423374a0ad:5",
+            "success": true,
+            "executed": true,
+            "observationId": "0a470166-2305-4a26-b41d-0bbfd0c3fe84",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 3,
+              "statusSummary": "상품 수정: 클릭합니다."
+            },
+            "targetIdentity": "f800f8c1-e9cb-4b74-8263-7d423374a0ad:7",
+            "success": true,
+            "executed": true,
+            "observationId": "1c030562-30fc-4b2a-b8c4-d929981bf1ae",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          }
+        ],
+        "completedSteps": 3,
+        "attempts": 4,
+        "executedActions": 3,
+        "metrics": {
+          "observationMs": 6.000000029802322,
+          "modelMs": 131.20000004768372,
+          "executionMs": 4.600000023841858,
+          "feedbackMs": 0.6000000238418579,
+          "inputMs": 1.9000000059604645,
+          "settleMs": 323.69999995827675,
+          "verificationMs": 0.19999998807907104,
+          "observations": 13,
+          "modelCalls": 3,
+          "totalMs": 468.40000000596046,
+          "requests": [
+            {
+              "inputChars": 2772,
+              "schemaChars": 3923,
+              "outputChars": 262,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 8,
+              "sourceBodyChars": 8,
+              "elapsedMs": 43.599999994039536
+            },
+            {
+              "inputChars": 3154,
+              "schemaChars": 1916,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 30,
+              "sourceBodyChars": 30,
+              "elapsedMs": 42.29999998211861
+            },
+            {
+              "inputChars": 3239,
+              "schemaChars": 1917,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 36,
+              "sourceBodyChars": 36,
+              "elapsedMs": 42.80000001192093
+            }
+          ]
+        },
+        "decisionState": {
+          "taskSteps": [
+            {
+              "goal": "다음 화면으로 이동",
+              "checks": [
+                {
+                  "kind": "navigation",
+                  "text": "",
+                  "context": "",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "goal": "상품관리의 상품 수정 화면 열기",
+              "checks": [
+                {
+                  "kind": "heading",
+                  "text": "상품 수정",
+                  "context": "상품관리",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "currentStep": 2,
+          "verified": [
+            {
+              "step": 0,
+              "goal": "다음 화면으로 이동",
+              "observationId": "61259ee0-25b5-4b1e-a7c4-5338c273c53d"
+            },
+            {
+              "step": 1,
+              "goal": "상품관리의 상품 수정 화면 열기",
+              "observationId": "8ce8a221-afe1-4f37-a104-78dcd398301d"
+            }
+          ],
+          "requiredPath": {
+            "parent": "상품관리",
+            "target": "상품 수정",
+            "requiresNavigation": true
+          },
+          "currentGoal": "All checks are verified. Return complete using EVIDENCE_OPTIONS; do not mutate the page."
+        }
+      },
+      "requests": [
+        {
+          "scenario": "delayed",
+          "request": 1,
+          "decision": true,
+          "promptChars": 2772,
+          "outputChars": 262,
+          "elapsedMs": 41.16166700000031
+        },
+        {
+          "scenario": "delayed",
+          "request": 2,
+          "decision": true,
+          "promptChars": 3154,
+          "outputChars": 74,
+          "elapsedMs": 40.70291600000019
+        },
+        {
+          "scenario": "delayed",
+          "request": 3,
+          "decision": true,
+          "promptChars": 3239,
+          "outputChars": 74,
+          "elapsedMs": 41.15929200000028
+        }
+      ]
+    },
+    {
+      "scenario": "stale",
+      "mode": "decision",
+      "speed": "fast",
+      "extension": false,
+      "verified": true,
+      "actual": {
+        "destination": "correct",
+        "heading": "상품 수정",
+        "productValue": "테스트 상품",
+        "clicks": {
+          "next": 1,
+          "expand": 1,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "result": {
+        "status": "complete",
+        "message": "요청한 단계의 완료 조건을 확인했습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 1,
+              "statusSummary": "다음: 클릭합니다."
+            },
+            "success": false,
+            "message": "대상의 이름·소속·값이 변경되었습니다. 새 관찰이 필요합니다."
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 1,
+              "statusSummary": "다음 (갱신): 클릭합니다."
+            },
+            "targetIdentity": "de84d71e-0d91-4bc5-aeda-98b3b6350ca7:1",
+            "success": true,
+            "executed": true,
+            "observationId": "7e44bdeb-5357-4e87-8117-b3d8541885d0",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "상품관리: 클릭합니다."
+            },
+            "targetIdentity": "de84d71e-0d91-4bc5-aeda-98b3b6350ca7:5",
+            "success": true,
+            "executed": true,
+            "observationId": "7306ca6b-b58d-4692-87e9-d703fbbcce9d",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 3,
+              "statusSummary": "상품 수정: 클릭합니다."
+            },
+            "targetIdentity": "de84d71e-0d91-4bc5-aeda-98b3b6350ca7:7",
+            "success": true,
+            "executed": true,
+            "observationId": "d2a41099-5d18-4a04-a5a2-e2917d5a012a",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          }
+        ],
+        "completedSteps": 3,
+        "attempts": 5,
+        "executedActions": 3,
+        "metrics": {
+          "observationMs": 4.300000011920929,
+          "modelMs": 176,
+          "executionMs": 6.9000000059604645,
+          "feedbackMs": 0.5,
+          "inputMs": 2.0999999940395355,
+          "settleMs": 108.40000000596046,
+          "verificationMs": 0.09999999403953552,
+          "observations": 8,
+          "modelCalls": 4,
+          "totalMs": 298.80000001192093,
+          "requests": [
+            {
+              "inputChars": 2772,
+              "schemaChars": 3923,
+              "outputChars": 262,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 8,
+              "sourceBodyChars": 8,
+              "elapsedMs": 44.69999998807907
+            },
+            {
+              "inputChars": 3032,
+              "schemaChars": 1920,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 13,
+              "sourceBodyChars": 13,
+              "elapsedMs": 42.69999998807907
+            },
+            {
+              "inputChars": 3255,
+              "schemaChars": 1916,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 30,
+              "sourceBodyChars": 30,
+              "elapsedMs": 42.900000005960464
+            },
+            {
+              "inputChars": 3239,
+              "schemaChars": 1917,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 36,
+              "sourceBodyChars": 36,
+              "elapsedMs": 43
+            }
+          ]
+        },
+        "decisionState": {
+          "taskSteps": [
+            {
+              "goal": "다음 화면으로 이동",
+              "checks": [
+                {
+                  "kind": "navigation",
+                  "text": "",
+                  "context": "",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "goal": "상품관리의 상품 수정 화면 열기",
+              "checks": [
+                {
+                  "kind": "heading",
+                  "text": "상품 수정",
+                  "context": "상품관리",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "currentStep": 2,
+          "verified": [
+            {
+              "step": 0,
+              "goal": "다음 화면으로 이동",
+              "observationId": "718312da-bc04-44ee-b7fb-4537ceb68372"
+            },
+            {
+              "step": 1,
+              "goal": "상품관리의 상품 수정 화면 열기",
+              "observationId": "dc033baa-d96f-4f0f-b83c-95f275bd89a7"
+            }
+          ],
+          "requiredPath": {
+            "parent": "상품관리",
+            "target": "상품 수정",
+            "requiresNavigation": true
+          },
+          "currentGoal": "All checks are verified. Return complete using EVIDENCE_OPTIONS; do not mutate the page."
+        }
+      },
+      "requests": [
+        {
+          "scenario": "stale",
+          "request": 1,
+          "decision": true,
+          "promptChars": 2772,
+          "outputChars": 262,
+          "elapsedMs": 42.05670800000007
+        },
+        {
+          "scenario": "stale",
+          "request": 2,
+          "decision": true,
+          "promptChars": 3032,
+          "outputChars": 74,
+          "elapsedMs": 41.17104199999994
+        },
+        {
+          "scenario": "stale",
+          "request": 3,
+          "decision": true,
+          "promptChars": 3255,
+          "outputChars": 74,
+          "elapsedMs": 41.129000000000815
+        },
+        {
+          "scenario": "stale",
+          "request": 4,
+          "decision": true,
+          "promptChars": 3239,
+          "outputChars": 74,
+          "elapsedMs": 41.220665999999255
+        }
+      ]
+    },
+    {
+      "scenario": "overlay",
+      "mode": "decision",
+      "speed": "fast",
+      "extension": false,
+      "verified": true,
+      "actual": {
+        "destination": "correct",
+        "heading": "상품 수정",
+        "productValue": "테스트 상품",
+        "clicks": {
+          "next": 1,
+          "expand": 1,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "result": {
+        "status": "complete",
+        "message": "요청한 단계의 완료 조건을 확인했습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 1,
+              "statusSummary": "다음: 클릭합니다."
+            },
+            "success": false,
+            "message": "대상이 다른 요소에 가려졌습니다. 새 관찰이 필요합니다."
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 1,
+              "statusSummary": "다음: 클릭합니다."
+            },
+            "targetIdentity": "753a2575-c4d7-469f-895b-afb68060a66b:1",
+            "success": true,
+            "executed": true,
+            "observationId": "71320572-863e-444e-9552-15d68b570995",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "상품관리: 클릭합니다."
+            },
+            "targetIdentity": "753a2575-c4d7-469f-895b-afb68060a66b:5",
+            "success": true,
+            "executed": true,
+            "observationId": "16801b97-05a3-4833-8b97-f90ccb658c31",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 3,
+              "statusSummary": "상품 수정: 클릭합니다."
+            },
+            "targetIdentity": "753a2575-c4d7-469f-895b-afb68060a66b:7",
+            "success": true,
+            "executed": true,
+            "observationId": "869ffa78-2ce1-4f94-a1d7-0e2b18082bb2",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          }
+        ],
+        "completedSteps": 3,
+        "attempts": 5,
+        "executedActions": 3,
+        "metrics": {
+          "observationMs": 4.399999916553497,
+          "modelMs": 177.09999999403954,
+          "executionMs": 4.9000000059604645,
+          "feedbackMs": 0.29999998211860657,
+          "inputMs": 1.800000011920929,
+          "settleMs": 107.39999997615814,
+          "verificationMs": 0.20000001788139343,
+          "observations": 8,
+          "modelCalls": 4,
+          "totalMs": 297.09999999403954,
+          "requests": [
+            {
+              "inputChars": 2772,
+              "schemaChars": 3923,
+              "outputChars": 262,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 8,
+              "sourceBodyChars": 8,
+              "elapsedMs": 45.10000002384186
+            },
+            {
+              "inputChars": 3012,
+              "schemaChars": 1915,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 8,
+              "sourceBodyChars": 8,
+              "elapsedMs": 43.29999998211861
+            },
+            {
+              "inputChars": 3252,
+              "schemaChars": 1916,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 30,
+              "sourceBodyChars": 30,
+              "elapsedMs": 42.79999998211861
+            },
+            {
+              "inputChars": 3239,
+              "schemaChars": 1917,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 36,
+              "sourceBodyChars": 36,
+              "elapsedMs": 43.099999994039536
+            }
+          ]
+        },
+        "decisionState": {
+          "taskSteps": [
+            {
+              "goal": "다음 화면으로 이동",
+              "checks": [
+                {
+                  "kind": "navigation",
+                  "text": "",
+                  "context": "",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "goal": "상품관리의 상품 수정 화면 열기",
+              "checks": [
+                {
+                  "kind": "heading",
+                  "text": "상품 수정",
+                  "context": "상품관리",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "currentStep": 2,
+          "verified": [
+            {
+              "step": 0,
+              "goal": "다음 화면으로 이동",
+              "observationId": "81455b09-ea58-49dd-867b-6e937502b93e"
+            },
+            {
+              "step": 1,
+              "goal": "상품관리의 상품 수정 화면 열기",
+              "observationId": "3e10a6d0-b8c5-4c46-b129-1e94114f5bc0"
+            }
+          ],
+          "requiredPath": {
+            "parent": "상품관리",
+            "target": "상품 수정",
+            "requiresNavigation": true
+          },
+          "currentGoal": "All checks are verified. Return complete using EVIDENCE_OPTIONS; do not mutate the page."
+        }
+      },
+      "requests": [
+        {
+          "scenario": "overlay",
+          "request": 1,
+          "decision": true,
+          "promptChars": 2772,
+          "outputChars": 262,
+          "elapsedMs": 42.933083000001716
+        },
+        {
+          "scenario": "overlay",
+          "request": 2,
+          "decision": true,
+          "promptChars": 3012,
+          "outputChars": 74,
+          "elapsedMs": 41.87908400000015
+        },
+        {
+          "scenario": "overlay",
+          "request": 3,
+          "decision": true,
+          "promptChars": 3252,
+          "outputChars": 74,
+          "elapsedMs": 41.165750000000116
+        },
+        {
+          "scenario": "overlay",
+          "request": 4,
+          "decision": true,
+          "promptChars": 3239,
+          "outputChars": 74,
+          "elapsedMs": 41.39341699999932
+        }
+      ]
+    },
+    {
+      "scenario": "navigation",
+      "mode": "decision",
+      "speed": "fast",
+      "extension": true,
+      "verified": true,
+      "actual": {
+        "destination": "correct",
+        "heading": "상품 수정",
+        "productValue": "테스트 상품",
+        "clicks": {
+          "next": 0,
+          "expand": 1,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "result": {
+        "status": "complete",
+        "message": "요청한 단계의 완료 조건을 확인했습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 1,
+              "statusSummary": "다음: 클릭합니다."
+            },
+            "targetIdentity": "464af01a-32f3-40f3-9827-44d77632e512:1",
+            "success": true,
+            "executed": true,
+            "observationId": "88beb526-e118-4dc1-88a5-303bbcef5726",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "상품관리: 클릭합니다."
+            },
+            "targetIdentity": "1a1e40c6-5a8c-442e-854c-b9044665ce27:3",
+            "success": true,
+            "executed": true,
+            "observationId": "80226743-e66f-402e-933b-8f0cd86c7099",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 3,
+              "statusSummary": "상품 수정: 클릭합니다."
+            },
+            "targetIdentity": "1a1e40c6-5a8c-442e-854c-b9044665ce27:5",
+            "success": true,
+            "executed": true,
+            "observationId": "e10c596d-6b7b-498f-93a2-254f9b1cc270",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          }
+        ],
+        "completedSteps": 3,
+        "attempts": 4,
+        "executedActions": 3,
+        "metrics": {
+          "observationMs": 26.299999922513962,
+          "modelMs": 132.2000000178814,
+          "executionMs": 12.399999976158142,
+          "feedbackMs": 1.800000011920929,
+          "inputMs": 2.2000000178813934,
+          "settleMs": 110.2999999821186,
+          "verificationMs": 0.10000002384185791,
+          "observations": 7,
+          "modelCalls": 3,
+          "totalMs": 284.90000000596046,
+          "requests": [
+            {
+              "inputChars": 2770,
+              "schemaChars": 4109,
+              "outputChars": 262,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 8,
+              "sourceBodyChars": 8,
+              "elapsedMs": 44.599999994039536
+            },
+            {
+              "inputChars": 3164,
+              "schemaChars": 2102,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 30,
+              "sourceBodyChars": 30,
+              "elapsedMs": 42.69999998807907
+            },
+            {
+              "inputChars": 3249,
+              "schemaChars": 2103,
+              "outputChars": 74,
+              "available": 1,
+              "sent": 1,
+              "bodyChars": 36,
+              "sourceBodyChars": 36,
+              "elapsedMs": 42.30000001192093
+            }
+          ]
+        },
+        "decisionState": {
+          "taskSteps": [
+            {
+              "goal": "다음 화면으로 이동",
+              "checks": [
+                {
+                  "kind": "navigation",
+                  "text": "",
+                  "context": "",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "goal": "상품관리의 상품 수정 화면 열기",
+              "checks": [
+                {
+                  "kind": "heading",
+                  "text": "상품 수정",
+                  "context": "상품관리",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "currentStep": 2,
+          "verified": [
+            {
+              "step": 0,
+              "goal": "다음 화면으로 이동",
+              "observationId": "e47c397a-3c82-4f6b-8172-6ddeae14bb84"
+            },
+            {
+              "step": 1,
+              "goal": "상품관리의 상품 수정 화면 열기",
+              "observationId": "b104bfdb-54e6-4c6f-a906-9af351ae8beb"
+            }
+          ],
+          "requiredPath": {
+            "parent": "상품관리",
+            "target": "상품 수정",
+            "requiresNavigation": true
+          },
+          "currentGoal": "All checks are verified. Return complete using EVIDENCE_OPTIONS; do not mutate the page."
+        }
+      },
+      "requests": [
+        {
+          "scenario": "navigation",
+          "request": 1,
+          "decision": true,
+          "promptChars": 2770,
+          "outputChars": 262,
+          "elapsedMs": 41.21866599999885
+        },
+        {
+          "scenario": "navigation",
+          "request": 2,
+          "decision": true,
+          "promptChars": 3164,
+          "outputChars": 74,
+          "elapsedMs": 41.208709000000454
+        },
+        {
+          "scenario": "navigation",
+          "request": 3,
+          "decision": true,
+          "promptChars": 3249,
+          "outputChars": 74,
+          "elapsedMs": 40.20129100000122
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "scenario": "closed",
+      "request": 1,
+      "decision": false,
+      "promptChars": 1807,
+      "outputChars": 46,
+      "elapsedMs": 41.87545799999998
+    },
+    {
+      "scenario": "closed",
+      "request": 2,
+      "decision": false,
+      "promptChars": 2095,
+      "outputChars": 46,
+      "elapsedMs": 41.24691699999994
+    },
+    {
+      "scenario": "closed",
+      "request": 3,
+      "decision": false,
+      "promptChars": 2329,
+      "outputChars": 46,
+      "elapsedMs": 41.00324999999998
+    },
+    {
+      "scenario": "closed",
+      "request": 4,
+      "decision": false,
+      "promptChars": 2485,
+      "outputChars": 85,
+      "elapsedMs": 41.16770799999995
+    },
+    {
+      "scenario": "closed",
+      "request": 1,
+      "decision": true,
+      "promptChars": 2772,
+      "outputChars": 262,
+      "elapsedMs": 41.18887500000028
+    },
+    {
+      "scenario": "closed",
+      "request": 2,
+      "decision": true,
+      "promptChars": 3154,
+      "outputChars": 74,
+      "elapsedMs": 40.770874999999705
+    },
+    {
+      "scenario": "closed",
+      "request": 3,
+      "decision": true,
+      "promptChars": 3239,
+      "outputChars": 74,
+      "elapsedMs": 41.18587499999967
+    },
+    {
+      "scenario": "closed",
+      "request": 1,
+      "decision": true,
+      "promptChars": 2772,
+      "outputChars": 262,
+      "elapsedMs": 40.76474999999982
+    },
+    {
+      "scenario": "closed",
+      "request": 2,
+      "decision": true,
+      "promptChars": 3154,
+      "outputChars": 74,
+      "elapsedMs": 41.20183300000008
+    },
+    {
+      "scenario": "closed",
+      "request": 3,
+      "decision": true,
+      "promptChars": 3239,
+      "outputChars": 74,
+      "elapsedMs": 40.9744169999999
+    },
+    {
+      "scenario": "closed",
+      "request": 1,
+      "decision": true,
+      "promptChars": 2772,
+      "outputChars": 262,
+      "elapsedMs": 41.13966700000037
+    },
+    {
+      "scenario": "closed",
+      "request": 2,
+      "decision": true,
+      "promptChars": 3154,
+      "outputChars": 74,
+      "elapsedMs": 41.19358300000022
+    },
+    {
+      "scenario": "closed",
+      "request": 3,
+      "decision": true,
+      "promptChars": 3239,
+      "outputChars": 74,
+      "elapsedMs": 41.38875000000007
+    },
+    {
+      "scenario": "closed",
+      "request": 1,
+      "decision": true,
+      "promptChars": 2772,
+      "outputChars": 262,
+      "elapsedMs": 40.390041000000565
+    },
+    {
+      "scenario": "closed",
+      "request": 2,
+      "decision": true,
+      "promptChars": 3154,
+      "outputChars": 74,
+      "elapsedMs": 40.94383299999936
+    },
+    {
+      "scenario": "closed",
+      "request": 3,
+      "decision": true,
+      "promptChars": 3239,
+      "outputChars": 74,
+      "elapsedMs": 41.15779199999997
+    },
+    {
+      "scenario": "closed",
+      "request": 1,
+      "decision": false,
+      "promptChars": 1807,
+      "outputChars": 46,
+      "elapsedMs": 41.2559169999995
+    },
+    {
+      "scenario": "closed",
+      "request": 2,
+      "decision": false,
+      "promptChars": 2095,
+      "outputChars": 46,
+      "elapsedMs": 41.18666699999994
+    },
+    {
+      "scenario": "closed",
+      "request": 3,
+      "decision": false,
+      "promptChars": 2329,
+      "outputChars": 46,
+      "elapsedMs": 41.07633299999998
+    },
+    {
+      "scenario": "closed",
+      "request": 4,
+      "decision": false,
+      "promptChars": 2485,
+      "outputChars": 85,
+      "elapsedMs": 41.1714579999998
+    },
+    {
+      "scenario": "closed",
+      "request": 1,
+      "decision": false,
+      "promptChars": 1807,
+      "outputChars": 46,
+      "elapsedMs": 40.63379199999963
+    },
+    {
+      "scenario": "closed",
+      "request": 2,
+      "decision": false,
+      "promptChars": 2095,
+      "outputChars": 46,
+      "elapsedMs": 41.1451249999991
+    },
+    {
+      "scenario": "closed",
+      "request": 3,
+      "decision": false,
+      "promptChars": 2329,
+      "outputChars": 46,
+      "elapsedMs": 41.11683300000004
+    },
+    {
+      "scenario": "closed",
+      "request": 4,
+      "decision": false,
+      "promptChars": 2485,
+      "outputChars": 85,
+      "elapsedMs": 41.15716699999939
+    },
+    {
+      "scenario": "closed",
+      "request": 1,
+      "decision": true,
+      "promptChars": 2772,
+      "outputChars": 262,
+      "elapsedMs": 40.30812499999956
+    },
+    {
+      "scenario": "closed",
+      "request": 2,
+      "decision": true,
+      "promptChars": 3154,
+      "outputChars": 74,
+      "elapsedMs": 41.173415999999634
+    },
+    {
+      "scenario": "closed",
+      "request": 3,
+      "decision": true,
+      "promptChars": 3239,
+      "outputChars": 74,
+      "elapsedMs": 41.33062500000051
+    },
+    {
+      "scenario": "closed",
+      "request": 1,
+      "decision": true,
+      "promptChars": 2772,
+      "outputChars": 262,
+      "elapsedMs": 41.201624999999694
+    },
+    {
+      "scenario": "closed",
+      "request": 2,
+      "decision": true,
+      "promptChars": 3154,
+      "outputChars": 74,
+      "elapsedMs": 40.2364579999994
+    },
+    {
+      "scenario": "closed",
+      "request": 3,
+      "decision": true,
+      "promptChars": 3239,
+      "outputChars": 74,
+      "elapsedMs": 41.121083
+    },
+    {
+      "scenario": "open",
+      "request": 1,
+      "decision": true,
+      "promptChars": 2772,
+      "outputChars": 262,
+      "elapsedMs": 40.38824999999997
+    },
+    {
+      "scenario": "open",
+      "request": 2,
+      "decision": true,
+      "promptChars": 3143,
+      "outputChars": 74,
+      "elapsedMs": 40.89875000000029
+    },
+    {
+      "scenario": "delayed",
+      "request": 1,
+      "decision": true,
+      "promptChars": 2772,
+      "outputChars": 262,
+      "elapsedMs": 41.16166700000031
+    },
+    {
+      "scenario": "delayed",
+      "request": 2,
+      "decision": true,
+      "promptChars": 3154,
+      "outputChars": 74,
+      "elapsedMs": 40.70291600000019
+    },
+    {
+      "scenario": "delayed",
+      "request": 3,
+      "decision": true,
+      "promptChars": 3239,
+      "outputChars": 74,
+      "elapsedMs": 41.15929200000028
+    },
+    {
+      "scenario": "stale",
+      "request": 1,
+      "decision": true,
+      "promptChars": 2772,
+      "outputChars": 262,
+      "elapsedMs": 42.05670800000007
+    },
+    {
+      "scenario": "stale",
+      "request": 2,
+      "decision": true,
+      "promptChars": 3032,
+      "outputChars": 74,
+      "elapsedMs": 41.17104199999994
+    },
+    {
+      "scenario": "stale",
+      "request": 3,
+      "decision": true,
+      "promptChars": 3255,
+      "outputChars": 74,
+      "elapsedMs": 41.129000000000815
+    },
+    {
+      "scenario": "stale",
+      "request": 4,
+      "decision": true,
+      "promptChars": 3239,
+      "outputChars": 74,
+      "elapsedMs": 41.220665999999255
+    },
+    {
+      "scenario": "overlay",
+      "request": 1,
+      "decision": true,
+      "promptChars": 2772,
+      "outputChars": 262,
+      "elapsedMs": 42.933083000001716
+    },
+    {
+      "scenario": "overlay",
+      "request": 2,
+      "decision": true,
+      "promptChars": 3012,
+      "outputChars": 74,
+      "elapsedMs": 41.87908400000015
+    },
+    {
+      "scenario": "overlay",
+      "request": 3,
+      "decision": true,
+      "promptChars": 3252,
+      "outputChars": 74,
+      "elapsedMs": 41.165750000000116
+    },
+    {
+      "scenario": "overlay",
+      "request": 4,
+      "decision": true,
+      "promptChars": 3239,
+      "outputChars": 74,
+      "elapsedMs": 41.39341699999932
+    },
+    {
+      "scenario": "navigation",
+      "request": 1,
+      "decision": true,
+      "promptChars": 2770,
+      "outputChars": 262,
+      "elapsedMs": 41.21866599999885
+    },
+    {
+      "scenario": "navigation",
+      "request": 2,
+      "decision": true,
+      "promptChars": 3164,
+      "outputChars": 74,
+      "elapsedMs": 41.208709000000454
+    },
+    {
+      "scenario": "navigation",
+      "request": 3,
+      "decision": true,
+      "promptChars": 3249,
+      "outputChars": 74,
+      "elapsedMs": 40.20129100000122
+    }
+  ]
+}

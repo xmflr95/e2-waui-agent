@@ -1,0 +1,82 @@
+{
+  "completedAt": "2026-09-20T00:56:59.171198+09:00",
+  "originalUnchanged": true,
+  "backupUnchanged": true,
+  "backup": "/Users/hanchanghui/Documents/ai/page-agent/waui-agent.bak-20260920-002045",
+  "manifestEntries": 536,
+  "unitTests": 93,
+  "mockChromeRuns": 14,
+  "mockMedianMs": {
+    "normal/normal": 1329.7,
+    "decision/normal": 1321.5,
+    "decision/fast": 298
+  },
+  "live": [
+    {
+      "mode": "normal",
+      "verified": false,
+      "status": "failed",
+      "metrics": {
+        "observationMs": 21.700000017881393,
+        "modelMs": 42547.69999995828,
+        "executionMs": 1059,
+        "feedbackMs": 1039.2999999821186,
+        "inputMs": 15.299999982118607,
+        "settleMs": 1211.300000011921,
+        "verificationMs": 0.5999999940395355,
+        "observations": 13,
+        "modelCalls": 7,
+        "totalMs": 44868.39999997616
+      },
+      "actual": {
+        "destination": "correct",
+        "heading": "상품 수정",
+        "productValue": "테스트 상품",
+        "clicks": {
+          "next": 1,
+          "expand": 1,
+          "correct": 1,
+          "wrong": 0
+        }
+      }
+    },
+    {
+      "mode": "decision",
+      "verified": true,
+      "status": "complete",
+      "metrics": {
+        "observationMs": 10.600000023841858,
+        "modelMs": 22616.400000035763,
+        "executionMs": 535.5999999940395,
+        "feedbackMs": 511.69999998807907,
+        "inputMs": 13.299999982118607,
+        "settleMs": 605.3000000119209,
+        "verificationMs": 0.6999999582767487,
+        "observations": 7,
+        "modelCalls": 4,
+        "totalMs": 23781.09999999404
+      },
+      "actual": {
+        "destination": "correct",
+        "heading": "상품 수정",
+        "productValue": "테스트 상품",
+        "clicks": {
+          "next": 1,
+          "expand": 1,
+          "correct": 1,
+          "wrong": 0
+        }
+      }
+    }
+  ],
+  "release": {
+    "version": "0.3.0",
+    "buildId": "667cbb6c90a4fbae7dfa",
+    "builtAt": "2026-09-19T15:53:39.317Z",
+    "mode": "standalone",
+    "bookmarkletBytes": 118055,
+    "bundleBytes": 84825,
+    "bookmarkletSha256": "1b8d823864b9b082b7c310fedefb2d1414a55a70ec389e2f9333d5ccaf2fe52c",
+    "bundleSha256": "f9905606d4211b0ea412e0d85a014d6bf885b5b24c78080d6bd5f415c4b8d30a"
+  }
+}

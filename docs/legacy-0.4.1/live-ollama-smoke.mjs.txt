@@ -1,0 +1,37 @@
+// 선택 실행: 설치된 로컬 모델을 실제 호출한다. 기본 npm test에는 포함되지 않는다.
+import { mkdir, writeFile } from 'node:fs/promises'
+import { createLlmClient } from '../src/llm/createLlmClient.js'
+import { normalizeSettings } from '../src/app/settings.js'
+
+const model = process.env.WAUI_LIVE_MODEL || 'hermes3:8b'
+const settings = { ...normalizeSettings({ model, timeoutMs: 120000 }), browserMode: 'extension' }
+const client = createLlmClient(settings)
+const observation = `Page title: Travel demo
+Page URL: http://127.0.0.1/demo
+Readable page text: Travel search. Price: ₩12,000. Not submitted.
+[1] {"tag":"input","label":"Destination","value":""}
+[2] {"tag":"select","label":"Language","value":"en","options":[{"value":"ko","text":"한국어"},{"value":"ja","text":"日本語"},{"value":"en","text":"English"}]}
+[3] {"tag":"button","text":"Search"}`
+const cases = [
+    { task: "Destination 입력칸에 '서울'만 입력해.", expected: 'type_text', verify: a => a.targetIndex === 1 && a.inputText === '서울' },
+    { task: 'Choose Japanese in Language. Do not submit.', expected: 'select_option', verify: a => a.targetIndex === 2 && a.optionValue === 'ja' },
+    { task: '検索ボタンを押してください。', expected: 'click_element', verify: a => a.targetIndex === 3 },
+    { task: '페이지에 표시된 가격을 알려줘.', expected: 'complete', verify: a => a.evidence?.length && a.evidence.every(text => observation.replace(/\s+/g, ' ').includes(text.replace(/\s+/g, ' '))) },
+]
+const results = []
+for (const item of cases) {
+    const started = Date.now()
+    try {
+        const action = await client.planSinglePageAction(item.task, observation, { stepInfo: { step: 1, attempt: 1, remainingSteps: 20 } })
+        const pass = action.actionType === item.expected && Boolean(item.verify(action))
+        results.push({ task: item.task, expected: item.expected, pass, action, milliseconds: Date.now() - started })
+        console.log(`${pass ? 'PASS' : 'FAIL'} ${item.expected}: ${Date.now() - started}ms`)
+    } catch (error) {
+        results.push({ task: item.task, expected: item.expected, pass: false, error: error.message, milliseconds: Date.now() - started })
+        console.log(`FAIL ${item.expected}: ${error.message}`)
+    }
+}
+await mkdir('build/qa', { recursive: true })
+await writeFile('build/qa/live-ollama.json', JSON.stringify({ model, endpoint: settings.endpoint, date: new Date().toISOString(), results }, null, 2))
+console.log(`Local model: ${results.filter(r => r.pass).length}/${results.length} cases passed. Synthetic observations, not arbitrary-site success rates.`)
+process.exitCode = results.every(r => r.pass) ? 0 : 1

@@ -1,0 +1,39 @@
+{
+  "task": "Code 클릭",
+  "legacy": {
+    "messageChars": 63959,
+    "userChars": 55724
+  },
+  "compact": {
+    "messageChars": 1671,
+    "userChars": 625,
+    "schemaChars": 578,
+    "candidates": 2,
+    "matchingCode": [
+      {
+        "index": 17,
+        "tag": "a",
+        "label": "Code",
+        "supportedActions": [
+          "click_element",
+          "press_key"
+        ],
+        "context": "Global navigation menu > Repository",
+        "href": "https://github.com/NandhaKishorM/laya"
+      },
+      {
+        "index": 37,
+        "tag": "button",
+        "label": "Code",
+        "supportedActions": [
+          "click_element",
+          "press_key"
+        ],
+        "type": "button",
+        "expanded": "false"
+      }
+    ]
+  },
+  "reductionPercent": 97.3873887959474,
+  "note": "Character counts, not tokenizer counts or measured latency. Ambiguous Code click is blocked before any model request at runtime."
+}

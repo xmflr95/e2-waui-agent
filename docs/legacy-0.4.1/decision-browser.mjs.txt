@@ -1,0 +1,148 @@
+// Isolated headless Chrome. Deterministic model by default; --live uses local Ollama only.
+import { createServer } from 'node:http'
+import { readFile, writeFile, mkdir, mkdtemp, rm, cp } from 'node:fs/promises'
+import { spawn } from 'node:child_process'
+import { join, resolve } from 'node:path'
+import { tmpdir } from 'node:os'
+import assert from 'node:assert/strict'
+
+const root=resolve(import.meta.dirname,'..'), live=process.argv.includes('--live'), decisionOnly=process.argv.includes('--decision-only')
+const task="'다음' 버튼을 클릭해서 이동하고 '상품관리'의 '상품 수정'을 클릭해줘"
+let scenario='closed', requestCount=0, activeDecision=false, evaluatePage, forced=false
+const reports=[], requests=[]
+const steps=[{goal:'다음 화면으로 이동',checks:[{kind:'navigation',text:'',context:'',value:''}]},
+    {goal:'상품관리의 상품 수정 화면 열기',checks:[{kind:'heading',text:'상품 수정',context:'상품관리',value:''}]}]
+const action=index=>({actionType:'click_element',targetIndex:index,statusSummary:'요청한 메뉴로 이동합니다.'})
+
+function fixture(arrived=false) {
+    return `<!doctype html><meta charset="utf-8"><title>WAUI 결정 모드 검증</title>
+    <style>body{font:16px sans-serif;margin:30px}nav{float:left;width:250px}section{padding:10px;border:1px solid #aaa}main{margin-left:290px;padding:25px}button{padding:14px;margin:5px}#cover{position:fixed;z-index:999999;background:#ddd}</style>
+    <nav aria-label="관리 메뉴" ${arrived?'':'hidden'}><section aria-label="주문관리"><h2>주문관리</h2><button id="wrong">상품 수정</button></section>
+    <section aria-label="상품관리"><button id="expand" aria-expanded="${scenario==='open'}" aria-controls="products">상품관리</button><div id="products" ${scenario==='open'?'':'hidden'}><button id="edit">상품 수정</button></div></section></nav>
+    <main><h1>${arrived?'관리 홈':'시작 화면'}</h1>${arrived?'<p>메뉴를 선택하세요</p>':'<button id="next">다음</button>'}</main>
+    <script>
+    window.fixtureClicks={next:0,expand:0,correct:0,wrong:0};window.destination='';
+    const scenario=${JSON.stringify(scenario)};
+    const render=()=>{document.querySelector('nav').hidden=false;document.querySelector('main').innerHTML='<h1>관리 홈</h1><p>메뉴를 선택하세요</p>'};
+    document.querySelector('#next')?.addEventListener('click',()=>{fixtureClicks.next++;if(scenario==='navigation')location.href='/next-fixture';else setTimeout(render,scenario==='delayed'?140:0)});
+    document.querySelector('#expand').onclick=()=>{fixtureClicks.expand++;setTimeout(()=>{document.querySelector('#products').hidden=false;document.querySelector('#expand').setAttribute('aria-expanded','true')},scenario==='delayed'?140:0)};
+    function finish(which){fixtureClicks[which]++;window.destination=which;document.querySelector('main').innerHTML='<h1>상품 수정</h1><form aria-label="상품 수정 양식"><label>상품명<input value="테스트 상품"></label></form>'}
+    document.querySelector('#edit').onclick=()=>finish('correct');document.querySelector('#wrong').onclick=()=>finish('wrong');
+    </script>`
+}
+
+const server=createServer(async(req,res)=>{
+    res.setHeader('Access-Control-Allow-Origin','*');res.setHeader('Access-Control-Allow-Headers','*')
+    if(req.method==='OPTIONS'){res.end();return}
+    try {
+        if(req.url==='/api/chat') {
+            let body='';for await(const chunk of req)body+=chunk
+            const input=JSON.parse(body), payload=JSON.parse(input.messages.at(-1).content)
+            requestCount++
+            const record={scenario,request:requestCount,decision:activeDecision,promptChars:input.messages.reduce((n,m)=>n+m.content.length,0)}
+            requests.push(record)
+            const start=performance.now()
+            if(live) {
+                const result=await fetch('http://127.0.0.1:11434/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body,signal:AbortSignal.timeout(90000)})
+                const data=await result.json();record.elapsedMs=performance.now()-start;record.outputChars=data.message?.content?.length || 0
+                record.promptTokens=data.prompt_eval_count;record.outputTokens=data.eval_count;record.loadNs=data.load_duration
+                record.output=data.message?.content;record.upstreamError=data.error
+                res.statusCode=result.status;res.setHeader('Content-Type','application/json');res.end(JSON.stringify(data));return
+            }
+            await new Promise(r=>setTimeout(r,40))
+            const candidates=payload.ALLOWED_CANDIDATES || payload.OBSERVATION.split('\n').flatMap(line=>{const m=line.match(/^\[(\d+)\] (.*)$/);return m?[{index:Number(m[1]),...JSON.parse(m[2])}]:[]})
+            const name=e=>e.label || e.text || ''
+            let selected
+            const next=candidates.find(e=>name(e).startsWith('다음'))
+            if(next) {
+                if(!forced && ['stale','overlay'].includes(scenario)) {
+                    forced=true
+                    await evaluatePage(scenario==='stale'?`document.querySelector('#next').textContent='다음 (갱신)'`:
+                        `(()=>{const r=document.querySelector('#next').getBoundingClientRect(),d=document.createElement('div');d.id='cover';Object.assign(d.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.append(d)})()`)
+                } else if(scenario==='overlay') await evaluatePage(`document.querySelector('#cover')?.remove()`)
+                selected=action(next.index)
+            } else if(payload.OBSERVATION.includes('상품명')) selected={actionType:'complete',statusSummary:'상품관리의 상품 수정 화면을 열었습니다.',evidence:['상품명']}
+            else {
+                const edit=candidates.find(e=>name(e)==='상품 수정' && e.context?.includes('상품관리'))
+                selected=action((edit || candidates.find(e=>name(e)==='상품관리')).index)
+            }
+            if(process.env.WAUI_INPUT_MODE==='compact' && !['complete','report_error'].includes(selected.actionType))delete selected.statusSummary
+            const output=activeDecision?{taskSteps:payload.DECISION_STATE?.taskSteps?null:steps,action:selected}:selected
+            const content=JSON.stringify(output);record.outputChars=content.length;record.elapsedMs=performance.now()-start
+            res.setHeader('Content-Type','application/json');res.end(JSON.stringify({message:{content}}));return
+        }
+        if(req.url==='/build/waui-agent.js'){res.setHeader('Content-Type','application/javascript');res.end(await readFile(join(root,'build/waui-agent.js')));return}
+        res.setHeader('Content-Type','text/html');res.end(fixture(req.url==='/next-fixture'))
+    } catch(error) {res.statusCode=500;res.end(JSON.stringify({error:error.message}))}
+})
+await new Promise(r=>server.listen(0,'127.0.0.1',r))
+const origin=`http://127.0.0.1:${server.address().port}`,profile=await mkdtemp(join(tmpdir(),'waui-decision-chrome-'))
+const chrome=spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',['--headless=new','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--enable-unsafe-extension-debugging',`--user-data-dir=${profile}`,'about:blank'],{stdio:['ignore','ignore','pipe']})
+let socket,id=0;const pending=new Map()
+try {
+    const ws=await new Promise((resolve,reject)=>{let text='';const timer=setTimeout(()=>reject(new Error('Chrome startup timeout')),15000);chrome.stderr.on('data',chunk=>{text+=chunk;const m=text.match(/DevTools listening on (ws:\/\/\S+)/);if(m){clearTimeout(timer);resolve(m[1])}});chrome.on('error',reject)})
+    socket=new WebSocket(ws);await new Promise(r=>socket.addEventListener('open',r,{once:true}))
+    socket.addEventListener('message',({data})=>{const m=JSON.parse(data);if(!m.id)return;const p=pending.get(m.id);if(!p)return;pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(new Error(JSON.stringify(m.error))):p.resolve(m.result)})
+    const call=(method,params={},session)=>new Promise((resolve,reject)=>{const current=++id,timer=setTimeout(()=>{pending.delete(current);reject(new Error(`CDP timeout ${method}`))},360000);pending.set(current,{resolve,reject,timer});socket.send(JSON.stringify({id:current,method,params,...(session?{sessionId:session}:{})}))})
+    const evaluate=async(session,expression)=>{const r=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true,userGesture:true},session);if(r.exceptionDetails)throw new Error(JSON.stringify(r.exceptionDetails));return r.result.value}
+    const wait=async(session,expression)=>{for(let n=0;n<150;n++){if(await evaluate(session,expression))return;await new Promise(r=>setTimeout(r,40))}throw new Error(`Wait failed ${expression}`)}
+    const settings=(decision,fast)=>({inputMode:process.env.WAUI_INPUT_MODE || 'full',endpoint:origin,provider:'ollama',model:live?'hermes3:8b':'fixture',executionMode:decision?'decision':'normal',speedMode:fast?'fast':'normal',maxSteps:6,timeoutMs:90000})
+    async function run(name,decision,fast,extension=false) {
+        scenario=name;activeDecision=decision;requestCount=0;forced=false
+        const requestStart=requests.length
+        const target=await call('Target.createTarget',{url:origin})
+        const pageSession=(await call('Target.attachToTarget',{targetId:target.targetId,flatten:true})).sessionId
+        evaluatePage=expression=>evaluate(pageSession,expression)
+        await wait(pageSession,'document.readyState === "complete" && !!document.querySelector("main")')
+        let runnerSession=pageSession,runnerTarget
+        if(extension) {
+            const path=join(profile,'extension');await cp(join(root,'build/extension'),path,{recursive:true})
+            const manifest=JSON.parse(await readFile(join(path,'manifest.json'),'utf8'));manifest.host_permissions=['http://127.0.0.1/*']
+            await writeFile(join(path,'manifest.json'),JSON.stringify(manifest))
+            const loaded=await call('Extensions.loadUnpacked',{path});await new Promise(r=>setTimeout(r,500))
+            const tab=(await call('Target.getTargets',{filter:[{type:'tab',exclude:false}]})).targetInfos.find(t=>t.url===origin+'/')
+            assert.ok(tab,'fixture tab is present');await call('Extensions.triggerAction',{id:loaded.id,targetId:tab.targetId})
+            for(let n=0;n<100;n++){runnerTarget=(await call('Target.getTargets')).targetInfos.find(t=>t.url.includes(loaded.id+'/runner.html'));if(runnerTarget)break;await new Promise(r=>setTimeout(r,50))}
+            assert.ok(runnerTarget,'extension runner is present')
+            runnerSession=(await call('Target.attachToTarget',{targetId:runnerTarget.targetId,flatten:true})).sessionId
+            await wait(runnerSession,'!!window.__wauiAgentApplication')
+            await evaluate(runnerSession,`chrome.storage.local.set({wauiSettings:${JSON.stringify(settings(decision,fast))}})`)
+            await call('Page.reload',{},runnerSession);await new Promise(r=>setTimeout(r,200))
+            await wait(runnerSession,'!!window.__wauiAgentApplication')
+        } else {
+            await evaluate(pageSession,`localStorage.setItem('waui-agent-settings-v2',JSON.stringify(${JSON.stringify(settings(decision,fast))}));var script=document.createElement('script');script.src='/build/waui-agent.js';document.head.append(script)`)
+            await wait(pageSession,'!!window.__wauiAgentApplication')
+        }
+        await evaluate(runnerSession,'window.__wauiAgentApplication.ready')
+        const result=await evaluate(runnerSession,`window.__wauiAgentApplication.runTask(${JSON.stringify(task)})`)
+        const actual=await evaluate(pageSession,'({destination:window.destination,heading:document.querySelector("main h1").textContent,productValue:document.querySelector("main input")?.value,clicks:window.fixtureClicks})')
+        const verified=result.status==='complete' && actual.destination==='correct' && actual.heading==='상품 수정' && actual.productValue==='테스트 상품' && actual.clicks.wrong===0
+        reports.push({scenario:name,mode:decision?'decision':'normal',speed:fast?'fast':'normal',extension,verified,actual,result,requests:requests.slice(requestStart)})
+        console.log(JSON.stringify({scenario:name,mode:decision?'decision':'normal',speed:fast?'fast':'normal',extension,verified,status:result.status,calls:requestCount,ms:Math.round(result.metrics?.totalMs || 0),message:result.message}))
+        await mkdir(join(root,'build/qa'),{recursive:true})
+        await writeFile(join(root,`build/qa/decision-${live?'live':'browser'}.json`),JSON.stringify({live,task,model:live?'hermes3:8b':'deterministic fixture',reports,requests},null,2))
+        if(name==='closed' && decision && fast) await writeFile(join(root,'build/qa/decision-mode.png'),Buffer.from((await call('Page.captureScreenshot',{},runnerSession)).data,'base64'))
+        // Closing the owner tab also destroys its side panel.
+        if(runnerTarget)await call('Target.closeTarget',{targetId:runnerTarget.targetId})
+        await call('Target.closeTarget',{targetId:target.targetId})
+        return verified
+    }
+    if(live) {
+        for(const decision of decisionOnly?[true]:[false,true]) await run('closed',decision,false)
+        assert.ok(reports.filter(r=>r.mode==='decision').every(r=>r.verified),'local model did not complete decision mode; inspect decision-live.json')
+    } else {
+        for(let repeat=0;repeat<3;repeat++) {
+            const modes=repeat%2?[[true,true],[true,false],[false,false]]:[[false,false],[true,false],[true,true]]
+            for(const [decision,fast] of modes)assert.equal(await run('closed',decision,fast),true)
+        }
+        for(const name of ['open','delayed','stale','overlay'])assert.equal(await run(name,true,true),true,name)
+        assert.equal(await run('navigation',true,true,true),true,'extension navigation')
+        assert.equal(reports.find(r=>r.scenario==='open').actual.clicks.expand,0)
+        assert.ok(reports.find(r=>r.scenario==='stale').result.history.some(h=>h.success===false))
+        assert.ok(reports.find(r=>r.scenario==='overlay').result.history.some(h=>h.success===false))
+    }
+} finally {
+    for(const p of pending.values())clearTimeout(p.timer)
+    socket?.close();chrome.kill('SIGTERM');chrome.stderr.destroy();chrome.unref();server.closeAllConnections();server.close()
+    await new Promise(r=>setTimeout(r,300));await rm(profile,{recursive:true,force:true}).catch(()=>{})
+}

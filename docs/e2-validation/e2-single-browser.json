@@ -1,0 +1,321 @@
+{
+  "live": false,
+  "reports": [
+    {
+      "inputMode": "full",
+      "actual": {
+        "correct": 1,
+        "wrong": 0,
+        "expanded": "true"
+      },
+      "result": {
+        "status": "complete",
+        "message": "Code 메뉴가 열렸습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "Code 버튼을 클릭합니다."
+            },
+            "success": true,
+            "executed": true,
+            "observationId": "9a50e3e5-35ac-4eee-8935-bba001766815",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "complete",
+              "statusSummary": "Code 메뉴가 열렸습니다.",
+              "evidence": [
+                "Download ZIP"
+              ]
+            },
+            "success": true,
+            "evidence": [
+              "Download ZIP"
+            ],
+            "message": "Code 메뉴가 열렸습니다."
+          }
+        ],
+        "completedSteps": 1,
+        "attempts": 2,
+        "executedActions": 1,
+        "metrics": {
+          "observationMs": 6.699999988079071,
+          "modelMs": 9.900000005960464,
+          "executionMs": 2.199999988079071,
+          "feedbackMs": 0.19999998807907104,
+          "inputMs": 1.2999999821186066,
+          "settleMs": 36.400000005960464,
+          "verificationMs": 0,
+          "observations": 3,
+          "modelCalls": 2,
+          "totalMs": 56.400000005960464,
+          "requests": []
+        }
+      },
+      "requests": [
+        {
+          "inputMode": "full",
+          "inputChars": 31903,
+          "bodyBytes": 37215,
+          "elapsedMs": 0.7480830000000651,
+          "output": "{\"actionType\":\"click_element\",\"targetIndex\":2,\"statusSummary\":\"Code 버튼을 클릭합니다.\"}"
+        },
+        {
+          "inputMode": "full",
+          "inputChars": 32163,
+          "bodyBytes": 37541,
+          "elapsedMs": 0.14058399999998983,
+          "output": "{\"actionType\":\"complete\",\"statusSummary\":\"Code 메뉴가 열렸습니다.\",\"evidence\":[\"Download ZIP\"]}"
+        }
+      ]
+    },
+    {
+      "inputMode": "compact",
+      "actual": {
+        "correct": 1,
+        "wrong": 0,
+        "expanded": "true"
+      },
+      "result": {
+        "status": "complete",
+        "message": "“Code” 클릭을 실행했습니다. 후속 작업의 성공까지 의미하지는 않습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "Code: 클릭합니다."
+            },
+            "success": true,
+            "executed": true,
+            "observationId": "c70a6d09-da2d-471a-904e-85443623f2be",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          }
+        ],
+        "completedSteps": 1,
+        "attempts": 1,
+        "executedActions": 1,
+        "metrics": {
+          "observationMs": 4.199999988079071,
+          "modelMs": 4.100000023841858,
+          "executionMs": 2,
+          "feedbackMs": 0.20000001788139343,
+          "inputMs": 0.699999988079071,
+          "settleMs": 36.5,
+          "verificationMs": 0,
+          "observations": 2,
+          "modelCalls": 1,
+          "totalMs": 48.099999994039536,
+          "requests": [
+            {
+              "inputChars": 1527,
+              "schemaChars": 574,
+              "outputChars": 46,
+              "available": 42,
+              "sent": 1,
+              "bodyChars": 0,
+              "sourceBodyChars": 7890,
+              "elapsedMs": 2.300000011920929
+            }
+          ]
+        }
+      },
+      "requests": [
+        {
+          "inputMode": "compact",
+          "inputChars": 1527,
+          "bodyBytes": 2362,
+          "elapsedMs": 0.018333999999981643,
+          "output": "{\"actionType\":\"click_element\",\"targetIndex\":2}"
+        }
+      ]
+    },
+    {
+      "inputMode": "compact",
+      "actual": {
+        "correct": 1,
+        "wrong": 0,
+        "expanded": "true"
+      },
+      "result": {
+        "status": "complete",
+        "message": "“Code” 클릭을 실행했습니다. 후속 작업의 성공까지 의미하지는 않습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "Code: 클릭합니다."
+            },
+            "success": true,
+            "executed": true,
+            "observationId": "303cd9d8-4128-411d-82aa-2d3ae656ce3f",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          }
+        ],
+        "completedSteps": 1,
+        "attempts": 1,
+        "executedActions": 1,
+        "metrics": {
+          "observationMs": 4.199999988079071,
+          "modelMs": 4.5,
+          "executionMs": 2.0999999940395355,
+          "feedbackMs": 0.19999998807907104,
+          "inputMs": 0.699999988079071,
+          "settleMs": 36.29999998211861,
+          "verificationMs": 0,
+          "observations": 2,
+          "modelCalls": 1,
+          "totalMs": 48.10000002384186,
+          "requests": [
+            {
+              "inputChars": 1527,
+              "schemaChars": 574,
+              "outputChars": 46,
+              "available": 42,
+              "sent": 1,
+              "bodyChars": 0,
+              "sourceBodyChars": 7890,
+              "elapsedMs": 2.5999999940395355
+            }
+          ]
+        }
+      },
+      "requests": [
+        {
+          "inputMode": "compact",
+          "inputChars": 1527,
+          "bodyBytes": 2362,
+          "elapsedMs": 0.02537500000005366,
+          "output": "{\"actionType\":\"click_element\",\"targetIndex\":2}"
+        }
+      ]
+    },
+    {
+      "inputMode": "full",
+      "actual": {
+        "correct": 1,
+        "wrong": 0,
+        "expanded": "true"
+      },
+      "result": {
+        "status": "complete",
+        "message": "Code 메뉴가 열렸습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "Code 버튼을 클릭합니다."
+            },
+            "success": true,
+            "executed": true,
+            "observationId": "ccfe24a8-cc98-4d36-806c-03baaf8924ac",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "complete",
+              "statusSummary": "Code 메뉴가 열렸습니다.",
+              "evidence": [
+                "Download ZIP"
+              ]
+            },
+            "success": true,
+            "evidence": [
+              "Download ZIP"
+            ],
+            "message": "Code 메뉴가 열렸습니다."
+          }
+        ],
+        "completedSteps": 1,
+        "attempts": 2,
+        "executedActions": 1,
+        "metrics": {
+          "observationMs": 6.299999982118607,
+          "modelMs": 7.500000029802322,
+          "executionMs": 1.4000000059604645,
+          "feedbackMs": 0.4000000059604645,
+          "inputMs": 0.5,
+          "settleMs": 35.900000005960464,
+          "verificationMs": 0.10000002384185791,
+          "observations": 3,
+          "modelCalls": 2,
+          "totalMs": 52.70000001788139,
+          "requests": []
+        }
+      },
+      "requests": [
+        {
+          "inputMode": "full",
+          "inputChars": 31903,
+          "bodyBytes": 37215,
+          "elapsedMs": 0.19141700000000128,
+          "output": "{\"actionType\":\"click_element\",\"targetIndex\":2,\"statusSummary\":\"Code 버튼을 클릭합니다.\"}"
+        },
+        {
+          "inputMode": "full",
+          "inputChars": 32163,
+          "bodyBytes": 37541,
+          "elapsedMs": 0.14154099999996106,
+          "output": "{\"actionType\":\"complete\",\"statusSummary\":\"Code 메뉴가 열렸습니다.\",\"evidence\":[\"Download ZIP\"]}"
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "inputMode": "full",
+      "inputChars": 31903,
+      "bodyBytes": 37215,
+      "elapsedMs": 0.7480830000000651,
+      "output": "{\"actionType\":\"click_element\",\"targetIndex\":2,\"statusSummary\":\"Code 버튼을 클릭합니다.\"}"
+    },
+    {
+      "inputMode": "full",
+      "inputChars": 32163,
+      "bodyBytes": 37541,
+      "elapsedMs": 0.14058399999998983,
+      "output": "{\"actionType\":\"complete\",\"statusSummary\":\"Code 메뉴가 열렸습니다.\",\"evidence\":[\"Download ZIP\"]}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 1527,
+      "bodyBytes": 2362,
+      "elapsedMs": 0.018333999999981643,
+      "output": "{\"actionType\":\"click_element\",\"targetIndex\":2}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 1527,
+      "bodyBytes": 2362,
+      "elapsedMs": 0.02537500000005366,
+      "output": "{\"actionType\":\"click_element\",\"targetIndex\":2}"
+    },
+    {
+      "inputMode": "full",
+      "inputChars": 31903,
+      "bodyBytes": 37215,
+      "elapsedMs": 0.19141700000000128,
+      "output": "{\"actionType\":\"click_element\",\"targetIndex\":2,\"statusSummary\":\"Code 버튼을 클릭합니다.\"}"
+    },
+    {
+      "inputMode": "full",
+      "inputChars": 32163,
+      "bodyBytes": 37541,
+      "elapsedMs": 0.14154099999996106,
+      "output": "{\"actionType\":\"complete\",\"statusSummary\":\"Code 메뉴가 열렸습니다.\",\"evidence\":[\"Download ZIP\"]}"
+    }
+  ]
+}

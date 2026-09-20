@@ -1,0 +1,58 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {runAgentTask} from '../src/runtime/runAgentTask.js'
+import {compactObservation} from '../src/llm/compactObservation.js'
+import {buildCompactRequest} from '../src/llm/compactMode.js'
+import {ollamaSchema} from '../src/llm/ollamaSchema.js'
+import {createSearchProgress} from '../src/runtime/searchProgress.js'
+import {elementName} from '../src/runtime/targetGuard.js'
+const task='사용자: 검색창에 "stoke" 입력 하고 검색버튼 클릭'
+const obs=(value,button=true)=>({pageObservationText:'검색 stoke 検索',fingerprint:Math.random().toString(),evidenceState:{url:'https://test/',headings:['Store'],mainText:'Store',bodyText:'Store'},elements:[{index:11,identity:'input',scopeId:'form',tag:'input',type:'text',label:'',context:'검색 > 検索',value,supportedActions:['type_text','click_element']},...(button?[{index:12,identity:'button',scopeId:'form',tag:'button',label:'検索',supportedActions:['click_element']}]:[])]})
+test('search ledger preserves query, skips already filled input and clicks once',async()=>{
+ let clicks=0,calls=0
+ const result=await runAgentTask(task,{inputMode:'compact',settleMs:0,observe:()=>obs('stoke'),plan:(original,text,{progress})=>{assert.equal(original,task);assert.equal(progress.currentStep,'click');calls++;return{actionType:'click_element',targetIndex:12,statusSummary:'검색'}},execute:()=>{clicks++;return{success:true}}})
+ assert.equal(result.status,'complete');assert.equal(clicks,1);assert.equal(calls,1)
+})
+test('search ledger fills then clicks, never treats matching text as completed search',async()=>{
+ let value='',actions=[]
+ const result=await runAgentTask(task,{inputMode:'compact',executionMode:'decision',settleMs:0,observe:()=>obs(value),plan:(_t,_o,{progress})=>progress.currentStep==='fill'?{actionType:'type_text',targetIndex:11,inputText:'stoke',statusSummary:'입력'}:{actionType:'click_element',targetIndex:12,statusSummary:'검색'},execute:action=>{actions.push(action.actionType);if(action.actionType==='type_text')value=action.inputText;return{success:true}}})
+ assert.equal(result.status,'complete');assert.deepEqual(actions,['type_text','click_element'])
+})
+test('missing button expands locally without LLM calls and unknown execution never retries',async()=>{
+ let reads=[],calls=0
+ let result=await runAgentTask(task,{inputMode:'compact',observe:options=>{reads.push(options.maximumElementCount);return obs('stoke',false)},plan:()=>{calls++}})
+ assert.equal(result.status,'failed');assert.equal(calls,0);assert.deepEqual(reads,[undefined,300,1000])
+ result=await runAgentTask(task,{inputMode:'compact',settleMs:0,observe:()=>obs('stoke'),plan:()=>({actionType:'click_element',targetIndex:12,statusSummary:'검색'}),execute:()=>{calls++;return{success:true,uncertain:true}}})
+ assert.equal(result.status,'failed');assert.equal(calls,1)
+})
+test('general repeated same-value mutation is blocked despite changing page fingerprint',async()=>{
+ let writes=0
+ const result=await runAgentTask('fill then continue',{inputMode:'compact',maxSteps:20,settleMs:0,observe:()=>obs('stoke'),plan:()=>({actionType:'type_text',targetIndex:11,inputText:'stoke',statusSummary:'입력'}),execute:()=>{writes++;return{success:true}}})
+ assert.equal(result.status,'failed');assert.equal(writes,1);assert.equal(result.metrics.modelCalls,4)
+})
+test('blank labels do not expand names and complete user payload stays within budget',()=>{
+ const source=obs('stoke');source.elements.push(...Array.from({length:98},(_,i)=>({index:100+i,tag:'a',label:'',href:'https://example.test/'+('a'.repeat(500)),supportedActions:['click_element']})))
+ const compact=compactObservation(task,source)
+ assert.ok(compact.elements.length<=12)
+ const req=buildCompactRequest(task,compact)
+ assert.ok(req.messages[1].content.length<=4000);assert.ok(JSON.stringify(req.schema).length<=12000)
+})
+test('Ollama string bounds are removed on wire without weakening original schema',()=>{
+ const schema={type:'object',properties:{inputText:{type:'string',minLength:1,maxLength:4000}}}
+ assert.equal(ollamaSchema(schema).properties.inputText.maxLength,undefined)
+ assert.equal(schema.properties.inputText.maxLength,4000)
+})
+test('icon and submit names are observed; complex requests never become search contracts',()=>{
+ assert.equal(elementName({tagName:'BUTTON',getAttribute:k=>k==='title'?'検索':null}),'検索')
+ assert.equal(elementName({tagName:'INPUT',type:'submit',value:'Search',getAttribute:()=>null}),'Search')
+ assert.equal(createSearchProgress(task+' 그리고 구매'),null)
+})
+
+test('bound target is never lost and inspect pages expose new candidates',()=>{
+ const source=obs('stoke');source.elements=Array.from({length:40},(_,i)=>({index:i+1,label:'검색',tag:'button',supportedActions:['click_element']}))
+ assert.equal(compactObservation('검색',source,{contract:{targetIndex:40}}).elements[0].index,40)
+ const first=compactObservation('unrelated',source,{attempt:1}).elements[0].index
+ const next=compactObservation('unrelated',source,{attempt:2}).elements[0].index
+ assert.notEqual(first,next)
+ assert.equal(elementName({tagName:'BUTTON',innerText:'  ',getAttribute:k=>k==='title'?'検索':null}),'検索')
+})

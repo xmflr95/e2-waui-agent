@@ -1,0 +1,179 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { runAgentTask } from '../src/runtime/runAgentTask.js'
+import { buildDecisionSchema, parseDecisionResponse, buildDecisionMessages, completionEvidenceOptions } from '../src/llm/decisionMode.js'
+import { parsePlannedAction, createLlmClient } from '../src/llm/createLlmClient.js'
+import { validateDecisionAction, createDecisionState, updateDecisionState, verifyDecisionCompletion, actionPostcondition, explicitMenuPath, validateRequiredPath, decisionCandidates } from '../src/runtime/decisionPolicy.js'
+import { captureTargetGuard, assertTargetFresh } from '../src/runtime/targetGuard.js'
+import { normalizeSettings } from '../src/app/settings.js'
+
+const check=(kind,text='',context='',value='')=>({kind,text,context,value})
+const steps=[{goal:'다음 화면으로 이동',checks:[check('navigation')]},{goal:'상품관리의 상품 수정 화면 열기',checks:[check('heading','상품 수정','상품관리')]}]
+const click=index=>({actionType:'click_element',targetIndex:index,statusSummary:'이동합니다.'})
+const complete={actionType:'complete',statusSummary:'상품 수정 화면에 도착했습니다.',evidence:['상품 수정']}
+const obs=(number,heading,context='상품관리')=>({observationId:`obs-${number}`,fingerprint:`state-${number}`,pageObservationText:`Page title: Store\n${heading}\n상품 수정`,
+    evidenceState:{url:'https://example.test/',mainText:heading,headings:[heading],bodyText:heading},
+    elements:[{index:1,label:'상품 수정',context,tag:'button',supportedActions:['click_element']}]})
+
+test('ordered navigation and scoped heading finish after final permitted mutation, with one call per cycle',async()=>{
+    let state=0, calls=0
+    const observed=[obs(0,'시작'),obs(1,'대시보드'),obs(2,'대시보드'),obs(3,'상품 수정')]
+    const result=await runAgentTask('다음 뒤 상품관리의 상품 수정',{executionMode:'decision',maxSteps:3,settleMs:0,
+        observe:()=>observed[state],plan:(_task,_text,options)=>{
+            calls++; assert.equal(options.decisionState.currentStep,state===0?0:state===3?2:1)
+            return {taskSteps:state===0?steps:null,action:state===3?complete:click(1)}
+        },execute:()=>{state++;return {success:true}}})
+    assert.equal(result.status,'complete'); assert.equal(calls,4); assert.equal(result.executedActions,3)
+    assert.equal(result.decisionState.verified.length,2); assert.equal(result.metrics.modelCalls,4)
+})
+
+test('sidebar text is not destination evidence, and wrong parent menu cannot satisfy scoped heading',()=>{
+    const before=obs(0,'대시보드'), state=createDecisionState(before)
+    state.taskSteps=[steps[1]]
+    updateDecisionState(state,before,{...click(1),targetContext:'상품관리'})
+    assert.throws(()=>verifyDecisionCompletion(state,before),/검증되지/)
+    const wrong=obs(1,'상품 수정','주문관리')
+    updateDecisionState(state,wrong,{...click(1),targetContext:'주문관리'})
+    assert.throws(()=>verifyDecisionCompletion(state,wrong),/검증되지/)
+    updateDecisionState(state,wrong,{...click(1),targetContext:'상품관리'})
+    verifyDecisionCompletion(state,wrong)
+})
+
+test('each navigation milestone requires a new navigation result',()=>{
+    const state=createDecisionState(obs(0,'시작')); state.taskSteps=[{goal:'첫 이동',checks:[check('navigation')]},{goal:'다음 이동',checks:[check('navigation')]}]
+    updateDecisionState(state,obs(1,'둘째'),click(1)); assert.equal(state.currentStep,1)
+    updateDecisionState(state,obs(1,'둘째')); assert.equal(state.currentStep,1)
+    updateDecisionState(state,obs(2,'셋째'),click(1)); assert.equal(state.currentStep,2)
+})
+
+test('completion after last normal-mode action succeeds without permitting extra mutation',async()=>{
+    let value=0
+    const result=await runAgentTask('open',{maxSteps:1,settleMs:0,observe:()=>({pageObservationText:value?'arrived':'start'}),
+        plan:()=>value?{...complete,evidence:['arrived']}:click(1),execute:()=>{value++;return{success:true}}})
+    assert.equal(result.status,'complete');assert.equal(value,1)
+})
+
+test('post-execution observation failure retains receipt and never replays mutation',async()=>{
+    let reads=0, executed=0
+    const result=await runAgentTask('open',{settleMs:0,observe:()=>{if(reads++)throw new Error('lost');return obs(0,'start')},
+        plan:()=>click(1),execute:()=>{executed++;return{success:true}}})
+    assert.equal(result.status,'failed');assert.equal(executed,1);assert.equal(result.history[0].executed,true)
+    assert.equal(result.history[0].success,null)
+})
+
+test('decision parser preserves action parser and rejects rewritten plans, extra reasoning and empty conditions',()=>{
+    const parsed=parseDecisionResponse(JSON.stringify({taskSteps:steps,action:click(1)}),parsePlannedAction)
+    assert.equal(parsed.action.targetIndex,1)
+    assert.throws(()=>parseDecisionResponse(JSON.stringify({taskSteps:steps,action:click(1)}),parsePlannedAction,{initialized:true}))
+    assert.throws(()=>parseDecisionResponse(JSON.stringify({taskSteps:steps,action:{...click(1),memory:'reason'}}),parsePlannedAction))
+    assert.throws(()=>parseDecisionResponse(JSON.stringify({taskSteps:[{goal:'skip',checks:[]}],action:complete}),parsePlannedAction))
+})
+
+test('dynamic schema and validator reject incompatible action-target and unobserved select option',()=>{
+    const observation={elements:[{index:1,supportedActions:['click_element']},{index:2,supportedActions:['select_option'],options:[{value:'a'},{value:'b',disabled:true}]}]}
+    const schema=buildDecisionSchema(observation)
+    const options=schema.properties.action.anyOf.find(v=>v.properties.actionType.enum[0]==='select_option')
+    assert.deepEqual(options.properties.optionValue.enum,['a'])
+    assert.throws(()=>validateDecisionAction({actionType:'type_text',targetIndex:1},observation))
+    assert.throws(()=>validateDecisionAction({actionType:'select_option',targetIndex:2,optionValue:'b'},observation))
+    assert.throws(()=>validateDecisionAction({actionType:'navigate'},observation,{browserMode:'bookmarklet'}))
+})
+
+test('idempotent desired-state controls pass postcondition even with unchanged observation',()=>{
+    const state={elements:[{index:1,label:'알림',context:'설정',tag:'input',type:'checkbox',checked:true}]}
+    assert.equal(actionPostcondition({actionType:'set_checked',targetIndex:1,checked:true},state,state),true)
+})
+
+test('semantic guard rejects renamed or covered targets',()=>{
+    const target={tagName:'BUTTON',innerText:'수정',getAttribute:()=>null,matches:()=>false,ownerDocument:{defaultView:{innerWidth:100,innerHeight:100},elementFromPoint:()=>target},getBoundingClientRect:()=>({left:0,right:50,top:0,bottom:50})}
+    const guard=captureTargetGuard(target);assertTargetFresh(target,guard,{hitTest:true})
+    target.innerText='삭제';assert.throws(()=>assertTargetFresh(target,guard),/변경/)
+    target.innerText='수정';target.ownerDocument.elementFromPoint=()=>({});assert.throws(()=>assertTargetFresh(target,guard,{hitTest:true}),/가려/)
+})
+
+test('decision provider sends schema on Ollama without assuming thinking support',async()=>{
+    const previous=globalThis.fetch;let sent
+    globalThis.fetch=async(_url,options)=>{sent=JSON.parse(options.body);return{ok:true,json:async()=>({message:{content:JSON.stringify({taskSteps:steps,action:click(1)})}})}}
+    try {
+        const client=createLlmClient(normalizeSettings({inputMode:'full',executionMode:'decision'}))
+        await client.planSinglePageAction('task','page',{observation:obs(0,'start')})
+        assert.equal(sent.format.type,'object');assert.equal('think' in sent,false)
+        assert.equal(sent.options.num_predict,1200)
+    } finally {globalThis.fetch=previous}
+})
+
+test('API constrained output is explicit, and model-only decision prompt avoids duplicate element dump',()=>{
+    assert.equal(normalizeSettings({}).apiOutputMode,'prompt')
+    assert.throws(()=>normalizeSettings({inputMode:'full',executionMode:'magic'}))
+    const messages=buildDecisionMessages('다음','Readable page text: hi\nInteractive elements (1):\n[1] duplicated',{observation:obs(0,'start')})
+    const payload=JSON.parse(messages[1].content)
+    assert.equal(payload.ORIGINAL_TASK,'다음');assert.equal(payload.OBSERVATION.includes('duplicated'),false)
+})
+
+test('explicit parent-child constraints use arbitrary user labels and filter both model and executor candidates',()=>{
+    const path=explicitMenuPath('"계속" 버튼을 클릭해서 이동하고 "회원관리"의 "주소 변경"을 클릭해줘')
+    assert.deepEqual(path,{parent:'회원관리',target:'주소 변경',requiresNavigation:true})
+    assert.throws(()=>validateRequiredPath([{goal:'wrong',checks:[check('heading','주소 변경','주문관리')]}],path))
+    const state={taskSteps:[{goal:'address',checks:[check('heading','주소 변경','회원관리')]}],currentStep:0}
+    const filtered=decisionCandidates({elements:[{index:1,label:'주소 변경',context:'주문관리'},{index:2,label:'회원관리',context:'메뉴'},{index:3,label:'주소 변경',context:'회원관리'}]},state)
+    assert.deepEqual(filtered.elements.map(e=>e.index),[2,3])
+})
+
+test('late navigation is credited on a subsequent observation without another click',()=>{
+    const state=createDecisionState(obs(0,'start'));state.taskSteps=[{goal:'move',checks:[check('navigation')]}]
+    updateDecisionState(state,obs(0,'start'),click(1));assert.equal(state.currentStep,0)
+    updateDecisionState(state,obs(1,'arrived'));assert.equal(state.currentStep,1)
+})
+
+test('decision keyboard operations require an observed explicit target',()=>{
+    assert.throws(()=>validateDecisionAction({actionType:'press_key',key:'Enter'},{elements:[]}),/index/)
+    const schema=buildDecisionSchema({elements:[]})
+    assert.equal(schema.properties.action.anyOf.some(v=>v.properties.actionType.enum[0]==='press_key'),false)
+})
+
+test('completion-only schema cannot generate further mutations',()=>{
+    const schema=buildDecisionSchema(obs(0,'done'),{initialized:true,terminal:true})
+    assert.deepEqual(schema.properties.action.anyOf.map(v=>v.properties.actionType.enum[0]),['complete'])
+})
+
+test('literal dollar replacement syntax in page data is preserved',()=>{
+    const messages=buildDecisionMessages('read','Readable page text: original',{observation:{evidenceState:{bodyText:'literal $& $` price'}}})
+    assert.equal(JSON.parse(messages[1].content).OBSERVATION,'Readable page text: literal $& $` price')
+})
+
+test('iframe hit test projects actual target coordinates, not the frame center',()=>{
+    let point
+    const outerDoc={elementFromPoint:(x,y)=>{point=[x,y];return frame},defaultView:{},querySelectorAll:()=>[]}
+    const frame={ownerDocument:outerDoc,offsetWidth:200,offsetHeight:200,clientLeft:2,clientTop:2,getBoundingClientRect:()=>({left:100,top:100,width:400,height:400})}
+    const doc={defaultView:{innerWidth:200,innerHeight:200,frameElement:frame},elementFromPoint:()=>target,querySelectorAll:()=>[]}
+    const target={tagName:'BUTTON',innerText:'open',ownerDocument:doc,getAttribute:()=>null,matches:()=>false,getBoundingClientRect:()=>({left:10,top:10,right:30,bottom:30})}
+    assertTargetFresh(target,captureTargetGuard(target),{hitTest:true});assert.deepEqual(point,[144,144])
+    outerDoc.elementFromPoint=()=>({});assert.throws(()=>assertTargetFresh(target,captureTargetGuard(target),{hitTest:true}),/프레임/)
+})
+
+test('an unverifiable task can report a blocker without inventing a plan',()=>{
+    const result=parseDecisionResponse(JSON.stringify({taskSteps:null,action:{actionType:'report_error',statusSummary:'사람 확인이 필요합니다.'}}),parsePlannedAction)
+    assert.equal(result.action.actionType,'report_error')
+})
+
+test('completion evidence is restricted to exact observed anchors',()=>{
+    const observation=obs(0,'상품 수정')
+    const anchors=completionEvidenceOptions(observation)
+    assert.ok(anchors.includes('상품 수정'))
+    const schema=buildDecisionSchema(observation,{terminal:true})
+    assert.deepEqual(schema.properties.action.anyOf[0].properties.evidence.items.enum,anchors)
+})
+
+test('custom API only enables the configured JSON output protocol',async()=>{
+    const previous=globalThis.fetch
+    try {
+        for (const mode of ['prompt','json','schema']) {
+            let sent
+            globalThis.fetch=async(_url,options)=>{sent=JSON.parse(options.body);return{ok:true,json:async()=>({choices:[{message:{content:JSON.stringify({taskSteps:steps,action:click(1)})}}]})}}
+            const client=createLlmClient(normalizeSettings({inputMode:'full',provider:'api',endpoint:'http://127.0.0.1:9999/v1',executionMode:'decision',apiOutputMode:mode}))
+            await client.planSinglePageAction('task','page',{observation:obs(0,'start')})
+            assert.equal(sent.response_format?.type,mode==='prompt'?undefined:mode==='json'?'json_object':'json_schema')
+            assert.equal('reasoning_effort' in sent,false)
+        }
+    } finally {globalThis.fetch=previous}
+})

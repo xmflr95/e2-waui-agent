@@ -1,0 +1,37 @@
+// 선택 실행: 로컬 Ollama의 호환 API와 실제 CLI 중계 경로를 각각 한 번 호출한다.
+import { readFile, mkdir, writeFile } from 'node:fs/promises'
+import { createBridgeServer } from '../scripts/bridge-server.mjs'
+import { createLlmClient } from '../src/llm/createLlmClient.js'
+import { normalizeSettings } from '../src/app/settings.js'
+
+const model = process.env.WAUI_LIVE_MODEL || 'hermes3:8b'
+const profiles = JSON.parse(await readFile(new URL('../config/cli-profiles.example.json', import.meta.url), 'utf8'))
+profiles.default.args[1] = model
+const { server, token } = createBridgeServer({ profiles })
+await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve) })
+const results = []
+const originalFetch = globalThis.fetch
+let rawCliPlan = null
+globalThis.fetch = async (...args) => {
+    const response = await originalFetch(...args)
+    if (new URL(String(args[0])).pathname === '/chat') rawCliPlan = (await response.clone().json()).message?.content
+    return response
+}
+try {
+    for (const provider of (process.env.WAUI_LIVE_PROVIDER ? [process.env.WAUI_LIVE_PROVIDER] : ['api', 'cli'])) {
+        const settings = { ...normalizeSettings({ provider, model, endpoint: 'http://127.0.0.1:11434/v1', bridgeUrl: `http://127.0.0.1:${server.address().port}`, bridgeToken: token, timeoutMs: 120000 }), browserMode: 'extension' }
+        const started = Date.now()
+        try {
+            const action = await createLlmClient(settings).planSinglePageAction('검색 버튼을 한 번 클릭해 주세요.', 'Page title: Search demo\nPage URL: http://127.0.0.1/demo\n[1] {"tag":"button","text":"Search"}')
+            const pass = action.actionType === 'click_element' && action.targetIndex === 1
+            results.push({ provider, pass, action, ...(provider === 'cli' ? { rawCliPlan } : {}), milliseconds: Date.now() - started })
+            console.log(`${pass ? 'PASS' : 'FAIL'} local ${provider}: ${Date.now() - started}ms`)
+        } catch (error) {
+            results.push({ provider, pass: false, error: error.message, ...(provider === 'cli' ? { rawCliPlan } : {}), milliseconds: Date.now() - started })
+            console.log(`FAIL local ${provider}: ${error.message}`)
+        }
+    }
+} finally { globalThis.fetch = originalFetch; server.closeAllConnections(); await new Promise(resolve => server.close(resolve)) }
+await mkdir('build/qa', { recursive: true })
+await writeFile('build/qa/live-providers.json', JSON.stringify({ model, localOnly: true, date: new Date().toISOString(), results }, null, 2))
+process.exitCode = results.every(result => result.pass) ? 0 : 1

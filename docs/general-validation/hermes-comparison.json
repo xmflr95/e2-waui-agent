@@ -1,0 +1,668 @@
+{
+  "live": true,
+  "reports": [
+    {
+      "scenario": "search",
+      "task": "검색 창에 \"Stoke\" 입력 후 \"検索\"버튼 클릭",
+      "actual": {
+        "submissions": 1,
+        "inputs": 1,
+        "value": "Stoke",
+        "result": "Stoke"
+      },
+      "result": {
+        "status": "complete",
+        "message": "검색 창에 'Stoke' 입력 및 검색 버튼 클릭이 완료되었습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "type_text",
+              "targetIndex": 1,
+              "inputText": "Stoke",
+              "statusSummary": "다음 행동을 실행합니다."
+            },
+            "executed": true,
+            "success": true,
+            "message": "입력란에 내용을 입력했습니다."
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "다음 행동을 실행합니다."
+            },
+            "executed": true,
+            "success": true,
+            "message": "선택한 항목을 눌렀습니다."
+          }
+        ],
+        "executedActions": 2,
+        "completedSteps": 2,
+        "metrics": {
+          "modelCalls": 4,
+          "observations": 4,
+          "modelMs": 14496.699999988079,
+          "executionMs": 25.19999998807907,
+          "observationMs": 6.800000011920929,
+          "totalMs": 14622.200000017881,
+          "requests": [
+            {
+              "phase": "plan",
+              "inputChars": 507,
+              "userChars": 28,
+              "schemaChars": 477,
+              "outputChars": 226
+            },
+            {
+              "userChars": 1055,
+              "inputChars": 2073,
+              "schemaChars": 2364,
+              "outputChars": 62,
+              "candidates": 2
+            },
+            {
+              "userChars": 1138,
+              "inputChars": 2156,
+              "schemaChars": 2364,
+              "outputChars": 46,
+              "candidates": 2
+            },
+            {
+              "phase": "review",
+              "inputChars": 909,
+              "userChars": 395,
+              "schemaChars": 496,
+              "outputChars": 66
+            }
+          ],
+          "inspections": 1
+        },
+        "requirements": [
+          {
+            "goal": "검색 창에 'Stoke' 입력",
+            "kind": "action",
+            "operation": "type_text",
+            "id": "r1",
+            "source": "검색 창에 \"Stoke\" 입력 후 \"検索\"버튼 클릭",
+            "done": true,
+            "receipt": "a1"
+          },
+          {
+            "goal": "검색 버튼 클릭",
+            "kind": "action",
+            "operation": "click_element",
+            "id": "r2",
+            "source": "검색 창에 \"Stoke\" 입력 후 \"検索\"버튼 클릭",
+            "done": true,
+            "receipt": "a2"
+          }
+        ]
+      },
+      "verified": true,
+      "requests": [
+        {
+          "inputMode": "compact",
+          "inputChars": 507,
+          "bodyBytes": 1196,
+          "elapsedMs": 8279.63675,
+          "inputTokens": 126,
+          "outputTokens": 79,
+          "output": "{\n  \"requirements\": [\n    {\n      \"goal\": \"검색 창에 'Stoke' 입력\",\n      \"kind\": \"action\",\n      \"operation\": \"type_text\"\n    },\n    {\n      \"goal\": \"검색 버튼 클릭\",\n      \"kind\": \"action\",\n      \"operation\": \"click_element\"\n    }\n  ]\n}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 2073,
+          "bodyBytes": 4950,
+          "elapsedMs": 2679.183499999999,
+          "inputTokens": 537,
+          "outputTokens": 19,
+          "output": "{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Stoke\"}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 2156,
+          "bodyBytes": 5049,
+          "elapsedMs": 1641.7406250000004,
+          "inputTokens": 564,
+          "outputTokens": 13,
+          "output": "{\"actionType\":\"click_element\",\"targetIndex\":2}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 909,
+          "bodyBytes": 1721,
+          "elapsedMs": 1872.6499170000006,
+          "inputTokens": 236,
+          "outputTokens": 30,
+          "output": "{\"remaining\":[],\"summary\":\"검색 창에 'Stoke' 입력 및 검색 버튼 클릭이 완료되었습니다.\"}"
+        }
+      ]
+    },
+    {
+      "scenario": "profile",
+      "task": "Enter Mira as the display name, then press Apply.",
+      "actual": {
+        "submissions": 0,
+        "inputs": 0,
+        "value": "",
+        "result": ""
+      },
+      "result": {
+        "status": "failed",
+        "message": "모델 행동 JSON의 필수 필드 또는 값이 잘못되었습니다.",
+        "history": [
+          {
+            "success": false,
+            "message": "모델 행동 JSON의 필수 필드 또는 값이 잘못되었습니다."
+          },
+          {
+            "success": false,
+            "message": "모델 행동 JSON의 필수 필드 또는 값이 잘못되었습니다."
+          },
+          {
+            "success": false,
+            "message": "모델 행동 JSON의 필수 필드 또는 값이 잘못되었습니다."
+          }
+        ],
+        "executedActions": 0,
+        "completedSteps": 0,
+        "metrics": {
+          "modelCalls": 4,
+          "observations": 4,
+          "modelMs": 8137.799999982119,
+          "executionMs": 0,
+          "observationMs": 4.199999988079071,
+          "totalMs": 8145.800000011921,
+          "requests": [
+            {
+              "phase": "plan",
+              "inputChars": 528,
+              "userChars": 49,
+              "schemaChars": 477,
+              "outputChars": 428
+            },
+            {
+              "userChars": 1282,
+              "inputChars": 2300,
+              "schemaChars": 2364,
+              "outputChars": 61,
+              "candidates": 2
+            },
+            {
+              "userChars": 1286,
+              "inputChars": 2304,
+              "schemaChars": 2364,
+              "outputChars": 61,
+              "candidates": 2
+            },
+            {
+              "userChars": 1286,
+              "inputChars": 2304,
+              "schemaChars": 2364,
+              "outputChars": 61,
+              "candidates": 2
+            }
+          ],
+          "inspections": 1
+        },
+        "requirements": [
+          {
+            "goal": "Set display name",
+            "kind": "action",
+            "operation": "set_checked",
+            "id": "r1",
+            "source": "Enter Mira as the display name, then press Apply.",
+            "done": false
+          },
+          {
+            "goal": "Enter text",
+            "kind": "action",
+            "operation": "type_text",
+            "id": "r2",
+            "source": "Enter Mira as the display name, then press Apply.",
+            "done": false
+          },
+          {
+            "goal": "Text to enter",
+            "kind": "answer",
+            "operation": "none",
+            "id": "r3",
+            "source": "Enter Mira as the display name, then press Apply.",
+            "done": false
+          },
+          {
+            "goal": "Press Apply button",
+            "kind": "action",
+            "operation": "click_element",
+            "id": "r4",
+            "source": "Enter Mira as the display name, then press Apply.",
+            "done": false
+          }
+        ]
+      },
+      "verified": false,
+      "requests": [
+        {
+          "inputMode": "compact",
+          "inputChars": 528,
+          "bodyBytes": 1187,
+          "elapsedMs": 4037.5418339999997,
+          "inputTokens": 120,
+          "outputTokens": 129,
+          "output": "{\n  \"requirements\": [\n    {\n      \"goal\": \"Set display name\",\n      \"kind\": \"action\",\n      \"operation\": \"set_checked\"\n    },\n    {\n      \"goal\": \"Enter text\",\n      \"kind\": \"action\",\n      \"operation\": \"type_text\"\n    },\n    {\n      \"goal\": \"Text to enter\",\n      \"kind\": \"answer\",\n      \"operation\": \"none\"\n    },\n    {\n      \"goal\": \"Press Apply button\",\n      \"kind\": \"action\",\n      \"operation\": \"click_element\"\n    }\n  ]\n}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 2300,
+          "bodyBytes": 5127,
+          "elapsedMs": 1977.5453750000015,
+          "inputTokens": 557,
+          "outputTokens": 19,
+          "output": "{\"actionType\":\"type_text\",\"targetIndex\":0,\"inputText\":\"Mira\"}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 2304,
+          "bodyBytes": 5129,
+          "elapsedMs": 1546.434957999998,
+          "inputTokens": 560,
+          "outputTokens": 19,
+          "output": "{\"actionType\":\"type_text\",\"targetIndex\":0,\"inputText\":\"Mira\"}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 2304,
+          "bodyBytes": 5129,
+          "elapsedMs": 556.8769580000007,
+          "inputTokens": 560,
+          "outputTokens": 19,
+          "output": "{\"actionType\":\"type_text\",\"targetIndex\":0,\"inputText\":\"Mira\"}"
+        }
+      ]
+    },
+    {
+      "scenario": "read",
+      "task": "배송에는 며칠이 걸리는지 알려줘.",
+      "actual": {
+        "submissions": 0,
+        "inputs": 4,
+        "value": "3",
+        "result": ""
+      },
+      "result": {
+        "status": "failed",
+        "message": "요구사항 완료 없이 행동이 반복되어 중지했습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "type_text",
+              "targetIndex": 1,
+              "inputText": "3 days",
+              "statusSummary": "다음 행동을 실행합니다."
+            },
+            "executed": true,
+            "success": true,
+            "message": "입력란에 내용을 입력했습니다."
+          },
+          {
+            "action": {
+              "actionType": "type_text",
+              "targetIndex": 1,
+              "inputText": "5 days",
+              "statusSummary": "다음 행동을 실행합니다."
+            },
+            "executed": true,
+            "success": true,
+            "message": "입력란에 내용을 입력했습니다."
+          },
+          {
+            "action": {
+              "actionType": "type_text",
+              "targetIndex": 1,
+              "inputText": "3 days",
+              "statusSummary": "다음 행동을 실행합니다."
+            },
+            "executed": true,
+            "success": true,
+            "message": "입력란에 내용을 입력했습니다."
+          },
+          {
+            "action": {
+              "actionType": "wait",
+              "waitMs": 0,
+              "statusSummary": "다음 행동을 실행합니다."
+            },
+            "executed": true,
+            "success": true,
+            "message": "잠시 기다렸습니다."
+          },
+          {
+            "action": {
+              "actionType": "type_text",
+              "targetIndex": 1,
+              "inputText": "3",
+              "statusSummary": "다음 행동을 실행합니다."
+            },
+            "executed": true,
+            "success": true,
+            "message": "입력란에 내용을 입력했습니다."
+          },
+          {
+            "success": false,
+            "message": "같은 요구에서 동일 행동을 이미 실행했습니다. 결과를 관찰하거나 완료 근거를 확인하세요."
+          },
+          {
+            "action": {
+              "actionType": "wait",
+              "waitMs": 5000,
+              "statusSummary": "다음 행동을 실행합니다."
+            },
+            "executed": true,
+            "success": true,
+            "message": "잠시 기다렸습니다."
+          }
+        ],
+        "executedActions": 6,
+        "completedSteps": 0,
+        "metrics": {
+          "modelCalls": 8,
+          "observations": 9,
+          "modelMs": 12870.600000023842,
+          "executionMs": 5015.999999970198,
+          "observationMs": 11.299999952316284,
+          "totalMs": 18160.40000000596,
+          "requests": [
+            {
+              "phase": "plan",
+              "inputChars": 497,
+              "userChars": 18,
+              "schemaChars": 477,
+              "outputChars": 115
+            },
+            {
+              "userChars": 1048,
+              "inputChars": 2066,
+              "schemaChars": 2364,
+              "outputChars": 63,
+              "candidates": 2
+            },
+            {
+              "userChars": 1134,
+              "inputChars": 2152,
+              "schemaChars": 2364,
+              "outputChars": 63,
+              "candidates": 2
+            },
+            {
+              "userChars": 1211,
+              "inputChars": 2229,
+              "schemaChars": 2364,
+              "outputChars": 63,
+              "candidates": 2
+            },
+            {
+              "userChars": 1288,
+              "inputChars": 2306,
+              "schemaChars": 2364,
+              "outputChars": 32,
+              "candidates": 2
+            },
+            {
+              "userChars": 1272,
+              "inputChars": 2290,
+              "schemaChars": 2364,
+              "outputChars": 58,
+              "candidates": 2
+            },
+            {
+              "userChars": 1262,
+              "inputChars": 2280,
+              "schemaChars": 2364,
+              "outputChars": 58,
+              "candidates": 2
+            },
+            {
+              "userChars": 1285,
+              "inputChars": 2303,
+              "schemaChars": 2364,
+              "outputChars": 35,
+              "candidates": 2
+            }
+          ],
+          "inspections": 1
+        },
+        "requirements": [
+          {
+            "goal": "배송 정보 제공",
+            "kind": "answer",
+            "operation": "none",
+            "id": "r1",
+            "source": "배송에는 며칠이 걸리는지 알려줘.",
+            "done": false
+          }
+        ]
+      },
+      "verified": false,
+      "requests": [
+        {
+          "inputMode": "compact",
+          "inputChars": 497,
+          "bodyBytes": 1184,
+          "elapsedMs": 1314.974542,
+          "inputTokens": 121,
+          "outputTokens": 39,
+          "output": "{\n  \"requirements\": [\n    {\n      \"goal\": \"배송 정보 제공\",\n      \"kind\": \"answer\",\n      \"operation\": \"none\"\n    }\n  ]\n}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 2066,
+          "bodyBytes": 4879,
+          "elapsedMs": 1691.838708000003,
+          "inputTokens": 494,
+          "outputTokens": 19,
+          "output": "{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"3 days\"}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 2152,
+          "bodyBytes": 4981,
+          "elapsedMs": 1694.2372499999983,
+          "inputTokens": 521,
+          "outputTokens": 19,
+          "output": "{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"5 days\"}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 2229,
+          "bodyBytes": 5076,
+          "elapsedMs": 1672.9664580000026,
+          "inputTokens": 545,
+          "outputTokens": 19,
+          "output": "{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"3 days\"}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 2306,
+          "bodyBytes": 5171,
+          "elapsedMs": 1476.8444170000002,
+          "inputTokens": 569,
+          "outputTokens": 12,
+          "output": "{\"actionType\":\"wait\",\"waitMs\":0}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 2290,
+          "bodyBytes": 5153,
+          "elapsedMs": 1816.1578750000008,
+          "inputTokens": 564,
+          "outputTokens": 18,
+          "output": "{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"3\"}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 2280,
+          "bodyBytes": 5143,
+          "elapsedMs": 1782.4870410000003,
+          "inputTokens": 562,
+          "outputTokens": 18,
+          "output": "{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"3\"}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 2303,
+          "bodyBytes": 5200,
+          "elapsedMs": 1374.5824159999975,
+          "inputTokens": 572,
+          "outputTokens": 13,
+          "output": "{\"actionType\":\"wait\",\"waitMs\":5000}"
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "inputMode": "compact",
+      "inputChars": 507,
+      "bodyBytes": 1196,
+      "elapsedMs": 8279.63675,
+      "inputTokens": 126,
+      "outputTokens": 79,
+      "output": "{\n  \"requirements\": [\n    {\n      \"goal\": \"검색 창에 'Stoke' 입력\",\n      \"kind\": \"action\",\n      \"operation\": \"type_text\"\n    },\n    {\n      \"goal\": \"검색 버튼 클릭\",\n      \"kind\": \"action\",\n      \"operation\": \"click_element\"\n    }\n  ]\n}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 2073,
+      "bodyBytes": 4950,
+      "elapsedMs": 2679.183499999999,
+      "inputTokens": 537,
+      "outputTokens": 19,
+      "output": "{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Stoke\"}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 2156,
+      "bodyBytes": 5049,
+      "elapsedMs": 1641.7406250000004,
+      "inputTokens": 564,
+      "outputTokens": 13,
+      "output": "{\"actionType\":\"click_element\",\"targetIndex\":2}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 909,
+      "bodyBytes": 1721,
+      "elapsedMs": 1872.6499170000006,
+      "inputTokens": 236,
+      "outputTokens": 30,
+      "output": "{\"remaining\":[],\"summary\":\"검색 창에 'Stoke' 입력 및 검색 버튼 클릭이 완료되었습니다.\"}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 528,
+      "bodyBytes": 1187,
+      "elapsedMs": 4037.5418339999997,
+      "inputTokens": 120,
+      "outputTokens": 129,
+      "output": "{\n  \"requirements\": [\n    {\n      \"goal\": \"Set display name\",\n      \"kind\": \"action\",\n      \"operation\": \"set_checked\"\n    },\n    {\n      \"goal\": \"Enter text\",\n      \"kind\": \"action\",\n      \"operation\": \"type_text\"\n    },\n    {\n      \"goal\": \"Text to enter\",\n      \"kind\": \"answer\",\n      \"operation\": \"none\"\n    },\n    {\n      \"goal\": \"Press Apply button\",\n      \"kind\": \"action\",\n      \"operation\": \"click_element\"\n    }\n  ]\n}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 2300,
+      "bodyBytes": 5127,
+      "elapsedMs": 1977.5453750000015,
+      "inputTokens": 557,
+      "outputTokens": 19,
+      "output": "{\"actionType\":\"type_text\",\"targetIndex\":0,\"inputText\":\"Mira\"}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 2304,
+      "bodyBytes": 5129,
+      "elapsedMs": 1546.434957999998,
+      "inputTokens": 560,
+      "outputTokens": 19,
+      "output": "{\"actionType\":\"type_text\",\"targetIndex\":0,\"inputText\":\"Mira\"}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 2304,
+      "bodyBytes": 5129,
+      "elapsedMs": 556.8769580000007,
+      "inputTokens": 560,
+      "outputTokens": 19,
+      "output": "{\"actionType\":\"type_text\",\"targetIndex\":0,\"inputText\":\"Mira\"}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 497,
+      "bodyBytes": 1184,
+      "elapsedMs": 1314.974542,
+      "inputTokens": 121,
+      "outputTokens": 39,
+      "output": "{\n  \"requirements\": [\n    {\n      \"goal\": \"배송 정보 제공\",\n      \"kind\": \"answer\",\n      \"operation\": \"none\"\n    }\n  ]\n}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 2066,
+      "bodyBytes": 4879,
+      "elapsedMs": 1691.838708000003,
+      "inputTokens": 494,
+      "outputTokens": 19,
+      "output": "{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"3 days\"}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 2152,
+      "bodyBytes": 4981,
+      "elapsedMs": 1694.2372499999983,
+      "inputTokens": 521,
+      "outputTokens": 19,
+      "output": "{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"5 days\"}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 2229,
+      "bodyBytes": 5076,
+      "elapsedMs": 1672.9664580000026,
+      "inputTokens": 545,
+      "outputTokens": 19,
+      "output": "{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"3 days\"}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 2306,
+      "bodyBytes": 5171,
+      "elapsedMs": 1476.8444170000002,
+      "inputTokens": 569,
+      "outputTokens": 12,
+      "output": "{\"actionType\":\"wait\",\"waitMs\":0}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 2290,
+      "bodyBytes": 5153,
+      "elapsedMs": 1816.1578750000008,
+      "inputTokens": 564,
+      "outputTokens": 18,
+      "output": "{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"3\"}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 2280,
+      "bodyBytes": 5143,
+      "elapsedMs": 1782.4870410000003,
+      "inputTokens": 562,
+      "outputTokens": 18,
+      "output": "{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"3\"}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 2303,
+      "bodyBytes": 5200,
+      "elapsedMs": 1374.5824159999975,
+      "inputTokens": 572,
+      "outputTokens": 13,
+      "output": "{\"actionType\":\"wait\",\"waitMs\":5000}"
+    }
+  ]
+}

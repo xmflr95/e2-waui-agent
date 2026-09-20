@@ -1,0 +1,18 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises'
+import {buildPlanningMessages} from '../src/llm/prompts.js'
+import {compactObservation} from '../src/llm/compactObservation.js'
+import {buildCompactRequest} from '../src/llm/compactMode.js'
+import {singleActionContract} from '../src/runtime/singleActionContract.js'
+const file=process.argv[2]
+if(!file)throw new Error('Pass the captured JSON request file path.')
+let payload=await readFile(file,'utf8');for(let i=0;i<3 && typeof payload==='string';i++)payload=JSON.parse(payload)
+const text=payload.OBSERVATION
+const elements=text.split('\n').flatMap(line=>{const m=line.match(/^\[(\d+)\] (.*)$/);return m?[{index:Number(m[1]),...JSON.parse(m[2])}]:[]})
+const observation={elements,pageObservationText:text,evidenceState:{url:text.match(/Page URL: (.*)/)?.[1],headings:[],bodyText:text.match(/Readable page text: (.*)/)?.[1] || ''}}
+const task=payload.ORIGINAL_TASK,contract=singleActionContract(task)
+const compact=compactObservation(task,observation,{contract})
+const legacy=buildPlanningMessages(task,text,{history:payload.HISTORY,stepInfo:payload.RUNTIME_LIMITS})
+const request=buildCompactRequest(task,compact,{contract,settings:{browserMode:'extension'}})
+const chars=messages=>messages.reduce((n,m)=>n+m.content.length,0)
+const report={task,legacy:{messageChars:chars(legacy),userChars:legacy[1].content.length},compact:{messageChars:chars(request.messages),userChars:request.messages[1].content.length,schemaChars:JSON.stringify(request.schema).length,candidates:request.sentCandidates,matchingCode:compact.modelElements.filter(e=>e.label==='Code')},reductionPercent:100*(1-chars(request.messages)/chars(legacy)),note:'Character counts, not tokenizer counts or measured latency. Ambiguous Code click is blocked before any model request at runtime.'}
+await mkdir('build/qa',{recursive:true});await writeFile('build/qa/e2-payload.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2))

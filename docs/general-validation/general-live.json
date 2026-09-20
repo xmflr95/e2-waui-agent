@@ -1,0 +1,452 @@
+{
+  "live": true,
+  "reports": [
+    {
+      "scenario": "search",
+      "task": "검색 창에 \"Stoke\" 입력 후 \"検索\"버튼 클릭",
+      "actual": {
+        "submissions": 1,
+        "inputs": 1,
+        "value": "Stoke",
+        "result": "Stoke"
+      },
+      "result": {
+        "status": "complete",
+        "message": "원래 요청인 '검색창에 Stoke 입력 후 검색 버튼 클릭'이 기록된 작업으로 완전히 수행되었습니다. 추가 작업 없음.",
+        "history": [
+          {
+            "action": {
+              "actionType": "type_text",
+              "targetIndex": 1,
+              "inputText": "Stoke",
+              "statusSummary": "다음 행동을 실행합니다."
+            },
+            "executed": true,
+            "success": true,
+            "message": "입력란에 내용을 입력했습니다."
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "다음 행동을 실행합니다."
+            },
+            "executed": true,
+            "success": true,
+            "message": "선택한 항목을 눌렀습니다."
+          }
+        ],
+        "executedActions": 2,
+        "completedSteps": 2,
+        "metrics": {
+          "modelCalls": 4,
+          "observations": 4,
+          "modelMs": 20799.30000001192,
+          "executionMs": 13.599999994039536,
+          "observationMs": 4.899999976158142,
+          "totalMs": 20905.90000000596,
+          "requests": [
+            {
+              "phase": "plan",
+              "inputChars": 507,
+              "userChars": 28,
+              "schemaChars": 477,
+              "outputChars": 227
+            },
+            {
+              "userChars": 1056,
+              "inputChars": 2168,
+              "schemaChars": 2424,
+              "outputChars": 62,
+              "candidates": 2
+            },
+            {
+              "userChars": 1139,
+              "inputChars": 2251,
+              "schemaChars": 2424,
+              "outputChars": 46,
+              "candidates": 2
+            },
+            {
+              "phase": "review",
+              "inputChars": 910,
+              "userChars": 396,
+              "schemaChars": 496,
+              "outputChars": 95
+            }
+          ],
+          "inspections": 1
+        },
+        "requirements": [
+          {
+            "goal": "검색창에 'Stoke' 입력",
+            "kind": "action",
+            "operation": "type_text",
+            "id": "r1",
+            "source": "검색 창에 \"Stoke\" 입력 후 \"検索\"버튼 클릭",
+            "done": true,
+            "receipt": "a1"
+          },
+          {
+            "goal": "'検索' 버튼 클릭",
+            "kind": "action",
+            "operation": "click_element",
+            "id": "r2",
+            "source": "검색 창에 \"Stoke\" 입력 후 \"検索\"버튼 클릭",
+            "done": true,
+            "receipt": "a2"
+          }
+        ]
+      },
+      "verified": true,
+      "requests": [
+        {
+          "inputMode": "compact",
+          "inputChars": 507,
+          "bodyBytes": 1210,
+          "elapsedMs": 8557.64975,
+          "inputTokens": 126,
+          "outputTokens": 85,
+          "output": "{\n  \"requirements\": [\n    {\n      \"goal\": \"검색창에 'Stoke' 입력\",\n      \"kind\": \"action\",\n      \"operation\": \"type_text\"\n    },\n    {\n      \"goal\": \"'検索' 버튼 클릭\",\n      \"kind\": \"action\",\n      \"operation\": \"click_element\"\n    }\n  ]\n}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 2168,
+          "bodyBytes": 5120,
+          "elapsedMs": 4368.330416999999,
+          "inputTokens": 550,
+          "outputTokens": 19,
+          "output": "{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Stoke\"}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 2251,
+          "bodyBytes": 5219,
+          "elapsedMs": 4087.2344170000015,
+          "inputTokens": 579,
+          "outputTokens": 13,
+          "output": "{\"actionType\":\"click_element\",\"targetIndex\":2}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 910,
+          "bodyBytes": 1736,
+          "elapsedMs": 3770.946833000002,
+          "inputTokens": 233,
+          "outputTokens": 36,
+          "output": "{\"remaining\":[],\"summary\":\"원래 요청인 '검색창에 Stoke 입력 후 검색 버튼 클릭'이 기록된 작업으로 완전히 수행되었습니다. 추가 작업 없음.\"}"
+        }
+      ]
+    },
+    {
+      "scenario": "profile",
+      "task": "Enter Mira as the display name, then press Apply.",
+      "actual": {
+        "submissions": 1,
+        "inputs": 1,
+        "value": "Mira",
+        "result": "Mira"
+      },
+      "result": {
+        "status": "complete",
+        "message": "The original task to enter 'Mira' as the display name and apply changes is fully fulfilled by the recorded operations.",
+        "history": [
+          {
+            "action": {
+              "actionType": "type_text",
+              "targetIndex": 1,
+              "inputText": "Mira",
+              "statusSummary": "다음 행동을 실행합니다."
+            },
+            "executed": true,
+            "success": true,
+            "message": "입력란에 내용을 입력했습니다."
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "다음 행동을 실행합니다."
+            },
+            "executed": true,
+            "success": true,
+            "message": "선택한 항목을 눌렀습니다."
+          }
+        ],
+        "executedActions": 2,
+        "completedSteps": 2,
+        "metrics": {
+          "modelCalls": 4,
+          "observations": 4,
+          "modelMs": 18481.000000029802,
+          "executionMs": 5.300000011920929,
+          "observationMs": 2.9000000059604645,
+          "totalMs": 18574.600000023842,
+          "requests": [
+            {
+              "phase": "plan",
+              "inputChars": 528,
+              "userChars": 49,
+              "schemaChars": 477,
+              "outputChars": 243
+            },
+            {
+              "userChars": 1119,
+              "inputChars": 2231,
+              "schemaChars": 2424,
+              "outputChars": 61,
+              "candidates": 2
+            },
+            {
+              "userChars": 1200,
+              "inputChars": 2312,
+              "schemaChars": 2424,
+              "outputChars": 46,
+              "candidates": 2
+            },
+            {
+              "phase": "review",
+              "inputChars": 942,
+              "userChars": 428,
+              "schemaChars": 496,
+              "outputChars": 156
+            }
+          ],
+          "inspections": 1
+        },
+        "requirements": [
+          {
+            "goal": "Set display name to Mira",
+            "kind": "action",
+            "operation": "type_text",
+            "id": "r1",
+            "source": "Enter Mira as the display name, then press Apply.",
+            "done": true,
+            "receipt": "a1"
+          },
+          {
+            "goal": "Apply the changes",
+            "kind": "action",
+            "operation": "click_element",
+            "id": "r2",
+            "source": "Enter Mira as the display name, then press Apply.",
+            "done": true,
+            "receipt": "a2"
+          }
+        ]
+      },
+      "verified": true,
+      "requests": [
+        {
+          "inputMode": "compact",
+          "inputChars": 528,
+          "bodyBytes": 1201,
+          "elapsedMs": 5750.744750000002,
+          "inputTokens": 122,
+          "outputTokens": 81,
+          "output": "{\n  \"requirements\": [\n    {\n      \"goal\": \"Set display name to Mira\",\n      \"kind\": \"action\",\n      \"operation\": \"type_text\"\n    },\n    {\n      \"goal\": \"Apply the changes\",\n      \"kind\": \"action\",\n      \"operation\": \"click_element\"\n    }\n  ]\n}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 2231,
+          "bodyBytes": 5097,
+          "elapsedMs": 4328.445542000001,
+          "inputTokens": 537,
+          "outputTokens": 19,
+          "output": "{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Mira\"}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 2312,
+          "bodyBytes": 5194,
+          "elapsedMs": 4217.105292,
+          "inputTokens": 566,
+          "outputTokens": 13,
+          "output": "{\"actionType\":\"click_element\",\"targetIndex\":2}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 942,
+          "bodyBytes": 1710,
+          "elapsedMs": 4170.405791999998,
+          "inputTokens": 224,
+          "outputTokens": 40,
+          "output": "{\n  \"remaining\": [],\n  \"summary\": \"The original task to enter 'Mira' as the display name and apply changes is fully fulfilled by the recorded operations.\"\n}"
+        }
+      ]
+    },
+    {
+      "scenario": "read",
+      "task": "배송에는 며칠이 걸리는지 알려줘.",
+      "actual": {
+        "submissions": 0,
+        "inputs": 0,
+        "value": "",
+        "result": ""
+      },
+      "result": {
+        "status": "complete",
+        "message": "배송 소요 기간은 3 일입니다.",
+        "history": [],
+        "executedActions": 0,
+        "completedSteps": 1,
+        "metrics": {
+          "modelCalls": 2,
+          "observations": 2,
+          "modelMs": 8546.59999999404,
+          "executionMs": 0,
+          "observationMs": 1.800000011920929,
+          "totalMs": 8548.800000011921,
+          "requests": [
+            {
+              "phase": "plan",
+              "inputChars": 497,
+              "userChars": 18,
+              "schemaChars": 477,
+              "outputChars": 119
+            },
+            {
+              "userChars": 1052,
+              "inputChars": 2164,
+              "schemaChars": 2424,
+              "outputChars": 79,
+              "candidates": 2
+            }
+          ],
+          "inspections": 1
+        },
+        "requirements": [
+          {
+            "goal": "배송 소요 기간을 확인",
+            "kind": "answer",
+            "operation": "none",
+            "id": "r1",
+            "source": "배송에는 며칠이 걸리는지 알려줘.",
+            "done": true,
+            "evidence": [
+              {
+                "id": "t0",
+                "kind": "text",
+                "text": "Delivery information Delivery takes 3 days. Display name Apply"
+              }
+            ],
+            "summary": "배송 소요 기간은 3 일입니다."
+          }
+        ]
+      },
+      "verified": true,
+      "requests": [
+        {
+          "inputMode": "compact",
+          "inputChars": 497,
+          "bodyBytes": 1198,
+          "elapsedMs": 3774.6476670000047,
+          "inputTokens": 122,
+          "outputTokens": 47,
+          "output": "{\n  \"requirements\": [\n    {\n      \"goal\": \"배송 소요 기간을 확인\",\n      \"kind\": \"answer\",\n      \"operation\": \"none\"\n    }\n  ]\n}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 2164,
+          "bodyBytes": 5058,
+          "elapsedMs": 4765.401665999998,
+          "inputTokens": 519,
+          "outputTokens": 25,
+          "output": "{\"actionType\":\"complete\",\"statusSummary\":\"배송 소요 기간은 3 일입니다.\",\"evidence\":[\"t0\"]}"
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "inputMode": "compact",
+      "inputChars": 507,
+      "bodyBytes": 1210,
+      "elapsedMs": 8557.64975,
+      "inputTokens": 126,
+      "outputTokens": 85,
+      "output": "{\n  \"requirements\": [\n    {\n      \"goal\": \"검색창에 'Stoke' 입력\",\n      \"kind\": \"action\",\n      \"operation\": \"type_text\"\n    },\n    {\n      \"goal\": \"'検索' 버튼 클릭\",\n      \"kind\": \"action\",\n      \"operation\": \"click_element\"\n    }\n  ]\n}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 2168,
+      "bodyBytes": 5120,
+      "elapsedMs": 4368.330416999999,
+      "inputTokens": 550,
+      "outputTokens": 19,
+      "output": "{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Stoke\"}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 2251,
+      "bodyBytes": 5219,
+      "elapsedMs": 4087.2344170000015,
+      "inputTokens": 579,
+      "outputTokens": 13,
+      "output": "{\"actionType\":\"click_element\",\"targetIndex\":2}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 910,
+      "bodyBytes": 1736,
+      "elapsedMs": 3770.946833000002,
+      "inputTokens": 233,
+      "outputTokens": 36,
+      "output": "{\"remaining\":[],\"summary\":\"원래 요청인 '검색창에 Stoke 입력 후 검색 버튼 클릭'이 기록된 작업으로 완전히 수행되었습니다. 추가 작업 없음.\"}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 528,
+      "bodyBytes": 1201,
+      "elapsedMs": 5750.744750000002,
+      "inputTokens": 122,
+      "outputTokens": 81,
+      "output": "{\n  \"requirements\": [\n    {\n      \"goal\": \"Set display name to Mira\",\n      \"kind\": \"action\",\n      \"operation\": \"type_text\"\n    },\n    {\n      \"goal\": \"Apply the changes\",\n      \"kind\": \"action\",\n      \"operation\": \"click_element\"\n    }\n  ]\n}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 2231,
+      "bodyBytes": 5097,
+      "elapsedMs": 4328.445542000001,
+      "inputTokens": 537,
+      "outputTokens": 19,
+      "output": "{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Mira\"}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 2312,
+      "bodyBytes": 5194,
+      "elapsedMs": 4217.105292,
+      "inputTokens": 566,
+      "outputTokens": 13,
+      "output": "{\"actionType\":\"click_element\",\"targetIndex\":2}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 942,
+      "bodyBytes": 1710,
+      "elapsedMs": 4170.405791999998,
+      "inputTokens": 224,
+      "outputTokens": 40,
+      "output": "{\n  \"remaining\": [],\n  \"summary\": \"The original task to enter 'Mira' as the display name and apply changes is fully fulfilled by the recorded operations.\"\n}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 497,
+      "bodyBytes": 1198,
+      "elapsedMs": 3774.6476670000047,
+      "inputTokens": 122,
+      "outputTokens": 47,
+      "output": "{\n  \"requirements\": [\n    {\n      \"goal\": \"배송 소요 기간을 확인\",\n      \"kind\": \"answer\",\n      \"operation\": \"none\"\n    }\n  ]\n}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 2164,
+      "bodyBytes": 5058,
+      "elapsedMs": 4765.401665999998,
+      "inputTokens": 519,
+      "outputTokens": 25,
+      "output": "{\"actionType\":\"complete\",\"statusSummary\":\"배송 소요 기간은 3 일입니다.\",\"evidence\":[\"t0\"]}"
+    }
+  ]
+}

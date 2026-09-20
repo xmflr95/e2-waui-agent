@@ -1,0 +1,100 @@
+const normalize = value => String(value ?? '').replace(/\s+/g, ' ').trim().toLocaleLowerCase()
+export const CHECK_KINDS = ['navigation', 'heading', 'text', 'url', 'value', 'checked']
+
+/** Parse only explicitly quoted parent/child relationships; no site-specific labels. */
+export function explicitMenuPath(task) {
+    const match=String(task).match(/["'“‘]([^"'”’]+)["'”’]\s*(?:의|아래의|하위의|>|→)\s*["'“‘]([^"'”’]+)["'”’]([\s\S]*)/)
+    if (!match || !/클릭|열어|열기|click|open/i.test(match[3])) return null
+    return {parent:match[1].trim(),target:match[2].trim(),requiresNavigation:/이동|navigate/i.test(String(task).slice(0,match.index))}
+}
+
+export function validateRequiredPath(steps,path) {
+    if (!path) return
+    const final=steps.at(-1)
+    if (!final.checks.some(c=>c.kind==='heading' && normalize(c.text)===normalize(path.target) && normalize(c.context)===normalize(path.parent))) throw new Error(`마지막 조건은 heading text="${path.target}", context="${path.parent}"여야 합니다.`)
+    if (path.requiresNavigation && (steps.length<2 || !steps[0].checks.some(c=>c.kind==='navigation') || steps[0].checks.some(c=>c.kind==='heading'))) throw new Error('첫 이동은 navigation 조건의 별도 단계로, 목적지 heading은 마지막 단계로 나누세요. 시작 화면 제목을 완료 조건에 넣지 마세요.')
+}
+
+export function decisionCandidates(observation,state) {
+    const step=state?.taskSteps?.[state.currentStep]
+    const context=step?.checks.find(c=>c.kind==='heading' && c.context)?.context
+    if (!context) return observation
+    const scoped=(observation.elements || []).filter(e=>normalize(e.context).includes(normalize(context)) || normalize(e.label || e.text)===normalize(context))
+    const destination=step.checks.find(c=>c.kind==='heading')?.text
+    const visibleDestinations=scoped.filter(e=>normalize(e.label || e.text)===normalize(destination) && e.supportedActions?.includes('click_element'))
+    return {...observation,elements:visibleDestinations.length?scoped.filter(e=>normalize(e.label || e.text)!==normalize(context) || e.expanded!=='true'):scoped}
+}
+
+export function validateTaskSteps(steps) {
+    if (!Array.isArray(steps) || !steps.length || steps.length > 8) throw new Error('작업 단계는 1~8개여야 합니다.')
+    for (const step of steps) {
+        if (!step || Object.keys(step).some(k => !['goal','checks'].includes(k)) || typeof step.goal !== 'string' || !step.goal.trim() || step.goal.length > 300 ||
+            !Array.isArray(step.checks) || !step.checks.length || step.checks.length > 4) throw new Error('작업 단계와 완료 조건이 잘못되었습니다.')
+        for (const check of step.checks) {
+            if (!check || Object.keys(check).some(k => !['kind','text','context','value'].includes(k)) || !CHECK_KINDS.includes(check.kind) ||
+                ['text','context','value'].some(k => typeof check[k] !== 'string' || check[k].length > 400) ||
+                (check.kind !== 'navigation' && !check.text.trim()) || check.kind === 'checked' && !['true','false'].includes(check.value)) throw new Error('지원하지 않는 완료 조건입니다.')
+        }
+    }
+    return steps
+}
+
+export function createDecisionState(observation,task='') {
+    return { taskSteps:null, currentStep:0, verified:[], baseline:observation.evidenceState || null, navigationObserved:false, targetContext:'',pendingNavigation:false,requiredPath:explicitMenuPath(task) }
+}
+
+export function checkCondition(check, observation, state) {
+    const evidence = observation.evidenceState || {}, text = normalize(check.text)
+    if (check.kind === 'navigation') return !!state.navigationObserved && (!text || normalize(evidence.mainText).includes(text))
+    if (check.kind === 'heading') return (evidence.headings || []).some(h => normalize(h) === text) &&
+        (!check.context || normalize(state.targetContext).includes(normalize(check.context)))
+    if (check.kind === 'text') return normalize(evidence.bodyText).includes(text)
+    if (check.kind === 'url') return evidence.url === check.text
+    const matches = (observation.elements || []).filter(e => normalize(e.label || e.text) === text &&
+        (!check.context || normalize(e.context).includes(normalize(check.context))))
+    return matches.length === 1 && (check.kind === 'value' ? String(matches[0].value) === check.value : String(matches[0].checked) === check.value)
+}
+
+export function updateDecisionState(state, observation, receipt) {
+    const current = observation.evidenceState
+    if (receipt?.targetContext) state.targetContext = receipt.targetContext
+    if (receipt && ['click_element','navigate','press_key'].includes(receipt.actionType)) state.pendingNavigation=true
+    if (state.pendingNavigation && current && state.baseline &&
+        (current.url !== state.baseline.url || current.mainText !== state.baseline.mainText)) state.navigationObserved = true
+    while (state.taskSteps && state.currentStep < state.taskSteps.length && state.taskSteps[state.currentStep].checks.every(c => checkCondition(c,observation,state))) {
+        state.verified.push({step:state.currentStep,goal:state.taskSteps[state.currentStep].goal,observationId:observation.observationId || null})
+        state.currentStep++
+        if (state.currentStep < state.taskSteps.length) { state.baseline=current; state.navigationObserved=false; state.pendingNavigation=false }
+    }
+    return state
+}
+
+export function verifyDecisionCompletion(state, observation) {
+    if (!state.taskSteps || state.currentStep < state.taskSteps.length) throw new Error('아직 검증되지 않은 작업 단계가 있습니다.')
+    if (!state.taskSteps.at(-1).checks.every(c => checkCondition(c,observation,state))) throw new Error('최종 화면의 완료 조건이 현재 관찰과 일치하지 않습니다.')
+}
+
+export function publicDecisionState(state) {
+    return {taskSteps:state.taskSteps,currentStep:state.currentStep,verified:state.verified,requiredPath:state.requiredPath,
+        currentGoal:state.taskSteps?.[state.currentStep]?.goal || (state.taskSteps ? 'All checks are verified. Return complete using EVIDENCE_OPTIONS; do not mutate the page.' : 'Define ordered requirements and choose the first action')}
+}
+
+export function validateDecisionAction(action, observation, { browserMode = 'extension' } = {}) {
+    if (action.actionType==='press_key' && action.targetIndex==null) throw new Error('결정 모드 키 입력은 관찰한 대상 index가 필요합니다.')
+    if (action.actionType === 'navigate' && browserMode !== 'extension') throw new Error('현재 모드에서 전체 문서 이동은 지원하지 않습니다.')
+    if (action.targetIndex != null) {
+        const target = observation.elements?.find(e => e.index === action.targetIndex)
+        if (!target || !target.supportedActions?.includes(action.actionType)) throw new Error('현재 관찰에서 허용되지 않은 행동과 대상 조합입니다.')
+        if (action.actionType === 'select_option' && !target.options?.some(o => !o.disabled && o.value === action.optionValue)) throw new Error('관찰에 없는 선택 옵션입니다.')
+    }
+}
+
+export function actionPostcondition(action, before, after) {
+    if (!['type_text','select_option','set_checked'].includes(action.actionType)) return false
+    const target = before.elements?.find(e => e.index === action.targetIndex)
+    if (!target) return false
+    const matches = after.elements?.filter(e => e.label === target.label && e.context === target.context && e.tag === target.tag && e.type === target.type) || []
+    if (matches.length !== 1) return false
+    const result = matches[0]
+    return action.actionType === 'set_checked' ? result.checked === action.checked : result.value === (action.inputText ?? action.optionValue)
+}

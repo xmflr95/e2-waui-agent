@@ -1,0 +1,121 @@
+// Real Chromium DOM + bundled UI, deterministic fake Ollama; no real LLM calls.
+import { createServer } from 'node:http'
+import { readFile, mkdtemp, mkdir, writeFile, rm, cp } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { resolve, join } from 'node:path'
+import { spawn } from 'node:child_process'
+import assert from 'node:assert/strict'
+const root = resolve(import.meta.dirname, '..')
+const records = []; let mode = 'complete'; let sequence = 0
+const fixture = '<!doctype html><title>Waui browser fixture</title><h1>Fixture ready</h1><label>Name<input id="name"></label><label>Delivery<select id="delivery"><option value="normal">Normal</option><option value="fast">Fast</option></select></label><label><input id="agree" type="checkbox">Agree</label><button id="finish" onclick="document.querySelector(\'#result\').textContent=\'Saved successfully\'">Save</button><button id="noop">No change</button><p id="result">Not saved</p><a href="/next">Next page</a>'
+const server = createServer(async (req, res) => {
+    res.setHeader('Access-Control-Allow-Origin', '*'); res.setHeader('Access-Control-Allow-Headers', '*')
+    if (req.method === 'OPTIONS') { res.end(); return }
+    if (req.url === '/api/chat') {
+        let body=''; for await (const chunk of req) body += chunk
+        const request = JSON.parse(body)
+        let payload; try { payload = JSON.parse(request.messages.at(-1).content) } catch { payload = {} }
+        records.push(payload)
+        if (mode === 'pending') return
+        let action = { actionType: 'complete', statusSummary: 'Verified fixture', evidence: ['Fixture ready'] }
+        if (mode === 'invalid') { res.end(JSON.stringify({message:{content:'not json'}})); return }
+        if (mode === 'navigate') action = payload.OBSERVATION.includes('Arrived next page') ? {actionType:'complete',statusSummary:'Arrived',evidence:['Arrived next page']} : {actionType:'navigate',url:origin+'/next',statusSummary:'Next page'}
+        if (mode === 'noop') action = { actionType: 'wait', waitMs: 0, statusSummary: 'No change' }
+        if (mode === 'sequence') {
+            const steps = [ ['type_text','Name',{inputText:'서울 Tokyo 東京'}], ['select_option','Delivery',{optionValue:'fast'}], ['set_checked','Agree',{checked:true}], ['click_element','Save',{}] ]
+            if (sequence < steps.length) {
+                const [actionType,label,extra] = steps[sequence++]
+                const line = payload.OBSERVATION.split('\n').find(line => line.includes(label) && /\[\d+\]/.test(line))
+                if (!line) throw new Error(`Missing ${label} in ${payload.OBSERVATION}`)
+                action = { actionType, targetIndex: Number(line.match(/\[(\d+)\]/)[1]), ...extra, statusSummary:label }
+            } else action = { actionType:'complete', statusSummary:'Saved', evidence:['Saved successfully'] }
+        }
+        res.setHeader('Content-Type', 'application/json');res.end(JSON.stringify({message:{content:JSON.stringify(action)}}));return
+    }
+    if (req.url.startsWith('/build/')) { res.setHeader('Content-Type','application/javascript');res.end(await readFile(join(root, req.url.split('?')[0])));return }
+    res.setHeader('Content-Type','text/html');res.end(req.url === '/next' ? '<title>Next</title><h1>Arrived next page</h1>' : fixture)
+})
+await new Promise(r => server.listen(0,'127.0.0.1',r))
+const origin = `http://127.0.0.1:${server.address().port}`
+const profile = await mkdtemp(join(tmpdir(),'waui-chrome-'))
+const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', [...(process.env.WAUI_HEADED === '1' ? [] : ['--headless=new']),'--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--enable-unsafe-extension-debugging',`--user-data-dir=${profile}`,'about:blank'],{stdio:['ignore','ignore','pipe']})
+let socket; let sessionId; const pending = new Map(); let nextId = 0
+try {
+    const wsUrl = await new Promise((resolve,reject) => { let output=''; const timer=setTimeout(()=>reject(new Error('Chrome startup timeout')),15000);chrome.stderr.on('data',chunk=>{output+=chunk;const match=output.match(/DevTools listening on (ws:\/\/\S+)/);if(match){clearTimeout(timer);resolve(match[1])}});chrome.on('error',reject) })
+    socket = new WebSocket(wsUrl);await new Promise(r=>socket.addEventListener('open',r,{once:true}))
+    socket.addEventListener('message',({data})=>{const m=JSON.parse(data);if(m.id){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(new Error(JSON.stringify(m.error))):p.resolve(m.result)}})
+    const call = (method,params={},session=sessionId) => new Promise((resolve,reject)=>{const id=++nextId;pending.set(id,{resolve,reject});socket.send(JSON.stringify({id,method,params,...(session?{sessionId:session}:{})}))})
+    const {targetId}=await call('Target.createTarget',{url:origin},null)
+    sessionId=(await call('Target.attachToTarget',{targetId,flatten:true},null)).sessionId
+    const evaluate = async expression => { const r=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true,userGesture:true});if(r.exceptionDetails)throw new Error(JSON.stringify(r.exceptionDetails));return r.result.value }
+    const wait = async expression => {for(let i=0;i<200;i++){if(await evaluate(expression))return;await new Promise(r=>setTimeout(r,50))}throw new Error(`Wait timeout: ${expression}`)}
+    await wait(`location.origin === ${JSON.stringify(origin)} && document.readyState === 'complete'`)
+    await evaluate(`localStorage.setItem('waui-agent-settings-v2',JSON.stringify({endpoint:${JSON.stringify(origin)},timeoutMs:10000,failureLimit:3}));var s=document.createElement('script');s.src='/build/waui-agent.js';document.head.appendChild(s)`)
+    await wait('!!window.__wauiAgentApplication')
+    await evaluate('window.__wauiAgentApplication.ready')
+    const shadow = `document.querySelector('[data-waui-agent-host]').shadowRoot`
+    const submit = async task => {await evaluate(`(()=>{const r=${shadow};r.querySelector('textarea').value=${JSON.stringify(task)};r.querySelector('[data-role="task-form"]').requestSubmit()})()`)}
+    const idle = () => wait(`!${shadow}.querySelector('[data-role="stop"]').disabled === false`)
+    for (const task of ['한국어 요청','English task','日本語の依頼']) {mode='complete';const before=records.length;await submit(task);for(let i=0;i<1000&&records.length===before;i++)await new Promise(r=>setTimeout(r,10));assert.ok(records.length>before,'planner request reached fixture');await idle();assert.equal(records[before].ORIGINAL_TASK,task)}
+    mode='sequence';sequence=0;await submit('Fill and save');await wait(`document.querySelector('#result').textContent === 'Saved successfully'`);await idle()
+    assert.deepEqual(await evaluate(`[document.querySelector('#name').value,document.querySelector('#delivery').value,document.querySelector('#agree').checked]`),['서울 Tokyo 東京','fast',true])
+    for(const failureLimit of [3,4]) {
+        await evaluate(`(()=>{const r=${shadow};r.querySelector('[data-role="settings-toggle"]').click();r.querySelector('[name="failureLimit"]').value='${failureLimit}';r.querySelector('[data-role="settings-form"]').requestSubmit()})()`)
+        await wait(`!${shadow}.querySelector('dialog').open`)
+        for(const nextMode of ['noop','invalid']){mode=nextMode;const start=records.length;await submit(`${nextMode}-${failureLimit}`);await wait(`!${shadow}.querySelector('[data-role="stop"]').disabled`);await idle();assert.equal(records.length-start,failureLimit)}
+    }
+    mode='pending';await submit('Stop pending request');await wait(`!${shadow}.querySelector('[data-role="stop"]').disabled`);await evaluate(`${shadow}.querySelector('[data-role="stop"]').click()`);await idle()
+    await evaluate(`(()=>{const r=${shadow};r.querySelector('[data-role="settings-toggle"]').click();r.querySelector('[name="model"]').value='discard-me';r.querySelector('[data-role="cancel"]').click();r.querySelector('[data-role="settings-toggle"]').click()})()`)
+    assert.notEqual(await evaluate(`${shadow}.querySelector('[name="model"]').value`),'discard-me')
+    await evaluate(`${shadow}.querySelector('[data-role="cancel"]').click();var s2=document.createElement('script');s2.src='/build/waui-agent.js';document.head.appendChild(s2)`)
+    assert.equal(await evaluate(`document.querySelectorAll('[data-waui-agent-host]').length`),1)
+    await mkdir(join(root,'build/qa'),{recursive:true});await writeFile(join(root,'build/qa/bookmarklet.png'),Buffer.from((await call('Page.captureScreenshot')).data,'base64'))
+    let extension
+    try {extension=await call('Extensions.loadUnpacked',{path:join(root,'build/extension')},null);await new Promise(r=>setTimeout(r,1000));const tabs=await call('Target.getTargets',{filter:[{type:'tab',exclude:false}]},null);const tab=tabs.targetInfos.find(t=>t.url.startsWith(origin));if(!tab)throw new Error('No tab target: '+JSON.stringify(tabs));await call('Extensions.triggerAction',{id:extension.id,targetId:tab.targetId},null);console.log('Extension loaded and toolbar action triggered:',extension.id)
+        let runner
+        for(let i=0;i<100;i++){runner=(await call('Target.getTargets',{},null)).targetInfos.find(t=>t.url.includes(extension.id+'/runner.html'));if(runner)break;await new Promise(r=>setTimeout(r,50))}
+        if(!runner)throw new Error('toolbar side panel absent; targets='+JSON.stringify((await call('Target.getTargets',{},null)).targetInfos))
+        const pageSession=sessionId
+        sessionId=(await call('Target.attachToTarget',{targetId:runner.targetId,flatten:true},null)).sessionId
+        await wait(`!!document.querySelector('[data-waui-agent-host]')`)
+        const bridgeNavigation = await evaluate(`(async()=>{const tabId=Number(new URL(location.href).searchParams.get('tabId'));await chrome.scripting.executeScript({target:{tabId},world:'ISOLATED',files:['content-bridge.js']});const observed=await chrome.tabs.sendMessage(tabId,{channel:'waui-dom-v1',kind:'observe'});await chrome.tabs.sendMessage(tabId,{channel:'waui-dom-v1',kind:'execute',observationId:observed.value.observationId,action:{actionType:'navigate',url:${JSON.stringify(origin+'/next')},statusSummary:'Navigate fixture'}}).catch(()=>{});for(let i=0;i<100;i++){const tab=await chrome.tabs.get(tabId);if(tab.status==='complete'&&tab.url?.endsWith('/next'))break;await new Promise(r=>setTimeout(r,50))}await chrome.scripting.executeScript({target:{tabId},world:'ISOLATED',files:['content-bridge.js']});return await chrome.tabs.sendMessage(tabId,{channel:'waui-dom-v1',kind:'observe'})})()`)
+        assert.ok(bridgeNavigation.value.pageObservationText.includes('Arrived next page'))
+        extension.isolatedBridgeNavigationPassed=true
+        const permission=await evaluate(`Promise.race([chrome.permissions.request({origins:[${JSON.stringify(origin.replace(/:\d+$/, '')+'/*')}]}),new Promise(resolve=>setTimeout(()=>resolve('headless permission prompt unavailable'),3000))])`)
+        extension.permission=permission
+        if(permission===true){
+            await evaluate(`(()=>{const r=${shadow};r.querySelector('[data-role="settings-toggle"]').click();r.querySelector('[name="endpoint"]').value=${JSON.stringify(origin)};r.querySelector('[data-role="settings-form"]').requestSubmit()})()`)
+            await wait(`!${shadow}.querySelector('dialog').open`)
+            mode='navigate';await submit('Navigate to '+origin+'/next');await wait(`!${shadow}.querySelector('[data-role="stop"]').disabled`);await idle()
+            sessionId=pageSession;assert.equal(await evaluate('location.pathname'),'/next');sessionId=(await call('Target.attachToTarget',{targetId:runner.targetId,flatten:true},null)).sessionId
+            extension.navigationPassed=true
+        }
+        await writeFile(join(root,'build/qa/extension.png'),Buffer.from((await call('Page.captureScreenshot')).data,'base64'))}catch(error){console.log('Extension UI limitation:',error.message)}
+    const fixtureExtensionPath = join(profile,'fixture-extension')
+    await cp(join(root,'build/extension'),fixtureExtensionPath,{recursive:true})
+    const fixtureManifest=JSON.parse(await readFile(join(fixtureExtensionPath,'manifest.json'),'utf8'))
+    fixtureManifest.host_permissions=['http://127.0.0.1/*']
+    await writeFile(join(fixtureExtensionPath,'manifest.json'),JSON.stringify(fixtureManifest))
+    const presetExtension=await call('Extensions.loadUnpacked',{path:fixtureExtensionPath},null)
+    await new Promise(r=>setTimeout(r,1000))
+    const fixtureTab=(await call('Target.getTargets',{filter:[{type:'tab',exclude:false}]},null)).targetInfos.find(t=>t.url.startsWith(origin))
+    await call('Extensions.triggerAction',{id:presetExtension.id,targetId:fixtureTab.targetId},null)
+    let presetRunner
+    for(let i=0;i<100;i++){presetRunner=(await call('Target.getTargets',{},null)).targetInfos.find(t=>t.url.includes(presetExtension.id+'/runner.html'));if(presetRunner)break;await new Promise(r=>setTimeout(r,50))}
+    assert.ok(presetRunner,'fixture preset side panel')
+    sessionId=(await call('Target.attachToTarget',{targetId:presetRunner.targetId,flatten:true},null)).sessionId
+    await wait(`!!document.querySelector('[data-waui-agent-host]')`)
+    await evaluate(`chrome.storage.local.set({wauiSettings:{inputMode:"full",endpoint:${JSON.stringify(origin)},provider:'ollama',model:'fixture',timeoutMs:10000}})` )
+    await call('Page.reload')
+    await new Promise(r=>setTimeout(r,300))
+    await wait(`!!document.querySelector('[data-waui-agent-host]')`)
+    await evaluate(`(async()=>{const tabId=Number(new URL(location.href).searchParams.get('tabId'));await chrome.tabs.update(tabId,{url:${JSON.stringify(origin)}})})()`)
+    mode='navigate';await submit('Navigate to '+origin+'/next');await wait(`!${shadow}.querySelector('[data-role="stop"]').disabled`);await idle()
+    assert.equal(await evaluate(`chrome.tabs.get(Number(new URL(location.href).searchParams.get('tabId'))).then(t=>new URL(t.url).pathname)`),'/next')
+    const extensionHistory=await evaluate(`${shadow}.querySelector('[data-role="history"]').textContent`)
+    assert.ok(extensionHistory.includes('Arrived'),extensionHistory)
+    extension={...extension,permissionPresetForLocalFixture:true,nativePermissionPromptUntested:true,fullLoopNavigationPassed:true}
+    await writeFile(join(root,'build/qa/extension-navigation.png'),Buffer.from((await call('Page.captureScreenshot')).data,'base64'))
+    await writeFile(join(root,'build/qa/browser-smoke.json'),JSON.stringify({fakeLlm:true,passed:['ko/en/ja task transport','type/select/check/click/complete','3/4 no-change budgets','3/4 invalid JSON budgets','pending request cancellation','settings cancel','duplicate injection'],requests:records.length,extension},null,2))
+    console.log('PASS real Chromium bookmarklet smoke (fake LLM); artifacts build/qa/')
+} finally {socket?.close();chrome.kill('SIGTERM');chrome.stderr.destroy();chrome.unref();server.closeAllConnections();server.close();await new Promise(r=>setTimeout(r,300));await rm(profile,{recursive:true,force:true}).catch(()=>{})}

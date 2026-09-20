@@ -1,0 +1,591 @@
+{
+  "live": true,
+  "reports": [
+    {
+      "scenario": "search",
+      "task": "검색 창에 \"Stoke\" 입력 후 \"検索\"버튼 클릭",
+      "actual": {
+        "submissions": 1,
+        "inputs": 1,
+        "value": "Stoke",
+        "result": "Stoke"
+      },
+      "result": {
+        "status": "failed",
+        "message": "현재 미완료 요구사항을 먼저 처리하세요.",
+        "history": [
+          {
+            "action": {
+              "actionType": "type_text",
+              "targetIndex": 1,
+              "inputText": "Stoke",
+              "statusSummary": "다음 행동을 실행합니다."
+            },
+            "executed": true,
+            "success": true,
+            "message": "입력란에 내용을 입력했습니다."
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "다음 행동을 실행합니다."
+            },
+            "executed": true,
+            "success": true,
+            "message": "선택한 항목을 눌렀습니다."
+          },
+          {
+            "success": false,
+            "message": "현재 미완료 요구사항을 먼저 처리하세요."
+          },
+          {
+            "success": false,
+            "message": "현재 미완료 요구사항을 먼저 처리하세요."
+          },
+          {
+            "success": false,
+            "message": "현재 미완료 요구사항을 먼저 처리하세요."
+          }
+        ],
+        "executedActions": 2,
+        "completedSteps": 2,
+        "metrics": {
+          "modelCalls": 5,
+          "observations": 5,
+          "modelMs": 51406.89999997616,
+          "executionMs": 16.500000029802322,
+          "observationMs": 10.800000041723251,
+          "totalMs": 51530.90000000596,
+          "requests": [
+            {
+              "userChars": 850,
+              "inputChars": 4460,
+              "schemaChars": 2982,
+              "outputChars": 382,
+              "candidates": 2
+            },
+            {
+              "userChars": 1273,
+              "inputChars": 4883,
+              "schemaChars": 3010,
+              "outputChars": 226,
+              "candidates": 2
+            },
+            {
+              "userChars": 1454,
+              "inputChars": 5064,
+              "schemaChars": 3010,
+              "outputChars": 375,
+              "candidates": 2
+            },
+            {
+              "userChars": 1370,
+              "inputChars": 4980,
+              "schemaChars": 3010,
+              "outputChars": 375,
+              "candidates": 2
+            },
+            {
+              "userChars": 1370,
+              "inputChars": 4980,
+              "schemaChars": 3010,
+              "outputChars": 375,
+              "candidates": 2
+            }
+          ],
+          "inspections": 0
+        },
+        "requirements": [
+          {
+            "id": "r1",
+            "source": "검색 창에 \"Stoke\" 입력 후 \"検索\"버튼 클릭",
+            "goal": "검색창 (ID 1) 에 'Stoke'를 입력한다.",
+            "kind": "action",
+            "operation": "type_text",
+            "done": true,
+            "receipt": "a1"
+          },
+          {
+            "id": "r2",
+            "source": "검색 창에 \"Stoke\" 입력 후 \"検索\"버튼 클릭",
+            "goal": "검색 버튼 (ID 2) 을 클릭하여 검색을 실행한다.",
+            "kind": "action",
+            "operation": "click_element",
+            "done": true,
+            "receipt": "a2"
+          }
+        ]
+      },
+      "verified": false,
+      "requests": [
+        {
+          "inputMode": "compact",
+          "inputChars": 4460,
+          "bodyBytes": 7868,
+          "elapsedMs": 13494.52825,
+          "inputTokens": 959,
+          "outputTokens": 138,
+          "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"검색 창에 \\\"Stoke\\\" 입력 후 \\\"検索\\\"버튼 클릭\",\"goal\":\"검색창 (ID 1) 에 'Stoke'를 입력한다.\",\"kind\":\"action\",\"operation\":\"type_text\"},{\"id\":\"r2\",\"source\":\"검색 창에 \\\"Stoke\\\" 입력 후 \\\"検索\\\"버튼 클릭\",\"goal\":\"검색 버튼 (ID 2) 을 클릭하여 검색을 실행한다.\",\"kind\":\"action\",\"operation\":\"click_element\"}],\"focus\":\"r1\",\"action\":{ \"actionType\": \"type_text\", \"targetIndex\": 1, \"inputText\": \"Stoke\" }}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 4883,
+          "bodyBytes": 8545,
+          "elapsedMs": 8892.360666,
+          "inputTokens": 1116,
+          "outputTokens": 74,
+          "output": "{\"requirements\":[{\"id\":\"r2\",\"source\":\"검색 창에 \\\"Stoke\\\" 입력 후 \\\"検索\\\"버튼 클릭\",\"goal\":\"검색 버튼 (ID 2) 을 클릭하여 검색을 실행한다.\",\"kind\":\"action\",\"operation\":\"click_element\"}],\"focus\":\"r2\",\"action\":{\"actionType\":\"click_element\",\"targetIndex\":2}}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 5064,
+          "bodyBytes": 8814,
+          "elapsedMs": 11742.320375,
+          "inputTokens": 1177,
+          "outputTokens": 130,
+          "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"검색 창에 \\\"Stoke\\\" 입력 후 \\\"検索\\\"버튼 클릭\",\"goal\":\"검색창 (ID 1) 에 'Stoke'를 입력한다.\",\"kind\":\"action\",\"operation\":\"type_text\"},{\"id\":\"r2\",\"source\":\"검색 창에 \\\"Stoke\\\" 입력 후 \\\"検索\\\"버튼 클릭\",\"goal\":\"검색 버튼 (ID 2) 을 클릭하여 검색을 실행한다.\",\"kind\":\"action\",\"operation\":\"click_element\"}],\"focus\":\"r1\",\"action\":{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Stoke\"}}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 4980,
+          "bodyBytes": 8656,
+          "elapsedMs": 11022.046375000005,
+          "inputTokens": 1141,
+          "outputTokens": 130,
+          "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"검색 창에 \\\"Stoke\\\" 입력 후 \\\"検索\\\"버튼 클릭\",\"goal\":\"검색창 (ID 1) 에 'Stoke'를 입력한다.\",\"kind\":\"action\",\"operation\":\"type_text\"},{\"id\":\"r2\",\"source\":\"검색 창에 \\\"Stoke\\\" 입력 후 \\\"検索\\\"버튼 클릭\",\"goal\":\"검색 버튼 (ID 2) 을 클릭하여 검색을 실행한다.\",\"kind\":\"action\",\"operation\":\"click_element\"}],\"focus\":\"r1\",\"action\":{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Stoke\"}}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 4980,
+          "bodyBytes": 8656,
+          "elapsedMs": 6223.412167000002,
+          "inputTokens": 1141,
+          "outputTokens": 130,
+          "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"검색 창에 \\\"Stoke\\\" 입력 후 \\\"検索\\\"버튼 클릭\",\"goal\":\"검색창 (ID 1) 에 'Stoke'를 입력한다.\",\"kind\":\"action\",\"operation\":\"type_text\"},{\"id\":\"r2\",\"source\":\"검색 창에 \\\"Stoke\\\" 입력 후 \\\"検索\\\"버튼 클릭\",\"goal\":\"검색 버튼 (ID 2) 을 클릭하여 검색을 실행한다.\",\"kind\":\"action\",\"operation\":\"click_element\"}],\"focus\":\"r1\",\"action\":{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Stoke\"}}"
+        }
+      ]
+    },
+    {
+      "scenario": "profile",
+      "task": "Enter Mira as the display name, then press Apply.",
+      "actual": {
+        "submissions": 1,
+        "inputs": 1,
+        "value": "Mira",
+        "result": "Mira"
+      },
+      "result": {
+        "status": "failed",
+        "message": "현재 미완료 요구사항을 먼저 처리하세요.",
+        "history": [
+          {
+            "action": {
+              "actionType": "type_text",
+              "targetIndex": 1,
+              "inputText": "Mira",
+              "statusSummary": "다음 행동을 실행합니다."
+            },
+            "executed": true,
+            "success": true,
+            "message": "입력란에 내용을 입력했습니다."
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "다음 행동을 실행합니다."
+            },
+            "executed": true,
+            "success": true,
+            "message": "선택한 항목을 눌렀습니다."
+          },
+          {
+            "success": false,
+            "message": "현재 미완료 요구사항을 먼저 처리하세요."
+          },
+          {
+            "success": false,
+            "message": "현재 미완료 요구사항을 먼저 처리하세요."
+          },
+          {
+            "success": false,
+            "message": "현재 미완료 요구사항을 먼저 처리하세요."
+          }
+        ],
+        "executedActions": 2,
+        "completedSteps": 2,
+        "metrics": {
+          "modelCalls": 5,
+          "observations": 5,
+          "modelMs": 41274.80000001192,
+          "executionMs": 6.399999976158142,
+          "observationMs": 4.699999958276749,
+          "totalMs": 41372.90000000596,
+          "requests": [
+            {
+              "userChars": 897,
+              "inputChars": 4507,
+              "schemaChars": 2982,
+              "outputChars": 431,
+              "candidates": 2
+            },
+            {
+              "userChars": 1375,
+              "inputChars": 4985,
+              "schemaChars": 3010,
+              "outputChars": 247,
+              "candidates": 2
+            },
+            {
+              "userChars": 1555,
+              "inputChars": 5165,
+              "schemaChars": 3010,
+              "outputChars": 431,
+              "candidates": 2
+            },
+            {
+              "userChars": 1471,
+              "inputChars": 5081,
+              "schemaChars": 3010,
+              "outputChars": 431,
+              "candidates": 2
+            },
+            {
+              "userChars": 1471,
+              "inputChars": 5081,
+              "schemaChars": 3010,
+              "outputChars": 431,
+              "candidates": 2
+            }
+          ],
+          "inspections": 0
+        },
+        "requirements": [
+          {
+            "id": "r1",
+            "source": "Enter Mira as the display name, then press Apply.",
+            "goal": "Type 'Mira' into the Display name input field.",
+            "kind": "action",
+            "operation": "type_text",
+            "done": true,
+            "receipt": "a1"
+          },
+          {
+            "id": "r2",
+            "source": "Enter Mira as the display name, then press Apply.",
+            "goal": "Click the Apply button to submit.",
+            "kind": "action",
+            "operation": "click_element",
+            "done": true,
+            "receipt": "a2"
+          }
+        ]
+      },
+      "verified": false,
+      "requests": [
+        {
+          "inputMode": "compact",
+          "inputChars": 4507,
+          "bodyBytes": 7853,
+          "elapsedMs": 8933.516666000003,
+          "inputTokens": 950,
+          "outputTokens": 106,
+          "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"Enter Mira as the display name, then press Apply.\",\"goal\":\"Type 'Mira' into the Display name input field.\",\"kind\":\"action\",\"operation\":\"type_text\"},{\"id\":\"r2\",\"source\":\"Enter Mira as the display name, then press Apply.\",\"goal\":\"Click the Apply button to submit.\",\"kind\":\"action\",\"operation\":\"click_element\"}],\"focus\":\"r1\",\"action\":{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Mira\"}}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 4985,
+          "bodyBytes": 8467,
+          "elapsedMs": 7539.274624999998,
+          "inputTokens": 1083,
+          "outputTokens": 59,
+          "output": "{\"requirements\":[{\"id\":\"r2\",\"source\":\"Enter Mira as the display name, then press Apply.\",\"goal\":\"Click the Apply button to submit.\",\"kind\":\"action\",\"operation\":\"click_element\"}],\"focus\":\"r2\",\"action\":{\"actionType\":\"click_element\",\"targetIndex\":2}}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 5165,
+          "bodyBytes": 8735,
+          "elapsedMs": 9955.765541999994,
+          "inputTokens": 1144,
+          "outputTokens": 106,
+          "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"Enter Mira as the display name, then press Apply.\",\"goal\":\"Type 'Mira' into the Display name input field.\",\"kind\":\"action\",\"operation\":\"type_text\"},{\"id\":\"r2\",\"source\":\"Enter Mira as the display name, then press Apply.\",\"goal\":\"Click the Apply button to submit.\",\"kind\":\"action\",\"operation\":\"click_element\"}],\"focus\":\"r1\",\"action\":{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Mira\"}}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 5081,
+          "bodyBytes": 8577,
+          "elapsedMs": 9727.771624999994,
+          "inputTokens": 1108,
+          "outputTokens": 106,
+          "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"Enter Mira as the display name, then press Apply.\",\"goal\":\"Type 'Mira' into the Display name input field.\",\"kind\":\"action\",\"operation\":\"type_text\"},{\"id\":\"r2\",\"source\":\"Enter Mira as the display name, then press Apply.\",\"goal\":\"Click the Apply button to submit.\",\"kind\":\"action\",\"operation\":\"click_element\"}],\"focus\":\"r1\",\"action\":{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Mira\"}}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 5081,
+          "bodyBytes": 8577,
+          "elapsedMs": 5097.885959000007,
+          "inputTokens": 1108,
+          "outputTokens": 106,
+          "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"Enter Mira as the display name, then press Apply.\",\"goal\":\"Type 'Mira' into the Display name input field.\",\"kind\":\"action\",\"operation\":\"type_text\"},{\"id\":\"r2\",\"source\":\"Enter Mira as the display name, then press Apply.\",\"goal\":\"Click the Apply button to submit.\",\"kind\":\"action\",\"operation\":\"click_element\"}],\"focus\":\"r1\",\"action\":{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Mira\"}}"
+        }
+      ]
+    },
+    {
+      "scenario": "read",
+      "task": "배송에는 며칠이 걸리는지 알려줘.",
+      "actual": {
+        "submissions": 1,
+        "inputs": 0,
+        "value": "",
+        "result": ""
+      },
+      "result": {
+        "status": "failed",
+        "message": "같은 요구에서 동일 행동을 이미 실행했습니다. 결과를 관찰하거나 완료 근거를 확인하세요.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "다음 행동을 실행합니다."
+            },
+            "executed": true,
+            "success": true,
+            "message": "선택한 항목을 눌렀습니다."
+          },
+          {
+            "success": false,
+            "message": "같은 요구에서 동일 행동을 이미 실행했습니다. 결과를 관찰하거나 완료 근거를 확인하세요."
+          },
+          {
+            "success": false,
+            "message": "같은 요구에서 동일 행동을 이미 실행했습니다. 결과를 관찰하거나 완료 근거를 확인하세요."
+          },
+          {
+            "success": false,
+            "message": "같은 요구에서 동일 행동을 이미 실행했습니다. 결과를 관찰하거나 완료 근거를 확인하세요."
+          }
+        ],
+        "executedActions": 1,
+        "completedSteps": 0,
+        "metrics": {
+          "modelCalls": 4,
+          "observations": 4,
+          "modelMs": 28344.30000001192,
+          "executionMs": 4.9000000059604645,
+          "observationMs": 3.800000011920929,
+          "totalMs": 28399.20000001788,
+          "requests": [
+            {
+              "userChars": 943,
+              "inputChars": 4553,
+              "schemaChars": 2982,
+              "outputChars": 226,
+              "candidates": 2
+            },
+            {
+              "userChars": 1194,
+              "inputChars": 4804,
+              "schemaChars": 3010,
+              "outputChars": 226,
+              "candidates": 2
+            },
+            {
+              "userChars": 1217,
+              "inputChars": 4827,
+              "schemaChars": 3010,
+              "outputChars": 224,
+              "candidates": 2
+            },
+            {
+              "userChars": 1217,
+              "inputChars": 4827,
+              "schemaChars": 3010,
+              "outputChars": 224,
+              "candidates": 2
+            }
+          ],
+          "inspections": 0
+        },
+        "requirements": [
+          {
+            "id": "r1",
+            "source": "배송에는 며칠이 걸리는지 알려줘.",
+            "goal": "Find the delivery duration from the page text.",
+            "kind": "answer",
+            "operation": "none",
+            "done": false
+          }
+        ]
+      },
+      "verified": false,
+      "requests": [
+        {
+          "inputMode": "compact",
+          "inputChars": 4553,
+          "bodyBytes": 7927,
+          "elapsedMs": 7614.29075,
+          "inputTokens": 957,
+          "outputTokens": 69,
+          "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"배송에는 며칠이 걸리는지 알려줘.\",\"goal\":\"Find the delivery duration from the page text.\",\"kind\":\"answer\",\"operation\":\"none\"}],\"focus\":\"r1\",\"action\":{ \"actionType\": \"click_element\", \"targetIndex\": 2 } }"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 4804,
+          "bodyBytes": 8316,
+          "elapsedMs": 8271.868082999994,
+          "inputTokens": 1037,
+          "outputTokens": 72,
+          "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"배송에는 며칠이 걸리는지 알려줘.\",\"goal\":\"Find the delivery duration from the page text.\",\"kind\":\"answer\",\"operation\":\"none\"}],\"focus\":\"r1\",\"action\":{ \"actionType\": \"click_element\", \"targetIndex\": 2 }\n}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 4827,
+          "bodyBytes": 8373,
+          "elapsedMs": 8414.624167000002,
+          "inputTokens": 1044,
+          "outputTokens": 75,
+          "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"배송에는 며칠이 걸리는지 알려줘.\",\"goal\":\"Find the delivery duration from the page text.\",\"kind\":\"answer\",\"operation\":\"none\"}],\"focus\":\"r1\",\"action\":{\n\"actionType\":\"click_element\",\n\"targetIndex\":2\n}\n}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 4827,
+          "bodyBytes": 8373,
+          "elapsedMs": 4027.988333000001,
+          "inputTokens": 1044,
+          "outputTokens": 75,
+          "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"배송에는 며칠이 걸리는지 알려줘.\",\"goal\":\"Find the delivery duration from the page text.\",\"kind\":\"answer\",\"operation\":\"none\"}],\"focus\":\"r1\",\"action\":{\n\"actionType\":\"click_element\",\n\"targetIndex\":2\n}\n}"
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "inputMode": "compact",
+      "inputChars": 4460,
+      "bodyBytes": 7868,
+      "elapsedMs": 13494.52825,
+      "inputTokens": 959,
+      "outputTokens": 138,
+      "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"검색 창에 \\\"Stoke\\\" 입력 후 \\\"検索\\\"버튼 클릭\",\"goal\":\"검색창 (ID 1) 에 'Stoke'를 입력한다.\",\"kind\":\"action\",\"operation\":\"type_text\"},{\"id\":\"r2\",\"source\":\"검색 창에 \\\"Stoke\\\" 입력 후 \\\"検索\\\"버튼 클릭\",\"goal\":\"검색 버튼 (ID 2) 을 클릭하여 검색을 실행한다.\",\"kind\":\"action\",\"operation\":\"click_element\"}],\"focus\":\"r1\",\"action\":{ \"actionType\": \"type_text\", \"targetIndex\": 1, \"inputText\": \"Stoke\" }}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 4883,
+      "bodyBytes": 8545,
+      "elapsedMs": 8892.360666,
+      "inputTokens": 1116,
+      "outputTokens": 74,
+      "output": "{\"requirements\":[{\"id\":\"r2\",\"source\":\"검색 창에 \\\"Stoke\\\" 입력 후 \\\"検索\\\"버튼 클릭\",\"goal\":\"검색 버튼 (ID 2) 을 클릭하여 검색을 실행한다.\",\"kind\":\"action\",\"operation\":\"click_element\"}],\"focus\":\"r2\",\"action\":{\"actionType\":\"click_element\",\"targetIndex\":2}}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 5064,
+      "bodyBytes": 8814,
+      "elapsedMs": 11742.320375,
+      "inputTokens": 1177,
+      "outputTokens": 130,
+      "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"검색 창에 \\\"Stoke\\\" 입력 후 \\\"検索\\\"버튼 클릭\",\"goal\":\"검색창 (ID 1) 에 'Stoke'를 입력한다.\",\"kind\":\"action\",\"operation\":\"type_text\"},{\"id\":\"r2\",\"source\":\"검색 창에 \\\"Stoke\\\" 입력 후 \\\"検索\\\"버튼 클릭\",\"goal\":\"검색 버튼 (ID 2) 을 클릭하여 검색을 실행한다.\",\"kind\":\"action\",\"operation\":\"click_element\"}],\"focus\":\"r1\",\"action\":{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Stoke\"}}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 4980,
+      "bodyBytes": 8656,
+      "elapsedMs": 11022.046375000005,
+      "inputTokens": 1141,
+      "outputTokens": 130,
+      "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"검색 창에 \\\"Stoke\\\" 입력 후 \\\"検索\\\"버튼 클릭\",\"goal\":\"검색창 (ID 1) 에 'Stoke'를 입력한다.\",\"kind\":\"action\",\"operation\":\"type_text\"},{\"id\":\"r2\",\"source\":\"검색 창에 \\\"Stoke\\\" 입력 후 \\\"検索\\\"버튼 클릭\",\"goal\":\"검색 버튼 (ID 2) 을 클릭하여 검색을 실행한다.\",\"kind\":\"action\",\"operation\":\"click_element\"}],\"focus\":\"r1\",\"action\":{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Stoke\"}}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 4980,
+      "bodyBytes": 8656,
+      "elapsedMs": 6223.412167000002,
+      "inputTokens": 1141,
+      "outputTokens": 130,
+      "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"검색 창에 \\\"Stoke\\\" 입력 후 \\\"検索\\\"버튼 클릭\",\"goal\":\"검색창 (ID 1) 에 'Stoke'를 입력한다.\",\"kind\":\"action\",\"operation\":\"type_text\"},{\"id\":\"r2\",\"source\":\"검색 창에 \\\"Stoke\\\" 입력 후 \\\"検索\\\"버튼 클릭\",\"goal\":\"검색 버튼 (ID 2) 을 클릭하여 검색을 실행한다.\",\"kind\":\"action\",\"operation\":\"click_element\"}],\"focus\":\"r1\",\"action\":{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Stoke\"}}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 4507,
+      "bodyBytes": 7853,
+      "elapsedMs": 8933.516666000003,
+      "inputTokens": 950,
+      "outputTokens": 106,
+      "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"Enter Mira as the display name, then press Apply.\",\"goal\":\"Type 'Mira' into the Display name input field.\",\"kind\":\"action\",\"operation\":\"type_text\"},{\"id\":\"r2\",\"source\":\"Enter Mira as the display name, then press Apply.\",\"goal\":\"Click the Apply button to submit.\",\"kind\":\"action\",\"operation\":\"click_element\"}],\"focus\":\"r1\",\"action\":{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Mira\"}}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 4985,
+      "bodyBytes": 8467,
+      "elapsedMs": 7539.274624999998,
+      "inputTokens": 1083,
+      "outputTokens": 59,
+      "output": "{\"requirements\":[{\"id\":\"r2\",\"source\":\"Enter Mira as the display name, then press Apply.\",\"goal\":\"Click the Apply button to submit.\",\"kind\":\"action\",\"operation\":\"click_element\"}],\"focus\":\"r2\",\"action\":{\"actionType\":\"click_element\",\"targetIndex\":2}}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 5165,
+      "bodyBytes": 8735,
+      "elapsedMs": 9955.765541999994,
+      "inputTokens": 1144,
+      "outputTokens": 106,
+      "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"Enter Mira as the display name, then press Apply.\",\"goal\":\"Type 'Mira' into the Display name input field.\",\"kind\":\"action\",\"operation\":\"type_text\"},{\"id\":\"r2\",\"source\":\"Enter Mira as the display name, then press Apply.\",\"goal\":\"Click the Apply button to submit.\",\"kind\":\"action\",\"operation\":\"click_element\"}],\"focus\":\"r1\",\"action\":{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Mira\"}}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 5081,
+      "bodyBytes": 8577,
+      "elapsedMs": 9727.771624999994,
+      "inputTokens": 1108,
+      "outputTokens": 106,
+      "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"Enter Mira as the display name, then press Apply.\",\"goal\":\"Type 'Mira' into the Display name input field.\",\"kind\":\"action\",\"operation\":\"type_text\"},{\"id\":\"r2\",\"source\":\"Enter Mira as the display name, then press Apply.\",\"goal\":\"Click the Apply button to submit.\",\"kind\":\"action\",\"operation\":\"click_element\"}],\"focus\":\"r1\",\"action\":{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Mira\"}}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 5081,
+      "bodyBytes": 8577,
+      "elapsedMs": 5097.885959000007,
+      "inputTokens": 1108,
+      "outputTokens": 106,
+      "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"Enter Mira as the display name, then press Apply.\",\"goal\":\"Type 'Mira' into the Display name input field.\",\"kind\":\"action\",\"operation\":\"type_text\"},{\"id\":\"r2\",\"source\":\"Enter Mira as the display name, then press Apply.\",\"goal\":\"Click the Apply button to submit.\",\"kind\":\"action\",\"operation\":\"click_element\"}],\"focus\":\"r1\",\"action\":{\"actionType\":\"type_text\",\"targetIndex\":1,\"inputText\":\"Mira\"}}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 4553,
+      "bodyBytes": 7927,
+      "elapsedMs": 7614.29075,
+      "inputTokens": 957,
+      "outputTokens": 69,
+      "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"배송에는 며칠이 걸리는지 알려줘.\",\"goal\":\"Find the delivery duration from the page text.\",\"kind\":\"answer\",\"operation\":\"none\"}],\"focus\":\"r1\",\"action\":{ \"actionType\": \"click_element\", \"targetIndex\": 2 } }"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 4804,
+      "bodyBytes": 8316,
+      "elapsedMs": 8271.868082999994,
+      "inputTokens": 1037,
+      "outputTokens": 72,
+      "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"배송에는 며칠이 걸리는지 알려줘.\",\"goal\":\"Find the delivery duration from the page text.\",\"kind\":\"answer\",\"operation\":\"none\"}],\"focus\":\"r1\",\"action\":{ \"actionType\": \"click_element\", \"targetIndex\": 2 }\n}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 4827,
+      "bodyBytes": 8373,
+      "elapsedMs": 8414.624167000002,
+      "inputTokens": 1044,
+      "outputTokens": 75,
+      "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"배송에는 며칠이 걸리는지 알려줘.\",\"goal\":\"Find the delivery duration from the page text.\",\"kind\":\"answer\",\"operation\":\"none\"}],\"focus\":\"r1\",\"action\":{\n\"actionType\":\"click_element\",\n\"targetIndex\":2\n}\n}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 4827,
+      "bodyBytes": 8373,
+      "elapsedMs": 4027.988333000001,
+      "inputTokens": 1044,
+      "outputTokens": 75,
+      "output": "{\"requirements\":[{\"id\":\"r1\",\"source\":\"배송에는 며칠이 걸리는지 알려줘.\",\"goal\":\"Find the delivery duration from the page text.\",\"kind\":\"answer\",\"operation\":\"none\"}],\"focus\":\"r1\",\"action\":{\n\"actionType\":\"click_element\",\n\"targetIndex\":2\n}\n}"
+    }
+  ]
+}

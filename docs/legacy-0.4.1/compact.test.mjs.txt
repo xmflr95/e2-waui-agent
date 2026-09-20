@@ -1,0 +1,100 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {compactObservation} from '../src/llm/compactObservation.js'
+import {buildCompactRequest,parseCompactResponse} from '../src/llm/compactMode.js'
+import {singleActionContract,contractTargets} from '../src/runtime/singleActionContract.js'
+import {runAgentTask} from '../src/runtime/runAgentTask.js'
+import {parsePlannedAction,createLlmClient} from '../src/llm/createLlmClient.js'
+import {normalizeSettings} from '../src/app/settings.js'
+const el=(index,label,extra={})=>({index,label,tag:'button',context:'toolbar',supportedActions:['click_element'],...extra})
+const observation=(elements=[el(1,'Code')])=>({elements,pageObservationText:'Code Fixture',fingerprint:'stable',evidenceState:{url:'https://example.test',headings:['Fixture'],bodyText:'README '.repeat(1700)}})
+test('compact ranking preserves IDs, duplicate Code identities and original guards/fingerprint',()=>{
+ const source=observation(Array.from({length:100},(_,i)=>el(i+1,'Unrelated '+i)))
+ source.elements[16]=el(17,'Code',{tag:'a',href:'https://example.test',context:'navigation'})
+ source.elements[36]=el(37,'Code',{expanded:'false'})
+ source.targetGuards=new Map()
+ const compact=compactObservation('Code 클릭',source,{contract:singleActionContract('Code 클릭')})
+ assert.ok(compact.elements.some(e=>e.index===17));assert.ok(compact.elements.some(e=>e.index===37))
+ assert.equal(compact.modelElements.find(e=>e.index===17).tag,'a')
+ assert.equal(compact.modelElements.find(e=>e.index===37).expanded,'false')
+ assert.equal(compact.compactStats.bodyChars,0);assert.equal(compact.fingerprint,source.fingerprint)
+ assert.equal(source.elements.length,100);assert.equal(compact.targetGuards,source.targetGuards)
+ assert.ok(compactObservation('missing',source,{attempt:2}).elements.length<=24)
+ assert.ok(compactObservation('missing',source,{attempt:3}).elements.length<=24)
+})
+test('single contract preserves exact typed values and rejects compound requests',()=>{
+ assert.equal(singleActionContract('Code 클릭').label,'Code')
+ assert.equal(singleActionContract('Code 버튼 클릭').role,'button')
+ assert.equal(singleActionContract("'다음' 클릭").label,'다음')
+ assert.equal(singleActionContract('Code 클릭하고 파일 수정'),null)
+ assert.equal(singleActionContract('Click Code then Save'),null)
+ assert.equal(singleActionContract('"이름"에 " A  B " 입력').value,' A  B ')
+})
+test('ambiguous target stops before model and execution, role-qualified target is unique',async()=>{
+ const o=observation([el(17,'Code',{tag:'a'}),el(37,'Code')]);let calls=0
+ const result=await runAgentTask('Code 클릭',{inputMode:'compact',observe:()=>o,plan:()=>{calls++},execute:()=>{throw Error('must not click')}})
+ assert.equal(result.status,'failed');assert.equal(calls,0)
+ assert.equal(contractTargets(singleActionContract('Code 버튼 클릭'),o)[0].index,37)
+})
+test('single guarded click ends after one model call even without a visible mutation',async()=>{
+ let guards=false,calls=0
+ const result=await runAgentTask('Code 버튼 클릭',{inputMode:'compact',executionMode:'decision',settleMs:0,observe:()=>observation(),
+ plan:()=>{calls++;return{actionType:'click_element',targetIndex:1,statusSummary:'클릭합니다.'}},execute:(_a,_o,opts)=>{guards=opts.enforceGuards;return{success:true}}})
+ assert.equal(result.status,'complete');assert.equal(calls,1);assert.equal(guards,true);assert.equal(result.executedActions,1)
+})
+test('single input completes only for exact requested value; uncertain click is never replayed',async()=>{
+ for(const uncertain of [true,false]) {
+ let calls=0
+ const result=await runAgentTask('Code 클릭',{inputMode:'compact',settleMs:0,observe:()=>observation(),plan:()=>({actionType:'click_element',targetIndex:1,statusSummary:'click'}),execute:()=>{calls++;return{success:true,uncertain}}})
+ assert.equal(result.status,uncertain?'failed':'complete');assert.equal(calls,1)
+ }
+ const before=observation([el(1,'이름',{tag:'input',identity:'field-1',type:'text',value:'',supportedActions:['type_text']})]);let done=false
+ const result=await runAgentTask('"이름"에 " A  B " 입력',{inputMode:'compact',settleMs:0,observe:()=>done?{...before,elements:[{...before.elements[0],value:' A  B '}]}:before,plan:()=>({actionType:'type_text',targetIndex:1,inputText:' A  B ',statusSummary:'input'}),execute:()=>{done=true;return{success:true}}})
+ assert.equal(result.status,'complete');assert.equal(result.metrics.modelCalls,1)
+})
+test('small action parser generates summary, rejects invisible IDs and extra fields',()=>{
+ const o=compactObservation('Code 클릭',observation(),{contract:singleActionContract('Code 클릭')})
+ const options={observation:o,decision:false,contract:singleActionContract('Code 클릭'),settings:{browserMode:'extension'}}
+ assert.match(parseCompactResponse('{"actionType":"click_element","targetIndex":1}',parsePlannedAction,options).statusSummary,/클릭/)
+ assert.throws(()=>parseCompactResponse('{"actionType":"click_element","targetIndex":99}',parsePlannedAction,options))
+ assert.throws(()=>parseCompactResponse('{"actionType":"click_element","targetIndex":1,"memory":"extra"}',parsePlannedAction,options))
+ assert.throws(()=>parseCompactResponse('{"actionType":"inspect"}',parsePlannedAction,options),/확대/)
+})
+test('compact provider sends bounded single-action schema and records input size',async()=>{
+ const old=globalThis.fetch;let body,metrics
+ globalThis.fetch=async(_url,init)=>{body=JSON.parse(init.body);return new Response(JSON.stringify({message:{content:'{"actionType":"click_element","targetIndex":1}'}}))}
+ try {
+ const client=createLlmClient(normalizeSettings())
+ const result=await client.planSinglePageAction('Code 클릭','Code',{observation:observation(),onModelMetrics:m=>metrics=m})
+ assert.equal(result.targetIndex,1);assert.equal(body.options.num_predict,256);assert.ok(metrics.inputChars<3500)
+ assert.equal(JSON.parse(body.messages[1].content).ALLOWED_CANDIDATES.length,1)
+ assert.ok(!JSON.stringify(body.format).includes('taskSteps'))
+ } finally {globalThis.fetch=old}
+})
+test('input mode defaults compact while full remains selectable',()=>{
+ assert.equal(normalizeSettings().inputMode,'compact');assert.equal(normalizeSettings({inputMode:'full'}).inputMode,'full')
+ assert.throws(()=>normalizeSettings({inputMode:'bad'}))
+})
+
+test('compact scroll accepts schema null, API prompt includes action contract, input value is supplied locally',()=>{
+ const o=compactObservation('scroll',observation())
+ assert.equal(parseCompactResponse('{"actionType":"scroll","direction":"down","amount":300,"targetIndex":null}',parsePlannedAction,{observation:o,settings:{browserMode:'extension'}}).actionType,'scroll')
+ assert.ok(buildCompactRequest('task',o,{settings:{provider:'cli'}}).messages[0].content.includes('inputText'))
+ const contract={kind:'type_text',label:'Name',value:'X'.repeat(3000)},input=compactObservation('Name',observation([el(1,'Name',{supportedActions:['type_text']})]),{contract})
+ assert.equal(parseCompactResponse('{"actionType":"type_text","targetIndex":1}',parsePlannedAction,{observation:input,contract,settings:{browserMode:'extension'}}).inputText,contract.value)
+})
+test('replaced, wrong-valued and sensitive fields cannot auto-complete a single input',async()=>{
+ for(const variant of ['replaced','wrong','sensitive']){
+ let done=false,executions=0
+ const target=el(1,'이름',{identity:'original',tag:'input',type:'text',value:variant==='sensitive'?'[redacted]':'',sensitive:variant==='sensitive',supportedActions:['type_text']})
+ const result=await runAgentTask('"이름"에 "홍길동" 입력',{inputMode:'compact',settleMs:0,observe:()=>observation([done?{...target,identity:variant==='replaced'?'other':'original',value:variant==='wrong'?'wrong':'홍길동'}:target]),plan:()=>({actionType:'type_text',targetIndex:1,inputText:'홍길동',statusSummary:'input'}),execute:()=>{done=true;executions++;return{success:true}}})
+ assert.equal(result.status,'failed');assert.equal(executions,variant==='sensitive'?0:1)
+ }
+})
+
+test('single button contract excludes same-name link from both schema and model choices',()=>{
+ const raw=observation([el(1,'Code',{tag:'a'}),el(2,'Code')]),contract=singleActionContract('Code 버튼 클릭')
+ const request=buildCompactRequest('Code 버튼 클릭',compactObservation('Code 버튼 클릭',raw,{contract}),{contract})
+ assert.deepEqual(request.schema.anyOf.find(v=>v.properties.actionType.enum[0]==='click_element').properties.targetIndex.enum,[2])
+ assert.deepEqual(JSON.parse(request.messages[1].content).ALLOWED_CANDIDATES.map(e=>e.index),[2])
+})

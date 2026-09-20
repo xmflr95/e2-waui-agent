@@ -1,0 +1,294 @@
+{
+  "live": true,
+  "task": "'다음' 버튼을 클릭해서 이동하고 '상품관리'의 '상품 수정'을 클릭해줘",
+  "model": "hermes3:8b",
+  "reports": [
+    {
+      "scenario": "closed",
+      "mode": "decision",
+      "speed": "normal",
+      "extension": false,
+      "verified": false,
+      "actual": {
+        "destination": "correct",
+        "heading": "상품 수정",
+        "clicks": {
+          "next": 1,
+          "expand": 2,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "result": {
+        "status": "failed",
+        "message": "상품 수정 버튼을 여러 번 클릭해도 '상품 관리' 페이지로 이동하지 않아 다음 단계를 수행할 수 없습니다.",
+        "history": [
+          {
+            "success": false,
+            "message": "마지막 조건은 heading text=\"상품 수정\", context=\"상품관리\"여야 합니다."
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "statusSummary": "Click the 'Next' button to navigate",
+              "targetIndex": 1
+            },
+            "success": true,
+            "executed": true,
+            "observationId": "6a9aa550-4b11-4d82-ad38-003d92b9b7ea",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "statusSummary": "Click the '상품관리' button to navigate to the next screen.",
+              "targetIndex": 2
+            },
+            "success": true,
+            "executed": true,
+            "observationId": "1413c3c0-183a-4692-b5ea-8f917795968b",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "statusSummary": "Click '상품관리' to navigate, then click '상품 수정' under it.",
+              "targetIndex": 2
+            },
+            "success": false,
+            "executed": true,
+            "observationId": "916f2a0f-5a4b-4da9-96cf-9c14c227fdc9",
+            "message": "행동 후 페이지 변화가 확인되지 않았습니다. 다른 행동을 선택하세요.",
+            "pageChanged": false,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "statusSummary": "Click '상품 수정' under '상품관리' to navigate and open the product edit screen.",
+              "targetIndex": 3
+            },
+            "success": true,
+            "executed": true,
+            "observationId": "3c25e3bb-83d8-417a-ab05-a17ef5de4345",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          }
+        ],
+        "completedSteps": 3,
+        "attempts": 6,
+        "executedActions": 4,
+        "metrics": {
+          "observationMs": 8.400000035762787,
+          "modelMs": 32156.599999964237,
+          "executionMs": 697.5,
+          "feedbackMs": 673.7000000178814,
+          "inputMs": 12.5,
+          "settleMs": 808.4999999701977,
+          "verificationMs": 0,
+          "observations": 10,
+          "modelCalls": 6,
+          "totalMs": 33691.5
+        },
+        "decisionState": {
+          "taskSteps": [
+            {
+              "goal": "Click the 'Next' button to navigate",
+              "checks": [
+                {
+                  "kind": "navigation",
+                  "text": "",
+                  "context": "",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "goal": "Open 'Edit Product' under 'Product Management'",
+              "checks": [
+                {
+                  "kind": "heading",
+                  "text": "상품 수정",
+                  "context": "상품관리",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "currentStep": 2,
+          "verified": [
+            {
+              "step": 0,
+              "goal": "Click the 'Next' button to navigate",
+              "observationId": "dc23404d-e3e5-419a-bda9-fc810799d6ac"
+            },
+            {
+              "step": 1,
+              "goal": "Open 'Edit Product' under 'Product Management'",
+              "observationId": "b166dcca-732e-43d8-a420-632a357e7eae"
+            }
+          ],
+          "requiredPath": {
+            "parent": "상품관리",
+            "target": "상품 수정",
+            "requiresNavigation": true
+          },
+          "currentGoal": "Verify all requirements and complete"
+        }
+      },
+      "requests": [
+        {
+          "scenario": "closed",
+          "request": 1,
+          "decision": true,
+          "promptChars": 5193,
+          "elapsedMs": 8344.860959000001,
+          "outputChars": 600,
+          "promptTokens": 1136,
+          "outputTokens": 146,
+          "loadNs": 109115417,
+          "output": "{\"taskSteps\":[{\"goal\":\"Click the 'Next' button to navigate\",\"checks\":[{\"kind\":\"navigation\",\"text\":\"\",\"context\":\"\",\"value\":\"\"}]},{\"goal\":\"Open Product Management > Edit Product\",\"checks\":[{\"kind\":\"heading\",\"text\":\"상품 수정\",\"context\":\"상품관리\",\"value\":\"\"}]},{\"goal\":\"Verify in Product Management\",\"checks\":[{\"kind\":\"heading\",\"text\":\"상품 수정\",\"context\":\"상품관리\",\"value\":\"\"}]},{\"goal\":\"Verify product details are editable\",\"checks\":[{\"kind\":\"value\",\"text\":\"상품 정보 수정\",\"context\":\"\",\"value\":\"\"}]}],\"action\": {\"actionType\": \"click_element\", \"statusSummary\": \"Click the 'Next' button to navigate.\" , \"targetIndex\": 1}}"
+        },
+        {
+          "scenario": "closed",
+          "request": 2,
+          "decision": true,
+          "promptChars": 5278,
+          "elapsedMs": 5474.399208000001,
+          "outputChars": 377,
+          "promptTokens": 1163,
+          "outputTokens": 97,
+          "loadNs": 92538250,
+          "output": "{\"taskSteps\":[ {\"goal\":\"Click the 'Next' button to navigate\",\"checks\":[{\"kind\":\"navigation\",\"text\":\"\",\"context\":\"\",\"value\":\"\"}]}, {\"goal\":\"Open 'Edit Product' under 'Product Management'\",\"checks\":[{\"kind\":\"heading\",\"text\":\"상품 수정\",\"context\":\"상품관리\",\"value\":\"\"}]}],\"action\":{ \"actionType\":\"click_element\", \"statusSummary\":\"Click the 'Next' button to navigate\" , \"targetIndex\":1 }}"
+        },
+        {
+          "scenario": "closed",
+          "request": 3,
+          "decision": true,
+          "promptChars": 5776,
+          "elapsedMs": 3639.0291659999984,
+          "outputChars": 148,
+          "promptTokens": 1312,
+          "outputTokens": 38,
+          "loadNs": 90724000,
+          "output": "{\"taskSteps\":null,\"action\":{\"actionType\":\"click_element\",\"statusSummary\":\"Click the '상품관리' button to navigate to the next screen.\",\"targetIndex\":2}}"
+        },
+        {
+          "scenario": "closed",
+          "request": 4,
+          "decision": true,
+          "promptChars": 6196,
+          "elapsedMs": 4213.509124999997,
+          "outputChars": 147,
+          "promptTokens": 1428,
+          "outputTokens": 41,
+          "loadNs": 102199000,
+          "output": "{\"taskSteps\":null,\"action\":{\"actionType\":\"click_element\",\"statusSummary\":\"Click '상품관리' to navigate, then click '상품 수정' under it.\",\"targetIndex\":2}}"
+        },
+        {
+          "scenario": "closed",
+          "request": 5,
+          "decision": true,
+          "promptChars": 6317,
+          "elapsedMs": 4619.090082999999,
+          "outputChars": 165,
+          "promptTokens": 1466,
+          "outputTokens": 43,
+          "loadNs": 115324250,
+          "output": "{\"taskSteps\":null,\"action\":{\"actionType\":\"click_element\",\"statusSummary\":\"Click '상품 수정' under '상품관리' to navigate and open the product edit screen.\",\"targetIndex\":3}}"
+        },
+        {
+          "scenario": "closed",
+          "request": 6,
+          "decision": true,
+          "promptChars": 7136,
+          "elapsedMs": 5829.465499999998,
+          "outputChars": 135,
+          "promptTokens": 1688,
+          "outputTokens": 49,
+          "loadNs": 127297167,
+          "output": "{\"taskSteps\":null,\"action\":{\"actionType\":\"report_error\",\"statusSummary\":\"상품 수정 버튼을 여러 번 클릭해도 '상품 관리' 페이지로 이동하지 않아 다음 단계를 수행할 수 없습니다.\"}}"
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "scenario": "closed",
+      "request": 1,
+      "decision": true,
+      "promptChars": 5193,
+      "elapsedMs": 8344.860959000001,
+      "outputChars": 600,
+      "promptTokens": 1136,
+      "outputTokens": 146,
+      "loadNs": 109115417,
+      "output": "{\"taskSteps\":[{\"goal\":\"Click the 'Next' button to navigate\",\"checks\":[{\"kind\":\"navigation\",\"text\":\"\",\"context\":\"\",\"value\":\"\"}]},{\"goal\":\"Open Product Management > Edit Product\",\"checks\":[{\"kind\":\"heading\",\"text\":\"상품 수정\",\"context\":\"상품관리\",\"value\":\"\"}]},{\"goal\":\"Verify in Product Management\",\"checks\":[{\"kind\":\"heading\",\"text\":\"상품 수정\",\"context\":\"상품관리\",\"value\":\"\"}]},{\"goal\":\"Verify product details are editable\",\"checks\":[{\"kind\":\"value\",\"text\":\"상품 정보 수정\",\"context\":\"\",\"value\":\"\"}]}],\"action\": {\"actionType\": \"click_element\", \"statusSummary\": \"Click the 'Next' button to navigate.\" , \"targetIndex\": 1}}"
+    },
+    {
+      "scenario": "closed",
+      "request": 2,
+      "decision": true,
+      "promptChars": 5278,
+      "elapsedMs": 5474.399208000001,
+      "outputChars": 377,
+      "promptTokens": 1163,
+      "outputTokens": 97,
+      "loadNs": 92538250,
+      "output": "{\"taskSteps\":[ {\"goal\":\"Click the 'Next' button to navigate\",\"checks\":[{\"kind\":\"navigation\",\"text\":\"\",\"context\":\"\",\"value\":\"\"}]}, {\"goal\":\"Open 'Edit Product' under 'Product Management'\",\"checks\":[{\"kind\":\"heading\",\"text\":\"상품 수정\",\"context\":\"상품관리\",\"value\":\"\"}]}],\"action\":{ \"actionType\":\"click_element\", \"statusSummary\":\"Click the 'Next' button to navigate\" , \"targetIndex\":1 }}"
+    },
+    {
+      "scenario": "closed",
+      "request": 3,
+      "decision": true,
+      "promptChars": 5776,
+      "elapsedMs": 3639.0291659999984,
+      "outputChars": 148,
+      "promptTokens": 1312,
+      "outputTokens": 38,
+      "loadNs": 90724000,
+      "output": "{\"taskSteps\":null,\"action\":{\"actionType\":\"click_element\",\"statusSummary\":\"Click the '상품관리' button to navigate to the next screen.\",\"targetIndex\":2}}"
+    },
+    {
+      "scenario": "closed",
+      "request": 4,
+      "decision": true,
+      "promptChars": 6196,
+      "elapsedMs": 4213.509124999997,
+      "outputChars": 147,
+      "promptTokens": 1428,
+      "outputTokens": 41,
+      "loadNs": 102199000,
+      "output": "{\"taskSteps\":null,\"action\":{\"actionType\":\"click_element\",\"statusSummary\":\"Click '상품관리' to navigate, then click '상품 수정' under it.\",\"targetIndex\":2}}"
+    },
+    {
+      "scenario": "closed",
+      "request": 5,
+      "decision": true,
+      "promptChars": 6317,
+      "elapsedMs": 4619.090082999999,
+      "outputChars": 165,
+      "promptTokens": 1466,
+      "outputTokens": 43,
+      "loadNs": 115324250,
+      "output": "{\"taskSteps\":null,\"action\":{\"actionType\":\"click_element\",\"statusSummary\":\"Click '상품 수정' under '상품관리' to navigate and open the product edit screen.\",\"targetIndex\":3}}"
+    },
+    {
+      "scenario": "closed",
+      "request": 6,
+      "decision": true,
+      "promptChars": 7136,
+      "elapsedMs": 5829.465499999998,
+      "outputChars": 135,
+      "promptTokens": 1688,
+      "outputTokens": 49,
+      "loadNs": 127297167,
+      "output": "{\"taskSteps\":null,\"action\":{\"actionType\":\"report_error\",\"statusSummary\":\"상품 수정 버튼을 여러 번 클릭해도 '상품 관리' 페이지로 이동하지 않아 다음 단계를 수행할 수 없습니다.\"}}"
+    }
+  ]
+}

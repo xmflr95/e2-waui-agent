@@ -1,0 +1,27 @@
+const normalized = value => String(value || '').normalize('NFKC').replace(/\s+/g,' ').trim().toLowerCase()
+// Anchored, deliberately narrow grammar. Unknown or compound requests retain the full planner.
+export function singleActionContract(task) {
+    const text=String(task).trim()
+    let m=text.match(/^["'“‘]([^"'”’]+)["'”’](?:\s*(?:입력란|필드))?\s*에\s*["“]([^"”]*)["”]\s*(?:입력|입력해줘|입력해 줘)[.!]?$/)
+    if(m) return {kind:'type_text',label:m[1],value:m[2]}
+    m=text.match(/^(?:click\s+(?:the\s+)?(.+?)|(.+?)\s*(?:클릭해\s*줘|클릭하세요|클릭))[.!]?$/i)
+    if(!m) return null
+    let label=(m[1] || m[2]).trim(), role=null
+    if(/(?:하고|해서|한\s*뒤|그리고|\band\b|\bthen\b|[>→\n;])/i.test(label)) return null
+    if(/\s+버튼(?:을|를)?$/.test(label)) {role='button';label=label.replace(/\s+버튼(?:을|를)?$/,'')}
+    else if(/\s+링크(?:을|를)?$/.test(label)) {role='link';label=label.replace(/\s+링크(?:을|를)?$/,'')}
+    else label=label.replace(/(["'”’])(?:을|를)$/,'$1')
+    label=label.replace(/^["'“‘]|["'”’]$/g,'').trim()
+    if(!label || label.length>120 || /["'“‘”’]/.test(label)) return null
+    return {kind:'click_element',label,role}
+}
+export function contractTargets(contract,observation) {
+    return (observation.elements || []).filter(e=>(!contract.targetIndex || e.index===contract.targetIndex) &&e.supportedActions?.includes(contract.kind) &&
+        normalized(e.label || e.text)===normalized(contract.label) && (!contract.role ||
+        (e.role || (e.tag==='a'?'link':e.tag==='button' || ['button','submit'].includes(e.type)?'button':''))===contract.role))
+}
+export function assertSingleAction(contract,action,observation) {
+    const targets=contractTargets(contract,observation)
+    if(targets.length!==1) throw new Error(targets.length?'같은 이름의 대상이 여러 개입니다. 버튼/링크 또는 위치를 지정하세요.':'현재 관찰에서 정확한 대상을 찾지 못했습니다.')
+    if(action.actionType!==contract.kind || action.targetIndex!==targets[0].index || contract.kind==='type_text' && action.inputText!==contract.value) throw new Error('사용자의 단일 행동 요청과 다른 행동 또는 값입니다.')
+}

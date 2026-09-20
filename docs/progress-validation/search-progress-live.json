@@ -1,0 +1,214 @@
+{
+  "live": true,
+  "reports": [
+    {
+      "scenario": "prefilled",
+      "actual": {
+        "inputs": 0,
+        "searches": 1,
+        "value": "stoke",
+        "result": "Results: stoke"
+      },
+      "result": {
+        "status": "complete",
+        "message": "요청한 검색어를 확인하고 검색 버튼 클릭을 실행했습니다. 검색 결과의 정확성은 별도 확인이 필요합니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "検索: 클릭합니다."
+            },
+            "targetIdentity": "c86f4e82-0ce1-4ec3-92f6-31062aaf7719:3",
+            "success": true,
+            "executed": true,
+            "observationId": "6c345800-2b74-46fe-ae66-953a36c4da06",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          }
+        ],
+        "completedSteps": 1,
+        "attempts": 1,
+        "executedActions": 1,
+        "metrics": {
+          "observationMs": 5.9000000059604645,
+          "modelMs": 4255.600000023842,
+          "executionMs": 7.5999999940395355,
+          "feedbackMs": 0.5,
+          "inputMs": 3.699999988079071,
+          "settleMs": 36.400000005960464,
+          "verificationMs": 0,
+          "observations": 2,
+          "modelCalls": 1,
+          "totalMs": 4324.0999999940395,
+          "requests": [
+            {
+              "inputChars": 1521,
+              "schemaChars": 574,
+              "outputChars": 46,
+              "available": 2,
+              "sent": 1,
+              "bodyChars": 0,
+              "sourceBodyChars": 13,
+              "elapsedMs": 4252.899999976158
+            }
+          ]
+        },
+        "progress": {
+          "originalTask": "검색창에 \"stoke\" 입력 하고 검색버튼 클릭",
+          "currentStep": "complete",
+          "inputVerified": true,
+          "clickExecuted": true
+        }
+      },
+      "requests": [
+        {
+          "inputMode": "compact",
+          "inputChars": 1521,
+          "bodyBytes": 2358,
+          "elapsedMs": 4240.767707999999,
+          "inputTokens": 363,
+          "outputTokens": 13,
+          "output": "{\"actionType\":\"click_element\",\"targetIndex\":2}"
+        }
+      ]
+    },
+    {
+      "scenario": "empty",
+      "actual": {
+        "inputs": 1,
+        "searches": 1,
+        "value": "stoke",
+        "result": "Results: stoke"
+      },
+      "result": {
+        "status": "complete",
+        "message": "요청한 검색어를 확인하고 검색 버튼 클릭을 실행했습니다. 검색 결과의 정확성은 별도 확인이 필요합니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "type_text",
+              "targetIndex": 1,
+              "statusSummary": "検索: 입력합니다.",
+              "inputText": "stoke"
+            },
+            "targetIdentity": "c370ed6f-4787-4374-a1db-a229d69eae66:1",
+            "success": true,
+            "executed": true,
+            "observationId": "3b11c566-663c-4073-9b79-c6c40ab941cd",
+            "message": "입력란에 내용을 입력했습니다.",
+            "pageChanged": true,
+            "postconditionMet": true
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "検索: 클릭합니다."
+            },
+            "targetIdentity": "c370ed6f-4787-4374-a1db-a229d69eae66:3",
+            "success": true,
+            "executed": true,
+            "observationId": "f599e7f4-5f9b-4379-9f6d-68e6deab703c",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          }
+        ],
+        "completedSteps": 2,
+        "attempts": 2,
+        "executedActions": 2,
+        "metrics": {
+          "observationMs": 5,
+          "modelMs": 2338.300000011921,
+          "executionMs": 8.100000023841858,
+          "feedbackMs": 0.30000001192092896,
+          "inputMs": 4.800000011920929,
+          "settleMs": 71.7000000178814,
+          "verificationMs": 0,
+          "observations": 4,
+          "modelCalls": 2,
+          "totalMs": 2428.0999999940395,
+          "requests": [
+            {
+              "inputChars": 1555,
+              "schemaChars": 570,
+              "outputChars": 42,
+              "available": 2,
+              "sent": 1,
+              "bodyChars": 0,
+              "sourceBodyChars": 13,
+              "elapsedMs": 1362.7999999821186
+            },
+            {
+              "inputChars": 1614,
+              "schemaChars": 574,
+              "outputChars": 46,
+              "available": 2,
+              "sent": 1,
+              "bodyChars": 0,
+              "sourceBodyChars": 13,
+              "elapsedMs": 973.1999999880791
+            }
+          ]
+        },
+        "progress": {
+          "originalTask": "검색창에 \"stoke\" 입력 하고 검색버튼 클릭",
+          "currentStep": "complete",
+          "inputVerified": true,
+          "clickExecuted": true
+        }
+      },
+      "requests": [
+        {
+          "inputMode": "compact",
+          "inputChars": 1555,
+          "bodyBytes": 2402,
+          "elapsedMs": 1358.615917,
+          "inputTokens": 376,
+          "outputTokens": 13,
+          "output": "{\"actionType\":\"type_text\",\"targetIndex\":1}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 1614,
+          "bodyBytes": 2491,
+          "elapsedMs": 971.5086249999995,
+          "inputTokens": 393,
+          "outputTokens": 13,
+          "output": "{\"actionType\":\"click_element\",\"targetIndex\":2}"
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "inputMode": "compact",
+      "inputChars": 1521,
+      "bodyBytes": 2358,
+      "elapsedMs": 4240.767707999999,
+      "inputTokens": 363,
+      "outputTokens": 13,
+      "output": "{\"actionType\":\"click_element\",\"targetIndex\":2}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 1555,
+      "bodyBytes": 2402,
+      "elapsedMs": 1358.615917,
+      "inputTokens": 376,
+      "outputTokens": 13,
+      "output": "{\"actionType\":\"type_text\",\"targetIndex\":1}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 1614,
+      "bodyBytes": 2491,
+      "elapsedMs": 971.5086249999995,
+      "inputTokens": 393,
+      "outputTokens": 13,
+      "output": "{\"actionType\":\"click_element\",\"targetIndex\":2}"
+    }
+  ]
+}

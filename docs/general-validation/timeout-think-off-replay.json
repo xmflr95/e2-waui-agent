@@ -1,0 +1,10 @@
+{
+  "status": 200,
+  "elapsedMs": 4427,
+  "output": "{\"actionType\":\"type_text\",\"targetIndex\":11,\"inputText\":\"stoke\"}",
+  "thinkingChars": 0,
+  "done": true,
+  "doneReason": "stop",
+  "inputTokens": 1267,
+  "outputTokens": 20
+}

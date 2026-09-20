@@ -1,0 +1,69 @@
+import {createServer} from 'node:http'
+import {readFile,writeFile,mkdir,mkdtemp,rm} from 'node:fs/promises'
+import {spawn} from 'node:child_process'
+import {join,resolve} from 'node:path'
+import {tmpdir} from 'node:os'
+import assert from 'node:assert/strict'
+const root=resolve(import.meta.dirname,'..'),live=process.argv.includes('--live'),requests=[],reports=[]
+let inputMode='full'
+const server=createServer(async(req,res)=>{
+ res.setHeader('Access-Control-Allow-Origin','*');res.setHeader('Access-Control-Allow-Headers','*')
+ if(req.method==='OPTIONS'){res.end();return}
+ if(req.url==='/build/waui-agent.js'){res.setHeader('Content-Type','text/javascript');res.end(await readFile(join(root,'build/waui-agent.js')));return}
+ if(req.url==='/api/chat'){
+  try {
+   let raw='';for await(const c of req)raw+=c
+   const body=JSON.parse(raw),payload=JSON.parse(body.messages.at(-1).content),start=performance.now()
+   let data
+   if(live){const response=await fetch('http://127.0.0.1:11434/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:raw,signal:AbortSignal.timeout(90000)});data=await response.json()}
+   else {
+    const candidates=payload.ALLOWED_CANDIDATES || payload.OBSERVATION.split('\n').flatMap(l=>{const m=l.match(/^\[(\d+)\] (.*)$/);return m?[{index:Number(m[1]),...JSON.parse(m[2])}]:[]})
+    const target=candidates.find(e=>e.label==='Code' && e.tag==='button')
+    const done=payload.OBSERVATION.includes('Download ZIP')
+    const action=done?{actionType:'complete',statusSummary:'Code 메뉴가 열렸습니다.',evidence:['Download ZIP']}:{actionType:'click_element',targetIndex:target.index,...(inputMode==='full'?{statusSummary:'Code 버튼을 클릭합니다.'}:{})}
+    data={message:{content:JSON.stringify(action)}}
+   }
+   requests.push({inputMode,inputChars:body.messages.reduce((n,m)=>n+m.content.length,0),bodyBytes:Buffer.byteLength(raw),elapsedMs:performance.now()-start,inputTokens:data.prompt_eval_count,outputTokens:data.eval_count,output:data.message?.content})
+   res.setHeader('Content-Type','application/json');res.end(JSON.stringify(data));return
+  }catch(e){res.statusCode=500;res.end(JSON.stringify({error:e.message}));return}
+ }
+ res.setHeader('Content-Type','text/html')
+ res.end(`<!doctype html><meta charset="utf-8"><title>Code fixture</title><nav aria-label="Repository"><a href="#repository" onclick="window.wrong++">Code</a></nav><main><h1>Repository</h1><button id="code" aria-expanded="false" onclick="window.correct++;this.setAttribute('aria-expanded','true');document.querySelector('#menu').hidden=false">Code</button><div id="menu" hidden>Download ZIP</div><p>${'README documentation and unrelated notes. '.repeat(180)}</p>${Array.from({length:40},(_,i)=>'<button>Item '+i+'</button>').join('')}</main><script>window.correct=0;window.wrong=0</script>`)
+})
+await new Promise(r=>server.listen(0,'127.0.0.1',r))
+const origin=`http://127.0.0.1:${server.address().port}`,profile=await mkdtemp(join(tmpdir(),'e2-single-'))
+const chrome=spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',['--headless=new','--no-first-run','--remote-debugging-port=0',`--user-data-dir=${profile}`,'about:blank'],{stdio:['ignore','ignore','pipe']})
+let socket,id=0;const pending=new Map()
+try {
+    const ws=await new Promise((resolve,reject)=>{let text='';const timer=setTimeout(()=>reject(new Error('Chrome startup timeout')),15000);chrome.stderr.on('data',chunk=>{text+=chunk;const m=text.match(/DevTools listening on (ws:\/\/\S+)/);if(m){clearTimeout(timer);resolve(m[1])}});chrome.on('error',reject)})
+    socket=new WebSocket(ws);await new Promise(r=>socket.addEventListener('open',r,{once:true}))
+    socket.addEventListener('message',({data})=>{const m=JSON.parse(data);if(!m.id)return;const p=pending.get(m.id);if(!p)return;pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(new Error(JSON.stringify(m.error))):p.resolve(m.result)})
+    const call=(method,params={},session)=>new Promise((resolve,reject)=>{const current=++id,timer=setTimeout(()=>{pending.delete(current);reject(new Error(`CDP timeout ${method}`))},360000);pending.set(current,{resolve,reject,timer});socket.send(JSON.stringify({id:current,method,params,...(session?{sessionId:session}:{})}))})
+    const evaluate=async(session,expression)=>{const r=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true,userGesture:true},session);if(r.exceptionDetails)throw new Error(JSON.stringify(r.exceptionDetails));return r.result.value}
+    const wait=async(session,expression)=>{for(let n=0;n<150;n++){if(await evaluate(session,expression))return;await new Promise(r=>setTimeout(r,40))}throw new Error(`Wait failed ${expression}`)}
+
+ for(const mode of (process.argv.includes('--compact-only')?['compact','compact']:['full','compact','compact','full'])) {
+  inputMode=mode;const start=requests.length
+  const target=await call('Target.createTarget',{url:origin}),session=(await call('Target.attachToTarget',{targetId:target.targetId,flatten:true})).sessionId
+  await wait(session,'document.readyState==="complete" && !!document.querySelector("#code")')
+  const settings={inputMode,executionMode:'normal',speedMode:'fast',provider:'ollama',endpoint:origin,model:'hermes3:8b',maxSteps:3,timeoutMs:90000}
+  await evaluate(session,`localStorage.setItem('waui-agent-settings-v2',JSON.stringify(${JSON.stringify(settings)}));var s=document.createElement('script');s.src='/build/waui-agent.js';document.head.append(s)`)
+  await wait(session,'!!window.__wauiAgentApplication');await evaluate(session,'window.__wauiAgentApplication.ready')
+  const result=await evaluate(session,`window.__wauiAgentApplication.runTask('Code 버튼 클릭')`)
+  const actual=await evaluate(session,'({correct:window.correct,wrong:window.wrong,expanded:document.querySelector("#code").getAttribute("aria-expanded")})')
+  reports.push({inputMode,actual,result,requests:requests.slice(start)})
+  console.log(JSON.stringify({inputMode,status:result.status,calls:result.metrics.modelCalls,ms:Math.round(result.metrics.totalMs),actual}))
+  if(!live || mode==='compact'){assert.equal(result.status,'complete');assert.equal(actual.correct,1);assert.equal(actual.wrong,0);assert.equal(actual.expanded,'true')}
+  if(mode==='compact'){
+   const before=requests.length
+   const ambiguous=await evaluate(session,`window.__wauiAgentApplication.runTask('Code 클릭')`)
+   assert.equal(ambiguous.status,'failed');assert.equal(requests.length,before);assert.deepEqual(await evaluate(session,'({correct:window.correct,wrong:window.wrong,expanded:document.querySelector("#code").getAttribute("aria-expanded")})'),actual)
+  }
+  await call('Target.closeTarget',{targetId:target.targetId})
+ }
+}finally{
+ await mkdir(join(root,'build/qa'),{recursive:true});await writeFile(join(root,`build/qa/e2-single-${live?'live':'browser'}.json`),JSON.stringify({live,reports,requests},null,2))
+ for(const p of pending.values())clearTimeout(p.timer)
+ socket?.close();chrome.kill('SIGTERM');chrome.stderr.destroy();chrome.unref();server.closeAllConnections();server.close()
+ await new Promise(r=>setTimeout(r,300));await rm(profile,{recursive:true,force:true}).catch(()=>{})
+}

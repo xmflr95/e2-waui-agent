@@ -1,0 +1,30 @@
+const searchName = /^(search|検索|검색)(?:\s*(?:button|버튼))?$/i
+const searchField = e => e.supportedActions?.includes('type_text') && !e.sensitive && (e.type==='search' || /search|検索|검색/i.test([e.label,e.context,e.placeholder].join(' ')))
+export function createSearchProgress(task) {
+    // Preserve the complete original task; accept only this unambiguous request shape.
+    const m=String(task).trim().match(/^(?:사용자:\s*)?검색창에\s*["“]([^"”]*)["”]\s*입력\s*(?:하고|후|한\s*뒤)\s*검색\s*버튼(?:을)?\s*클릭(?:해\s*줘|하세요)?[.!]?$/)
+    return m?{value:m[1],currentStep:'fill',verified:false,inputIdentity:null,scopeId:null,submitted:false}:null
+}
+export function resolveSearchProgress(state,observation) {
+    const inputs=(observation.elements || []).filter(searchField)
+    const matches=state.inputIdentity?inputs.filter(e=>e.identity===state.inputIdentity):inputs
+    if(matches.length!==1)return {missing:true,message:'검색창을 유일하게 식별하지 못했습니다.'}
+    const input=matches[0]
+    state.inputIdentity=input.identity;state.scopeId=input.scopeId
+    state.verified=input.value===state.value
+    state.currentStep=state.verified?'click':'fill'
+    if(!state.verified)return {contract:{kind:'type_text',label:input.label || input.text || '',value:state.value,targetIndex:input.index},input}
+    const buttons=(observation.elements || []).filter(e=>e.index!==input.index && !e.supportedActions?.includes('type_text') && e.supportedActions?.includes('click_element') &&
+        (e.tag==='button' || ['submit','button'].includes(e.type) || e.role==='button' || searchName.test(e.label || '')) &&
+        searchName.test(e.label || e.text || '') && input.scopeId && e.scopeId===input.scopeId)
+    if(buttons.length!==1)return {missing:true,message:'같은 검색 영역의 검색 버튼을 유일하게 찾지 못했습니다.',input}
+    return {contract:{kind:'click_element',label:buttons[0].label || buttons[0].text,targetIndex:buttons[0].index},input}
+}
+export function redundantStateAction(action,observation,history) {
+    if(!['type_text','set_checked','select_option'].includes(action.actionType))return false
+    const target=observation.elements?.find(e=>e.index===action.targetIndex)
+    if(!target || target.sensitive || target.value==='[redacted]')return false
+    const desired=action.inputText ?? action.optionValue ?? action.checked
+    const current=action.actionType==='set_checked'?target.checked:target.value
+    return current===desired && history.some(h=>h.executed && h.success && h.targetIdentity && h.targetIdentity===target.identity && h.action.actionType===action.actionType && (h.action.inputText ?? h.action.optionValue ?? h.action.checked)===desired)
+}

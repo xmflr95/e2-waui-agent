@@ -1,0 +1,406 @@
+{
+  "live": true,
+  "task": "'다음' 버튼을 클릭해서 이동하고 '상품관리'의 '상품 수정'을 클릭해줘",
+  "model": "hermes3:8b",
+  "reports": [
+    {
+      "scenario": "closed",
+      "mode": "normal",
+      "speed": "normal",
+      "extension": false,
+      "verified": false,
+      "actual": {
+        "destination": "correct",
+        "heading": "상품 수정",
+        "clicks": {
+          "next": 1,
+          "expand": 1,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "result": {
+        "status": "failed",
+        "message": "최대 실행 단계 6회에 도달했습니다.",
+        "history": [
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 1,
+              "statusSummary": "다음 버튼을 클릭하여 이동합니다."
+            },
+            "success": true,
+            "executed": true,
+            "observationId": "793ed89a-bd27-45a3-a8e7-2bbf32187935",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 2,
+              "statusSummary": "상품관리 버튼을 클릭하여 상품 수정 페이지로 이동합니다."
+            },
+            "success": true,
+            "executed": true,
+            "observationId": "621601c0-86c8-48ed-9bfb-e254d3a41796",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 3,
+              "statusSummary": "상품 수정 버튼을 클릭해 상품 수정 페이지로 이동합니다."
+            },
+            "success": true,
+            "executed": true,
+            "observationId": "8d340094-0838-4469-b431-e2746aced090",
+            "message": "선택한 항목을 눌렀습니다.",
+            "pageChanged": true,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 4,
+              "statusSummary": "상품명 입력란에 '테스트 상품'을 수정하고, 상품 수정 버튼을 클릭해줘"
+            },
+            "success": false,
+            "executed": true,
+            "observationId": "1b21bd84-bfef-49eb-a717-5c6166e43b07",
+            "message": "행동 후 페이지 변화가 확인되지 않았습니다. 다른 행동을 선택하세요.",
+            "pageChanged": false,
+            "postconditionMet": false
+          },
+          {
+            "action": {
+              "actionType": "type_text",
+              "targetIndex": 4,
+              "inputText": "테스트 상품 수정",
+              "statusSummary": "상품명 입력란에 '테스트 상품'을 수정하고, 상품 수정 버튼을 클릭해줘"
+            },
+            "success": true,
+            "executed": true,
+            "observationId": "779adade-2ff6-45d9-86ff-95fc41a77911",
+            "message": "입력란에 내용을 입력했습니다.",
+            "pageChanged": true,
+            "postconditionMet": true
+          },
+          {
+            "action": {
+              "actionType": "click_element",
+              "targetIndex": 4,
+              "statusSummary": "상품 수정 버튼을 클릭해 상품명을 '테스트 상품 수정'으로 변경합니다."
+            },
+            "success": false,
+            "executed": true,
+            "observationId": "9241acf2-2642-447e-bc3e-06fe7278ea90",
+            "message": "행동 후 페이지 변화가 확인되지 않았습니다. 다른 행동을 선택하세요.",
+            "pageChanged": false,
+            "postconditionMet": false
+          }
+        ],
+        "completedSteps": 4,
+        "attempts": 7,
+        "executedActions": 6,
+        "metrics": {
+          "observationMs": 20.80000001192093,
+          "modelMs": 50685.5000000298,
+          "executionMs": 1058,
+          "feedbackMs": 1041.4999999403954,
+          "inputMs": 13.599999994039536,
+          "settleMs": 1209.2000000178814,
+          "verificationMs": 0.3999999761581421,
+          "observations": 13,
+          "modelCalls": 7,
+          "totalMs": 52996.20000001788
+        }
+      },
+      "requests": [
+        {
+          "scenario": "closed",
+          "request": 1,
+          "decision": false,
+          "promptChars": 9218,
+          "elapsedMs": 18862.850667,
+          "outputChars": 83,
+          "promptTokens": 1875,
+          "outputTokens": 27,
+          "loadNs": 2429591791
+        },
+        {
+          "scenario": "closed",
+          "request": 2,
+          "decision": false,
+          "promptChars": 9865,
+          "elapsedMs": 3310.992959000003,
+          "outputChars": 96,
+          "promptTokens": 2058,
+          "outputTokens": 31,
+          "loadNs": 118453083
+        },
+        {
+          "scenario": "closed",
+          "request": 3,
+          "decision": false,
+          "promptChars": 10493,
+          "elapsedMs": 4119.015458000002,
+          "outputChars": 96,
+          "promptTokens": 2236,
+          "outputTokens": 31,
+          "loadNs": 118464708
+        },
+        {
+          "scenario": "closed",
+          "request": 4,
+          "decision": false,
+          "promptChars": 11125,
+          "elapsedMs": 5299.4572919999955,
+          "outputChars": 104,
+          "promptTokens": 2409,
+          "outputTokens": 41,
+          "loadNs": 117608875
+        },
+        {
+          "scenario": "closed",
+          "request": 5,
+          "decision": false,
+          "promptChars": 11424,
+          "elapsedMs": 6089.962083999999,
+          "outputChars": 124,
+          "promptTokens": 2514,
+          "outputTokens": 49,
+          "loadNs": 119349250
+        },
+        {
+          "scenario": "closed",
+          "request": 6,
+          "decision": false,
+          "promptChars": 11721,
+          "elapsedMs": 6079.536333000004,
+          "outputChars": 104,
+          "promptTokens": 2620,
+          "outputTokens": 37,
+          "loadNs": 116927833
+        },
+        {
+          "scenario": "closed",
+          "request": 7,
+          "decision": false,
+          "promptChars": 12020,
+          "elapsedMs": 6888.049041999999,
+          "outputChars": 111,
+          "promptTokens": 2721,
+          "outputTokens": 40,
+          "loadNs": 119199291
+        }
+      ]
+    },
+    {
+      "scenario": "closed",
+      "mode": "decision",
+      "speed": "normal",
+      "extension": false,
+      "verified": false,
+      "actual": {
+        "destination": "",
+        "heading": "시작 화면",
+        "clicks": {
+          "next": 0,
+          "expand": 0,
+          "correct": 0,
+          "wrong": 0
+        }
+      },
+      "result": {
+        "status": "failed",
+        "message": "단계별 실패 상한 3회에 도달했습니다: 지원하지 않는 완료 조건입니다.",
+        "history": [
+          {
+            "success": false,
+            "message": "지원하지 않는 완료 조건입니다."
+          },
+          {
+            "success": false,
+            "message": "지원하지 않는 완료 조건입니다."
+          },
+          {
+            "success": false,
+            "message": "지원하지 않는 완료 조건입니다."
+          }
+        ],
+        "completedSteps": 0,
+        "attempts": 3,
+        "executedActions": 0,
+        "metrics": {
+          "observationMs": 1.9000000059604645,
+          "modelMs": 27261.899999976158,
+          "executionMs": 0,
+          "feedbackMs": 0,
+          "inputMs": 0,
+          "settleMs": 0,
+          "verificationMs": 0,
+          "observations": 3,
+          "modelCalls": 3,
+          "totalMs": 27265.59999999404
+        },
+        "decisionState": {
+          "taskSteps": null,
+          "currentStep": 0,
+          "verified": [],
+          "currentGoal": "Define ordered requirements and choose the first action"
+        }
+      },
+      "requests": [
+        {
+          "scenario": "closed",
+          "request": 1,
+          "decision": true,
+          "promptChars": 4313,
+          "elapsedMs": 10791.587541999994,
+          "outputChars": 496,
+          "promptTokens": 950,
+          "outputTokens": 151,
+          "loadNs": 99340041
+        },
+        {
+          "scenario": "closed",
+          "request": 2,
+          "decision": true,
+          "promptChars": 4360,
+          "elapsedMs": 9642.001209000002,
+          "outputChars": 594,
+          "promptTokens": 966,
+          "outputTokens": 192,
+          "loadNs": 101715334
+        },
+        {
+          "scenario": "closed",
+          "request": 3,
+          "decision": true,
+          "promptChars": 4408,
+          "elapsedMs": 6817.006832999992,
+          "outputChars": 394,
+          "promptTokens": 982,
+          "outputTokens": 131,
+          "loadNs": 83860875
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "scenario": "closed",
+      "request": 1,
+      "decision": false,
+      "promptChars": 9218,
+      "elapsedMs": 18862.850667,
+      "outputChars": 83,
+      "promptTokens": 1875,
+      "outputTokens": 27,
+      "loadNs": 2429591791
+    },
+    {
+      "scenario": "closed",
+      "request": 2,
+      "decision": false,
+      "promptChars": 9865,
+      "elapsedMs": 3310.992959000003,
+      "outputChars": 96,
+      "promptTokens": 2058,
+      "outputTokens": 31,
+      "loadNs": 118453083
+    },
+    {
+      "scenario": "closed",
+      "request": 3,
+      "decision": false,
+      "promptChars": 10493,
+      "elapsedMs": 4119.015458000002,
+      "outputChars": 96,
+      "promptTokens": 2236,
+      "outputTokens": 31,
+      "loadNs": 118464708
+    },
+    {
+      "scenario": "closed",
+      "request": 4,
+      "decision": false,
+      "promptChars": 11125,
+      "elapsedMs": 5299.4572919999955,
+      "outputChars": 104,
+      "promptTokens": 2409,
+      "outputTokens": 41,
+      "loadNs": 117608875
+    },
+    {
+      "scenario": "closed",
+      "request": 5,
+      "decision": false,
+      "promptChars": 11424,
+      "elapsedMs": 6089.962083999999,
+      "outputChars": 124,
+      "promptTokens": 2514,
+      "outputTokens": 49,
+      "loadNs": 119349250
+    },
+    {
+      "scenario": "closed",
+      "request": 6,
+      "decision": false,
+      "promptChars": 11721,
+      "elapsedMs": 6079.536333000004,
+      "outputChars": 104,
+      "promptTokens": 2620,
+      "outputTokens": 37,
+      "loadNs": 116927833
+    },
+    {
+      "scenario": "closed",
+      "request": 7,
+      "decision": false,
+      "promptChars": 12020,
+      "elapsedMs": 6888.049041999999,
+      "outputChars": 111,
+      "promptTokens": 2721,
+      "outputTokens": 40,
+      "loadNs": 119199291
+    },
+    {
+      "scenario": "closed",
+      "request": 1,
+      "decision": true,
+      "promptChars": 4313,
+      "elapsedMs": 10791.587541999994,
+      "outputChars": 496,
+      "promptTokens": 950,
+      "outputTokens": 151,
+      "loadNs": 99340041
+    },
+    {
+      "scenario": "closed",
+      "request": 2,
+      "decision": true,
+      "promptChars": 4360,
+      "elapsedMs": 9642.001209000002,
+      "outputChars": 594,
+      "promptTokens": 966,
+      "outputTokens": 192,
+      "loadNs": 101715334
+    },
+    {
+      "scenario": "closed",
+      "request": 3,
+      "decision": true,
+      "promptChars": 4408,
+      "elapsedMs": 6817.006832999992,
+      "outputChars": 394,
+      "promptTokens": 982,
+      "outputTokens": 131,
+      "loadNs": 83860875
+    }
+  ]
+}

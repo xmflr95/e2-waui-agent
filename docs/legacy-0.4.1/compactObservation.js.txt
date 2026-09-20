@@ -1,0 +1,43 @@
+const norm = s => String(s || '').normalize('NFKC').toLowerCase()
+export function compactObservation(task, observation={}, {attempt=1, decisionState, contract}={}) {
+    const stage=Math.min(2,Math.max(0,attempt-1)), cap=[12,35,1000][stage]
+    const query=norm([task,decisionState?.currentGoal,contract?.label].filter(Boolean).join(' '))
+    const words=query.match(/[\p{L}\p{N}]{2,}/gu) || []
+    const source=observation.elements || []
+    const ranked=source.map((e,order)=>{
+        const name=norm(e.label || e.text), context=norm(e.context)
+        const score=(name && query.includes(name)?100:0)+words.filter(w=>name.includes(w)).length*12+words.filter(w=>context.includes(w)).length*3+(e.inViewport?2:0)
+        return {e,order,score}
+    }).sort((a,b)=>b.score-a.score || a.order-b.order)
+    // Keep equally ranked boundary matches together; never hide a same-name alternative.
+    let count=Math.min(cap,ranked.length)
+    while(count<ranked.length && count>0 && ranked[count].score===ranked[count-1].score && ranked[count].score>=100) count++
+    const names=new Set(ranked.slice(0,count).map(x=>norm(x.e.label || x.e.text)).filter(Boolean))
+    const ordered=stage?ranked.slice(stage*12).concat(ranked.slice(0,stage*12)):ranked
+    let selected=ordered.slice(0,12).map(x=>x.e)
+    if(contract?.targetIndex)selected=source.filter(e=>e.index===contract.targetIndex)
+    else {const wanted=new Set(selected.map(e=>norm(e.label || e.text)).filter(Boolean));selected=[...selected,...source.filter(e=>!selected.includes(e) && wanted.has(norm(e.label || e.text)))].slice(0,24)}
+    const elements=selected.map(e=>{
+        const item={index:e.index,tag:e.tag,label:(e.label || e.text || '').slice(0,stage===2?10000:160),supportedActions:e.supportedActions || []}
+        for(const key of ['context','role','type','placeholder']) if(e[key]) item[key]=String(e[key]).slice(0,stage===2?10000:240)
+        if(e.inViewport===false) item.inViewport=false
+        if(e.expanded!=null) item.expanded=e.expanded
+        if(e.disabled) item.disabled=true
+        if(e.readOnly) item.readOnly=true
+        if(e.checked!==undefined) item.checked=e.checked
+        if(e.value!==undefined && e.value!=='') item.value=e.value
+        if(e.options) item.options=e.options
+        // A link destination distinguishes repeated navigation labels. Keep exact observed URL.
+        if(e.href) item.href=e.href
+        return item
+    })
+    const body=observation.evidenceState?.bodyText || observation.pageObservationText?.match(/Readable page text: (.*)/)?.[1] || ''
+    const budget=contract?0:[1600,4000,12000][stage]
+    const chunks=body.split(/(?<=[.!?。])\s+|\n/).map((text,order)=>({text,order,score:words.filter(w=>norm(text).includes(w)).length}))
+    const text=chunks.sort((a,b)=>b.score-a.score || a.order-b.order).map(x=>x.text).join(' ').slice(0,budget)
+    const headings=(observation.evidenceState?.headings || []).slice(0,12)
+    const page=[`Page URL: ${observation.evidenceState?.url || ''}`,`Headings: ${headings.join(' | ')}`,`Readable page text: ${text}`,
+        `Candidates: ${elements.length}/${source.length}; body excerpt: ${text.length}/${body.length}; expansion: ${stage}/2`].join('\n')
+    return {...observation,elements:selected,modelElements:elements,modelText:page,compactStage:stage,
+        compactStats:{available:source.length,sent:elements.length,bodyChars:text.length,sourceBodyChars:body.length}}
+}

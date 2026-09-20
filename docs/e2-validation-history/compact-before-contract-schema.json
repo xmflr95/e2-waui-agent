@@ -1,0 +1,136 @@
+{
+  "live": true,
+  "reports": [
+    {
+      "inputMode": "compact",
+      "actual": {
+        "correct": 0,
+        "wrong": 0,
+        "expanded": "false"
+      },
+      "result": {
+        "status": "failed",
+        "message": "단계별 실패 상한 3회에 도달했습니다: 사용자의 단일 행동 요청과 다른 행동 또는 값입니다.",
+        "history": [
+          {
+            "success": false,
+            "message": "사용자의 단일 행동 요청과 다른 행동 또는 값입니다."
+          },
+          {
+            "success": false,
+            "message": "사용자의 단일 행동 요청과 다른 행동 또는 값입니다."
+          },
+          {
+            "success": false,
+            "message": "사용자의 단일 행동 요청과 다른 행동 또는 값입니다."
+          }
+        ],
+        "completedSteps": 0,
+        "attempts": 3,
+        "executedActions": 0,
+        "metrics": {
+          "observationMs": 8.199999988079071,
+          "modelMs": 24111.500000029802,
+          "executionMs": 0,
+          "feedbackMs": 0,
+          "inputMs": 0,
+          "settleMs": 0,
+          "verificationMs": 0,
+          "observations": 3,
+          "modelCalls": 3,
+          "totalMs": 24126.19999998808,
+          "requests": [
+            {
+              "inputChars": 3272,
+              "schemaChars": 599,
+              "outputChars": 46,
+              "available": 42,
+              "sent": 12,
+              "bodyChars": 0,
+              "sourceBodyChars": 7890,
+              "elapsedMs": 7737.9000000059605
+            },
+            {
+              "inputChars": 6850,
+              "schemaChars": 668,
+              "outputChars": 46,
+              "available": 42,
+              "sent": 35,
+              "bodyChars": 0,
+              "sourceBodyChars": 7890,
+              "elapsedMs": 7544.5999999940395
+            },
+            {
+              "inputChars": 7981,
+              "schemaChars": 689,
+              "outputChars": 46,
+              "available": 42,
+              "sent": 42,
+              "bodyChars": 0,
+              "sourceBodyChars": 7890,
+              "elapsedMs": 8822.800000011921
+            }
+          ]
+        }
+      },
+      "requests": [
+        {
+          "inputMode": "compact",
+          "inputChars": 3272,
+          "bodyBytes": 4436,
+          "elapsedMs": 7729.358416000001,
+          "inputTokens": 789,
+          "outputTokens": 13,
+          "output": "{\"actionType\":\"click_element\",\"targetIndex\":1}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 6850,
+          "bodyBytes": 8729,
+          "elapsedMs": 7539.537584,
+          "inputTokens": 1638,
+          "outputTokens": 13,
+          "output": "{\"actionType\":\"click_element\",\"targetIndex\":1}"
+        },
+        {
+          "inputMode": "compact",
+          "inputChars": 7981,
+          "bodyBytes": 10111,
+          "elapsedMs": 8817.786500000002,
+          "inputTokens": 1911,
+          "outputTokens": 13,
+          "output": "{\"actionType\":\"click_element\",\"targetIndex\":1}"
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "inputMode": "compact",
+      "inputChars": 3272,
+      "bodyBytes": 4436,
+      "elapsedMs": 7729.358416000001,
+      "inputTokens": 789,
+      "outputTokens": 13,
+      "output": "{\"actionType\":\"click_element\",\"targetIndex\":1}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 6850,
+      "bodyBytes": 8729,
+      "elapsedMs": 7539.537584,
+      "inputTokens": 1638,
+      "outputTokens": 13,
+      "output": "{\"actionType\":\"click_element\",\"targetIndex\":1}"
+    },
+    {
+      "inputMode": "compact",
+      "inputChars": 7981,
+      "bodyBytes": 10111,
+      "elapsedMs": 8817.786500000002,
+      "inputTokens": 1911,
+      "outputTokens": 13,
+      "output": "{\"actionType\":\"click_element\",\"targetIndex\":1}"
+    }
+  ]
+}
