@@ -1,0 +1,29 @@
+{
+  "name": "e2-waui-agent",
+  "version": "0.5.1",
+  "private": true,
+  "type": "module",
+  "description": "General LLM browser agent with bounded observation, execution receipts and semantic task review.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "nodemon --watch scripts/dev-server.mjs --ext mjs --exec node ./scripts/dev-server.mjs",
+    "start": "node ./scripts/bridge-server.mjs",
+    "build": "node ./scripts/build.mjs",
+    "bookmarklet": "node ./scripts/generate-bookmarklet.mjs",
+    "check": "node ./scripts/check.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "bridge": "node ./scripts/bridge-server.mjs",
+    "test:browser": "npm run build && node tests/general-browser.mjs",
+    "test:live": "npm run build && node tests/general-browser.mjs --live",
+    "prestart": "npm run build",
+    "test:offline": "npm run build && node tests/offline-browser-smoke.mjs",
+    "test:extension": "npm run build && node tests/general-browser.mjs --extension"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10",
+    "esbuild": "^0.27.7"
+  }
+}

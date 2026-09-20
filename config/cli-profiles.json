@@ -1,0 +1,26 @@
+{
+  "codex": {
+    "command": "codex",
+    "args": [
+      "exec",
+      "--sandbox", "read-only",
+      "--disable", "shell_tool",
+      "--skip-git-repo-check",
+      "--ephemeral",
+      "--color", "never",
+      "-"
+    ],
+    "inputFormat": "prompt"
+  },
+  "claude": {
+    "command": "claude",
+    "args": [
+      "-p",
+      "--output-format", "text",
+      "--tools", "",
+      "--disallowedTools", "mcp__*",
+      "--no-session-persistence"
+    ],
+    "inputFormat": "prompt"
+  }
+}

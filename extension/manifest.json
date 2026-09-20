@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "WAUI Agent · General",
+  "version": "0.5.1",
+  "description": "페이지 이동 중에도 유지되는 로컬 웹 자동화 도우미",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "sidePanel"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "WAUI Agent 사이드 패널 열기"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "minimum_chrome_version": "120",
+  "side_panel": {
+    "default_path": "runner.html"
+  }
+}

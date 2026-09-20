@@ -1,0 +1,26 @@
+{
+  "default": {
+    "command": "ollama",
+    "args": [
+      "run",
+      "hermes3:8b",
+      "--format",
+      "json",
+      "--hidethinking",
+      "--nowordwrap"
+    ],
+    "inputFormat": "prompt"
+  },
+  "ollama": {
+    "command": "ollama",
+    "args": [
+      "run",
+      "hermes3:8b",
+      "--format",
+      "json",
+      "--hidethinking",
+      "--nowordwrap"
+    ],
+    "inputFormat": "prompt"
+  }
+}
